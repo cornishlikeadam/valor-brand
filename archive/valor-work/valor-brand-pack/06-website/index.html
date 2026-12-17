@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALOR · Christian Street Luxury</title>
+<link rel="icon" href="../02-identity/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+    --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+    --serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif;
+    --edit:"Cormorant Garamond",Baskerville,Georgia,serif;
+    --sans:"Helvetica Now Text","Inter","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bone);color:var(--noir);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* announcement */
+  .ann{background:var(--noir);color:var(--bone);text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:11px 16px}
+  .ann b{color:var(--gilt);font-weight:500}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  nav .left,nav .right{display:flex;gap:30px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+  nav .logo img{height:20px;display:block}
+  nav a:hover{opacity:.55}
+  .menu-line{display:none}
+
+  /* hero */
+  .hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;overflow:hidden;border:1px solid rgba(20,20,22,.12)}
+  .hero .bg{position:absolute;inset:0;background:
+      radial-gradient(1200px 600px at 50% 120%, rgba(206,159,110,.20), transparent 60%),
+      linear-gradient(180deg,#141416 0%, #1b1a1c 55%, #171718 100%);
+      }
+  .hero .grain{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.75 0 0 0 0 0.66 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero .content{position:relative;padding:90px 30px;color:var(--bone)}
+  .hero img.mark{width:54px;margin-bottom:34px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,9vw,110px);letter-spacing:.26em;margin-left:.26em;line-height:1}
+  .hero .tag{font-family:var(--edit);font-style:italic;font-size:clamp(18px,2.4vw,24px);color:var(--sand);margin-top:18px}
+  .hero .cta-row{margin-top:44px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:15px 30px;border:1px solid var(--bone);transition:.2s}
+  .btn:hover{background:var(--bone);color:var(--noir)}
+  .btn.solid{background:var(--gilt);border-color:var(--gilt);color:var(--noir)}
+  .btn.solid:hover{background:var(--bone);border-color:var(--bone)}
+  .hero .meta{position:absolute;bottom:22px;left:0;right:0;font-family:var(--mono);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--stone)}
+
+  /* marquee */
+  .marquee{border:1px solid rgba(20,20,22,.12);border-top:0;overflow:hidden;padding:14px 0}
+  .marquee .track{display:flex;gap:48px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);animation:scroll 30s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee b{color:var(--gilt);font-weight:400}
+
+  /* section headers */
+  header.section{display:flex;justify-content:space-between;align-items:baseline;padding:80px 0 30px}
+  header.section h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:.04em}
+  header.section .ref{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{display:block}
+  .card .ph{position:relative;aspect-ratio:4/5;background:#eae4d8;border:1px solid rgba(20,20,22,.10);display:grid;place-items:center;overflow:hidden;transition:.3s}
+  .card .ph svg{width:34px;opacity:.85}
+  .card .ph .cw{position:absolute;bottom:12px;left:12px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+  .card:hover .ph{background:var(--sand)}
+  .card .nm{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--serif);font-size:16px;letter-spacing:.05em}
+  .card .ct{font-size:11px;color:var(--stone);margin-top:2px}
+  .card .pr{font-family:var(--mono);font-size:11px}
+  .card.dark .ph{background:var(--noir);border-color:var(--noir)}
+  .card.dark .ph .cw{color:var(--stone)}
+  .card.dark:hover .ph{background:#232326}
+
+  /* passage */
+  .passage{background:var(--noir);color:var(--bone);margin-top:90px}
+  .passage .wrap{padding-top:96px;padding-bottom:96px;display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .passage .k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gilt);margin-bottom:18px}
+  .passage h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin-bottom:18px}
+  .passage p{color:#c9c4bb;max-width:48ch}
+  .passage blockquote{font-family:var(--edit);font-style:italic;font-size:clamp(20px,2.2vw,27px);line-height:1.45;color:var(--bone)}
+  .passage blockquote cite{display:block;font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.3em;color:var(--gilt);margin-top:22px}
+  .verse-num{font-family:var(--mono);font-size:9px;vertical-align:super;color:var(--gilt);margin-right:2px}
+
+  /* hidden word strip */
+  .hw{display:grid;grid-template-columns:1.2fr 1fr 1fr;border:1px solid rgba(20,20,22,.12);margin-top:90px}
+  .hw > div{padding:36px;border-right:1px solid rgba(20,20,22,.12)}
+  .hw > div:last-child{border-right:0}
+  .hw .n{font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--gilt);text-transform:uppercase;margin-bottom:10px}
+  .hw h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:8px}
+  .hw p{font-size:12.5px;color:#4a4a4d}
+
+  /* editorial split */
+  .split{display:grid;grid-template-columns:1fr 1fr;margin-top:90px;border:1px solid rgba(20,20,22,.12)}
+  .split .img{min-height:520px;background:
+      linear-gradient(160deg, rgba(79,62,50,.92), rgba(20,20,22,.96)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+      display:flex;align-items:flex-end;padding:36px;color:var(--sand)}
+  .split .img .cap{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+  .split .txt{padding:56px;display:flex;flex-direction:column;justify-content:center}
+  .split .txt .k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);margin-bottom:16px}
+  .split .txt h2{font-family:var(--serif);font-weight:400;font-size:36px;margin-bottom:16px}
+  .split .txt p{color:#3b3b3e;margin-bottom:14px}
+  .split .txt a{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--noir);padding-bottom:4px;width:max-content}
+
+  /* newsletter */
+  .news{margin-top:90px;background:var(--bone);border:1px solid rgba(20,20,22,.12);padding:70px 40px;text-align:center}
+  .news .k{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--stone)}
+  .news h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,42px);margin:14px 0 8px}
+  .news .sub{font-family:var(--edit);font-style:italic;font-size:19px;color:var(--espresso)}
+  .news form{display:flex;gap:0;max-width:460px;margin:28px auto 0;border:1px solid var(--noir)}
+  .news input{flex:1;border:0;background:transparent;padding:15px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;outline:none}
+  .news button{border:0;background:var(--noir);color:var(--bone);font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:15px 24px;cursor:pointer}
+
+  /* footer */
+  footer{background:var(--noir);color:var(--stone);margin-top:90px}
+  footer .wrap{padding-top:70px;padding-bottom:40px}
+  .f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(246,242,234,.12)}
+  .f-top img{height:22px;margin-bottom:18px}
+  .f-top h4{font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--bone);margin-bottom:14px}
+  .f-top a{display:block;font-size:12px;margin-bottom:8px}
+  .f-top a:hover{color:var(--bone)}
+  .f-top .tagline{font-family:var(--edit);font-style:italic;font-size:17px;color:var(--sand)}
+  .f-bot{display:flex;justify-content:space-between;padding-top:26px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .passage .wrap{grid-template-columns:1fr;gap:40px}
+    .hw{grid-template-columns:1fr}
+    .hw > div{border-right:0;border-bottom:1px solid rgba(20,20,22,.12)}
+    .split{grid-template-columns:1fr}
+    .f-top{grid-template-columns:1fr 1fr}
+    nav .left,nav .right{display:none}
+    .menu-line{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em}
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="ann">Chapter I · The Whole Armor · <b>Drop live Friday 7PM ET</b></div>
+
+<div class="wrap">
+  <nav>
+    <div class="left"><a href="#">Shop</a><a href="#">Chapters</a><a href="#">Atelier</a></div>
+    <a class="logo" href="#"><img src="../02-identity/logo-wordmark.svg" alt="VALOR"></a>
+    <div class="right"><a href="#">The Word</a><a href="#">Account</a><a href="#">Cart (0)</a></div>
+    <div class="menu-line">MENU</div>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="bg"></div><div class="grain"></div>
+  <div class="content">
+    <img class="mark" src="../02-identity/cross-mark.svg" alt="">
+    <h1>VALOR</h1>
+    <div class="tag">Dress Courage.</div>
+    <div class="cta-row">
+      <a class="btn solid" href="#chapter">Shop Chapter I</a>
+      <a class="btn" href="#word">The Story</a>
+    </div>
+  </div>
+  <div class="meta">Christian street luxury · Soli Deo Gloria</div>
+</section>
+
+<div class="marquee"><div class="track">
+  <span>Built heavy</span><span><b>·</b></span><span>Hidden word in every piece</span><span><b>·</b></span><span>Chapter I - The Whole Armor</span><span><b>·</b></span><span>Made in Portugal · Italy</span><span><b>·</b></span><span>S.D.G.</span><span><b>·</b></span>
+  <span>Built heavy</span><span><b>·</b></span><span>Hidden word in every piece</span><span><b>·</b></span><span>Chapter I - The Whole Armor</span><span><b>·</b></span><span>Made in Portugal · Italy</span><span><b>·</b></span><span>S.D.G.</span><span><b>·</b></span>
+</div></div>
+
+<div class="wrap" id="chapter">
+  <header class="section"><h2>Chapter I</h2><div class="ref">The Whole Armor · EPH 6:10-18</div></header>
+  <div class="grid">
+    <a href="#" class="card"><div class="ph"><svg viewBox="0 0 100 140" fill="#CE9F6E"><path d="M50 2l5 7-5 7-5-7z"/><path d="M46 16h8v21h-8z"/><path d="M16 37h68v7H16z"/><path d="M46 44h8v68l-4 21-4-21z"/></svg><span class="cw">VAL-ARM-002</span></div><div class="nm"><span>THE BREASTPLATE HOODIE</span></div><div class="ct">520 GSM French terry · Espresso</div><div class="nm" style="margin-top:6px"><span class="pr">$230</span></div></a>
+    <a href="#" class="card"><div class="ph"><svg viewBox="0 0 100 140" fill="#141416"><path d="M50 2l5 7-5 7-5-7z"/><path d="M46 16h8v21h-8z"/><path d="M16 37h68v7H16z"/><path d="M46 44h8v68l-4 21-4-21z"/></svg><span class="cw">VAL-ARM-007</span></div><div class="nm"><span>THE LION TEE</span></div><div class="ct">260 GSM heavyweight · Bone</div><div class="nm" style="margin-top:6px"><span class="pr">$95</span></div></a>
+    <a href="#" class="card dark"><div class="ph"><svg viewBox="0 0 100 140" fill="#CE9F6E"><path d="M50 2l5 7-5 7-5-7z"/><path d="M46 16h8v21h-8z"/><path d="M16 37h68v7H16z"/><path d="M46 44h8v68l-4 21-4-21z"/></svg><span class="cw">VAL-ARM-005</span></div><div class="nm"><span>THE SHIELD VARSITY</span></div><div class="ct">Wool body · Lambskin sleeves · Noir</div><div class="nm" style="margin-top:6px"><span class="pr">$490</span></div></a>
+    <a href="#" class="card"><div class="ph"><svg viewBox="0 0 100 140" fill="#4F3E32"><path d="M50 2l5 7-5 7-5-7z"/><path d="M46 16h8v21h-8z"/><path d="M16 37h68v7H16z"/><path d="M46 44h8v68l-4 21-4-21z"/></svg><span class="cw">VAL-ARM-004</span></div><div class="nm"><span>THE GOSPEL LOW</span></div><div class="ct">Italian leather · Bone / Noir</div><div class="nm" style="margin-top:6px"><span class="pr">$260</span></div></a>
+  </div>
+  <div style="text-align:center;margin-top:34px"><a class="btn" href="#" style="border-color:var(--noir)">View all 12 styles</a></div>
+
+  <div class="hw">
+    <div><div class="n">The hidden word</div><h3>Only you can see it.</h3><p>Every piece carries a verse reference, stitched where the world can't read it. Look it up. That's the point.</p></div>
+    <div><div class="n">Built heavy</div><h3>Weight is a promise.</h3><p>520 GSM fleece, 14 oz Japanese denim, Italian lambskin. Garments are repaired for life.</p></div>
+    <div><div class="n">Worn in faith</div><h3>Soli Deo Gloria.</h3><p>To God alone be glory - printed on every care label, given on every occasion.</p></div>
+  </div>
+</div>
+
+<section class="passage" id="word">
+  <div class="wrap">
+    <div>
+      <div class="k">The Word</div>
+      <h2>You already have the armor.</h2>
+      <p>We are not an armor brand. We're a reminder brand. Chapter I is named for the passage that tells us what we're already wearing - we just make sure you look like it.</p>
+    </div>
+    <blockquote>
+      <span class="verse-num">10</span>Finally, be strong in the Lord and in his mighty power. <span class="verse-num">11</span>Put on the full armor of God, so that you can take your stand against the devil's schemes.
+      <cite>EPHESIANS 6:10-11</cite>
+    </blockquote>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="split">
+    <div class="img"><div class="cap">The house · Est. MMXXVI · New York</div></div>
+    <div class="txt">
+      <div class="k">The Story</div>
+      <h2>Faith, cut heavy.</h2>
+      <p>The streetwear you love leaves your faith at the door. The faith brands you find look like they were designed for a yard sale. We wanted one house that could do both.</p>
+      <p>Every piece is cut heavy, sewn clean, and carries a hidden word. Not because we're hiding it. Because it's yours.</p>
+      <a href="#">Read the story</a>
+    </div>
+  </div>
+
+  <div class="news">
+    <div class="k">Join the list</div>
+    <h2>Get the word before the drop.</h2>
+    <div class="sub">No spam. Only chapters.</div>
+    <form onsubmit="return false">
+      <input type="email" placeholder="Email address">
+      <button>Sign up</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <img src="../02-identity/logo-wordmark-bone.svg" alt="VALOR">
+        <div class="tagline">Dress Courage.</div>
+      </div>
+      <div><h4>Shop</h4><a href="#">Chapter I</a><a href="#">Accessories</a><a href="#">Atelier</a><a href="#">Remnant</a></div>
+      <div><h4>House</h4><a href="#">Our story</a><a href="#">The Word</a><a href="#">Community</a><a href="#">Careers</a></div>
+      <div><h4>Care</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Repairs</a><a href="#">Contact</a></div>
+    </div>
+    <div class="f-bot"><span>© 2026 VALOR</span><span>Soli Deo Gloria</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

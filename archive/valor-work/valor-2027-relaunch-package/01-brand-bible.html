@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 01 Brand Bible</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+<style>
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chip{border:1px solid var(--noir)}
+.chip .c{height:84px}
+.chip .m{padding:8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.chip .m b{display:block;font-size:10px}
+@media(max-width:700px){.sw{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="02-creative-vault.html">NEXT - CREATIVE VAULT</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 01</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">BRAND BIBLE</h1>
+  <p class="lede">Christian street luxury out of Savannah: reverence without kitsch, deadpan wit, one impossible thing at a time.
+  The house is <b>VALOR</b>; the film and media line is <b>VALOR MY HEAD (VMH)</b>. Full specification lives in the brand pack - this page is the reading room.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <div class="k">Strategy</div>
+    <h2>A house, not a merch table</h2>
+    <p class="lede" style="font-size:15px">VALOR clothes the believer who lives in the city, not the church lobby: heavyweight garments, Renaissance and scriptural imagery worn as streetwear, a hidden word inside every piece. Courage &middot; Strength &middot; Authority is the client&rsquo;s own line and stays the public dialect; <b>DRESS COURAGE</b> is the upgraded register.</p>
+    <p class="lede" style="font-size:15px;margin-top:12px">The media line, <b>VALOR MY HEAD</b>, makes the films: original adult animation and photoreal lanes, Bible-metaphysics episodes that start with a young-adult question and end somewhere an adult can stand.</p>
+  </div>
+  <div class="card">
+    <div class="k">Naming hierarchy</div>
+    <table>
+      <tr><th>Name</th><th>What it is</th></tr>
+      <tr><td><b>VALOR</b></td><td>The fashion house. All garments, the store, the cards.</td></tr>
+      <tr><td><b>VALOR MY HEAD</b></td><td>The film/media line. Episodes, trailers, YouTube channel.</td></tr>
+      <tr><td><b>Night Shift</b></td><td>Season 02 capsule - nocturnal Savannah.</td></tr>
+      <tr><td><b>Fashion Superhumans</b></td><td>The 40-card collectible set.</td></tr>
+    </table>
+    <p style="font-size:12px;color:var(--stone)">Final wordmark lockups for VMH are a pre-launch design gate (see 09).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Identity</div>
+  <h2>Palette</h2>
+  <div class="sw" style="margin-top:14px">
+    <div class="chip"><div class="c" style="background:#F6F2EA"></div><div class="m"><b>Bone</b>#F6F2EA</div></div>
+    <div class="chip"><div class="c" style="background:#141416"></div><div class="m" style="color:#F6F2EA"><b>Noir</b>#141416</div></div>
+    <div class="chip"><div class="c" style="background:#4F3E32"></div><div class="m" style="color:#F6F2EA"><b>Espresso</b>#4F3E32</div></div>
+    <div class="chip"><div class="c" style="background:#D6C8B5"></div><div class="m"><b>Sand</b>#D6C8B5</div></div>
+    <div class="chip"><div class="c" style="background:#8C867E"></div><div class="m" style="color:#F6F2EA"><b>Stone</b>#8C867E</div></div>
+    <div class="chip"><div class="c" style="background:#A3472E"></div><div class="m" style="color:#F6F2EA"><b>Rust</b>#A3472E</div></div>
+    <div class="chip"><div class="c" style="background:#63809A"></div><div class="m"><b>Indigo</b>#63809A</div></div>
+    <div class="chip"><div class="c" style="background:#CE9F6E"></div><div class="m"><b>Gilt</b>#CE9F6E</div></div>
+  </div>
+  <p class="cap" style="margin-top:12px">Night Shift leans Indigo/Noir with Gilt practicals. Daywear leans Bone/Sand with Rust accents.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <div class="k">Type &amp; voice</div>
+    <h2>Quiet type. Loud meaning.</h2>
+    <p class="lede" style="font-size:15px">Editorial serif for display (Didot/Bodoni register), mono for credits, captions and the machine-readable layer - references, coordinates, scripture addresses. Sentences are short. Nothing winks at the reader. Reverence is assumed, never performed.</p>
+    <p class="lede" style="font-size:15px;margin-top:12px">Do: deadpan, specific, kind. Don&rsquo;t: mock the faith, explain the joke, or promise prosperity. One impossible thing per scene; everything else boringly real.</p>
+  </div>
+  <div class="card">
+    <div class="k">Hidden-word system</div>
+    <p style="font-size:13px">Every garment carries one scripture address, stitched inside: a cuff, a waistband, a pocket bag. The wearer knows. The street doesn&rsquo;t have to.</p>
+    <table>
+      <tr><th>Piece</th><th>Word</th></tr>
+      <tr><td>Built Different Hoodie (core)</td><td>JOS 1:9</td></tr>
+      <tr><td>Lion Tee</td><td>PSA 23:4</td></tr>
+      <tr><td>Breastplate Hoodie</td><td>JOS 1:9</td></tr>
+      <tr><td>David Denim Jacket</td><td>2SA 22:33</td></tr>
+      <tr><td>Shield Varsity</td><td>EPH 6:12</td></tr>
+      <tr><td>S.D.G. Leather Jacket</td><td>REV 5:5</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Trims, packaging, marks</div>
+  <h2>Everything has a job</h2>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><h3 class="serif">Woven label</h3><p>Bone ground, Noir mark, hidden word under the fold.</p><p class="mono" style="font-size:9px;color:var(--stone);margin-top:8px">assets/brand-pack/woven-label.svg</p></div>
+    <div class="card"><h3 class="serif">Hangtag</h3><p>The sword-cross zip-tag translated: a card that hangs like a blade. Reference only - no copied motif.</p><p class="mono" style="font-size:9px;color:var(--stone);margin-top:8px">assets/brand-pack/hangtag.svg</p></div>
+    <div class="card"><h3 class="serif">Dust bag &amp; mailer</h3><p>Bone dust bag, Noir mailer box, gilt sticker. The unboxing is the first scene.</p><p class="mono" style="font-size:9px;color:var(--stone);margin-top:8px">assets/brand-pack/dust-bag.svg &middot; mailer-box.svg</p></div>
+    <div class="card"><h3 class="serif">Scripture paper</h3><p>A scripture card in every order - the verse of the hidden word.</p><p class="mono" style="font-size:9px;color:var(--stone);margin-top:8px">assets/brand-pack/scripture-paper.svg</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card"><h3 class="serif">Logo, primary</h3><p>logo-primary.svg &middot; logo-horizontal.svg</p></div>
+    <div class="card"><h3 class="serif">Wordmark</h3><p>logo-wordmark.svg &middot; logo-wordmark-bone.svg</p></div>
+    <div class="card"><h3 class="serif">Monogram &amp; cross</h3><p>monogram-v.svg &middot; cross-mark.svg</p></div>
+    <div class="card"><h3 class="serif">Care label</h3><p>care-label.svg with the hidden-word line.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">The full pack is in the vault</div>
+  <h2>Source documents</h2>
+  <table>
+    <tr><th>Document</th><th>What it covers</th><th>Where</th></tr>
+    <tr><td>brand-strategy.md</td><td>Positioning, customer, competitive frame</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>brand-book.html</td><td>The full visual book</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>naming-taglines-messaging.md</td><td>Name system, taglines, message hierarchy</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>collection-one-line-sheet.md</td><td>Chapter I styles, SRP, COGS assumptions</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>pricing-and-financial-model.md</td><td>Price band logic and margin model</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>instagram-kit.md</td><td>Social voice, grids, captions</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>trademark-and-ops-checklist.md</td><td>Pre-launch legal gates</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+    <tr><td>launch-plan-90-days.md</td><td>The 90-day calendar</td><td class="mono" style="font-size:10px">assets/brand-pack/</td></tr>
+  </table>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 01 BRAND BIBLE &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

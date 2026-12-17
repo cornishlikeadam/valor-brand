@@ -1,0 +1,64 @@
+# VALOR · FASHION SUPERHUMANS · Series One
+
+## Set checklist · 40 cards
+
+| # | Champion | Type | Sport | Rarity | Hidden word |
+|---|---|---|---|---|---|
+| 01 | KAI SPEEDWELL | VOLT | 4×100 RELAY | ● COMMON | ISA 40:31 |
+| 02 | NYX BOLT | VOLT | 110M HURDLES | ◆ RARE | PSA 18:33 |
+| 03 | ZION VOLT | VOLT | BLOCK START | ★ ULTRA | 1CO 9:24 |
+| 04 | RUA FLASH | VOLT | MARATHON | ◆ RARE | HEB 12:1 |
+| 05 | SKYE CIRCUIT | VOLT | 4×100 ANCHOR | ✦ LEGEND | PHP 3:14 |
+| 06 | MALACHI HEAT | FLAME | POINT GUARD | ◆ RARE | EPH 6:10 |
+| 07 | COACH SOL | FLAME | HEAD COACH | ★ ULTRA | PRO 3:5 |
+| 08 | VERA FLAME | FLAME | SHOOTING GUARD | ✦ LEGEND | LUK 1:38 |
+| 09 | TITUS DUNK | FLAME | CENTER | ● COMMON | 2SA 22:34 |
+| 10 | JUNE BUCKETS | FLAME | SMALL FORWARD | ● COMMON | ECC 9:11 |
+| 11 | NOAH TIDE | TIDE | BUTTERFLY | ◆ RARE | ISA 43:2 |
+| 12 | MARA SURF | TIDE | SURFING | ★ ULTRA | PSA 93:4 |
+| 13 | JACE DIVE | TIDE | DIVING | ● COMMON | MAT 14:29 |
+| 14 | COACH BROOK | TIDE | WATER POLO COACH | ◆ RARE | AMO 5:24 |
+| 15 | LYDIA PORT | TIDE | OPEN WATER | ★ ULTRA | ACT 16:14 |
+| 16 | ELI STRONG | STONE | FOOTBALL | ● COMMON | PSA 37:23 |
+| 17 | DEACON MOSS | STONE | DEFENSIVE TACKLE | ◆ RARE | NEH 4:14 |
+| 18 | HANA STONE | STONE | WEIGHTLIFTING | ★ ULTRA | ISA 40:29 |
+| 19 | ROCK SAMSON | STONE | STRONGMAN | ✦ LEGEND | PSA 118:22 |
+| 20 | MIRIAM MOUNTAIN | STONE | BOULDERING | ◆ RARE | HAB 3:19 |
+| 21 | ASA WIND | GALE | SAILING | ● COMMON | JHN 3:8 |
+| 22 | ZORA SKY | GALE | HIGH JUMP | ◆ RARE | DEU 33:27 |
+| 23 | LEO KITE | GALE | SKATEBOARD | ★ ULTRA | PSA 119:105 |
+| 24 | NINA GALE | GALE | VOLLEYBALL | ● COMMON | ROM 8:37 |
+| 25 | OBI AIR | GALE | PARAGLIDING | ● COMMON | PSA 55:6 |
+| 26 | JABEZ IRON | IRON | BOXING | ◆ RARE | 2TI 4:7 |
+| 27 | SIFU STEEL | IRON | KUNG FU | ✦ LEGEND | PRO 4:12 |
+| 28 | GRACE FENCE | IRON | FENCING | ★ ULTRA | HEB 4:12 |
+| 29 | TOMA WRESTLE | IRON | WRESTLING | ● COMMON | GEN 32:28 |
+| 30 | HOPE BEAM | IRON | BALANCE BEAM | ◆ RARE | PSA 139:14 |
+| 31 | DAWN ACE | LUMEN | TENNIS | ◆ RARE | PHP 4:13 |
+| 32 | PARSIFAL GREEN | LUMEN | GOLF | ● COMMON | PSA 23:2 |
+| 33 | CY CYCLONE | LUMEN | CYCLING | ★ ULTRA | GAL 6:9 |
+| 34 | IVY ICE | LUMEN | FIGURE SKATING | ✦ LEGEND | PSA 51:10 |
+| 35 | NOEL LIGHT | LUMEN | TORCHBEARER | ★ ULTRA | JHN 1:5 |
+| 36 | SHADOW JAMES | SHADE | STREETBALL | ● COMMON | 1CO 9:26 |
+| 37 | LILITH NIGHT | SHADE | BREAKDANCE | ◆ RARE | PSA 149:3 |
+| 38 | ONYX REED | SHADE | PARKOUR | ★ ULTRA | PRO 4:12 |
+| 39 | VEX SKATE | SHADE | ROLLER SKATING | ● COMMON | ECC 3:4 |
+| 40 | THE ARMORBEARER | LUMEN | THE WHOLE ARMOR | ✠ SECRET | EPH 6:11 |
+
+## Distribution
+
+- ● COMMON - 12
+- ◆ RARE - 12
+- ★ ULTRA (holo) - 10
+- ✦ LEGEND (holo) - 5
+- ✠ SECRET - 1
+
+## Files
+
+- `cards.html` - the full set, readable in any browser, printable
+- `cards.json` - structured card data
+- `card-back.svg` - the shared card back
+- `booster-pack.svg` - foil booster wrapper
+- `generate_cards.py` - regenerates everything
+
+_Soli Deo Gloria._

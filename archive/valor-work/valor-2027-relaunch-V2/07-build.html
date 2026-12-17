@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR 2027 - VII The Build</title>
+<style>
+/* VALOR 2027 - V2 "Night Dossier" design system - complete new alternate version */
+:root{
+  --ink:#0B0B0F; --panel:#12121A; --panel2:#171724; --line:#26263A;
+  --bone:#F2EEE4; --muted:#A7A296; --faint:#6E6A60;
+  --gilt:#C9A24B; --rust:#B4532F; --indigo:#6E8BB0; --sage:#7E8C6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:"Helvetica Neue",Inter,Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:"SF Mono",Menlo,monospace}
+.roman{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400}
+.wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+header.bar{position:sticky;top:0;z-index:9;background:rgba(11,11,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;min-height:54px}
+.mark{letter-spacing:.42em;font-size:15px;font-family:Didot,Georgia,serif}
+nav.micro{font-family:"SF Mono",Menlo,monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+nav.micro a{margin-left:16px;text-decoration:none;border-bottom:1px dotted transparent}
+nav.micro a:hover{border-color:var(--gilt);color:var(--bone)}
+.hero{padding:74px 0 46px;border-bottom:1px solid var(--line);position:relative}
+.hero:after{content:"";display:block;width:120px;height:3px;background:var(--gilt);margin-top:26px}
+.kicker{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gilt)}
+h1{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;font-size:clamp(42px,6.4vw,92px);line-height:1.02;margin:14px 0 0;letter-spacing:.01em}
+h2{font-family:Didot,Georgia,serif;font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.12;margin:6px 0 14px}
+h3{font-family:Didot,Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px}
+.lede{max-width:70ch;color:#CFCABD;font-size:15.5px}
+.lede b{color:var(--bone)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;position:relative}
+.card .idx{position:absolute;top:10px;right:12px;font-family:"SF Mono",Menlo,monospace;font-size:9px;color:var(--faint);letter-spacing:.2em}
+.card p{font-size:13px;color:var(--muted)}
+.card b{color:var(--bone)}
+a.card{text-decoration:none;display:block;transition:border-color .15s ease}
+a.card:hover{border-color:var(--gilt)}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);padding:2px 8px;font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.g{color:var(--gilt);border-color:#4A3D20}
+.tag.r{color:var(--rust);border-color:#4A2A20}
+.tag.s{color:var(--sage);border-color:#33402c}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);font-weight:400}
+td.n{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:#D8D3C6}
+figure{margin:0}
+figcaption{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:7px}
+.plate{background:var(--panel);border:1px solid var(--line);padding:8px}
+.film{width:100%;background:#000;border:1px solid var(--line)}
+.stat{border-top:2px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:38px;line-height:1}
+.stat p{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.note{border-left:3px solid var(--gilt);padding:10px 14px;font-size:13px;color:var(--muted);background:var(--panel)}
+.warn{border-left:3px solid var(--rust);padding:10px 14px;font-size:13px;color:var(--muted);background:var(--panel)}
+footer{padding:34px 0;font-family:"SF Mono",Menlo,monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.looks figure{background:var(--panel);border:1px solid var(--line);padding:7px}
+.looks figcaption{color:var(--muted)}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.looks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3,.g4,.looks{grid-template-columns:1fr}nav.micro{display:none}}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="mark">VALOR</div>
+  <nav class="micro"><a href="index.html">DOSSIER</a><a href="06-business.html">PREV</a><a href="08-gates.html">NEXT &middot; VIII GATES</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kicker">Section VII &middot; the build &middot; investor-funded</div>
+  <h1 style="font-size:clamp(38px,5vw,68px)">WHAT IT TAKES<br>TO SHIP</h1>
+  <p class="lede" style="margin-top:20px">None of this is executed in this edition: the human shoot, the samples, the inventory, the channel and the ads are costed plans. What exists here is the creative proof and the plan. What is missing is money and a day on the calendar.</p>
+  <p><span class="tag r">NOT DONE</span><span class="tag">COSTED NEXT PHASE</span></p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan 01</div>
+  <h2>One day, Savannah</h2>
+  <table>
+    <tr><th>Piece</th><th>Plan</th></tr>
+    <tr><td>Goal</td><td>Real faces in the real garments - the human proof under the synthetic proof.</td></tr>
+    <tr><td>Locations</td><td>Ferry dock, laundromat after close, barbershop, diner, record store, rooftop - the Night Shift set.</td></tr>
+    <tr><td>Cast</td><td>Lead athlete-creator + 5 faces (2W/3M, 19-30), 1 mentor face for film stills.</td></tr>
+    <tr><td>Crew</td><td>Photographer, phone shooter, stylist, MUA for 2 faces. Borrowed locations after hours.</td></tr>
+    <tr><td>Deliverables</td><td>12 editorial plates as human twins of the synthetic set + 20 phone frames + BTS clips.</td></tr>
+    <tr><td>Prop rule</td><td>The impossible thing stays a real prop: halo ring, bell, fog machine. Locals as extras, deadpan.</td></tr>
+  </table>
+  <div class="grid g2">
+    <div class="card"><span class="idx">LEAN</span><h3>Indie day</h3><p>Owned phones, borrowed locations, student crew - low four figures.</p></div>
+    <div class="card"><span class="idx">FULL</span><h3>Agency day</h3><p>Full crew, rentals, permits - five figures.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan 02</div>
+  <h2>Samples: shape, fit, photo</h2>
+  <table>
+    <tr><th>Round</th><th>What it proves</th></tr>
+    <tr><td>Prototype</td><td>Pattern and silhouette; the print does not melt or morph; relief method for the lion confirmed.</td></tr>
+    <tr><td>Fit sample</td><td>XS-XXL graded run; the hidden-word placements locked.</td></tr>
+    <tr><td>Photo sample</td><td>Final placement, embroidery, and the gilt zip-pull cross.</td></tr>
+  </table>
+  <p class="lede" style="font-size:13px">Hero six first: Breastplate hoodie, Lion tee, David denim jacket, Lamb knit, Shield varsity, S.D.G. leather jacket (Atelier, sample last). Sourcing per line sheet: Portugal cut-and-sew, Italy leather. MOQs and lead times come from quotes, not guesses.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan 03</div>
+  <h2>Inventory: waitlist first</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Sequence</h3><p>Waitlist (film funnel) &rarr; core 6 heroes &rarr; Friday 7PM drop &rarr; restock vote &rarr; Atelier 20 units last.</p></div>
+    <div class="card"><h3>Size curve</h3><p>Ask size at signup; put depth on L/XL from data, not instinct.</p></div>
+    <div class="card"><h3>Cash rule</h3><p>Never commit the full COGS before the waitlist threshold; split hero tranche and chase tranche.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan 04 &amp; 05</div>
+  <h2>The channel and the ads</h2>
+  <div class="grid g2">
+    <div class="card"><span class="idx">CHANNEL</span><h3>VALOR MY HEAD</h3><p>Launch on the Ep.2 premiere. Shorts Monday/Wednesday, premieres Friday. Every film ends in a question and a waitlist prompt. Measure saves, shares, joins - not views.</p></div>
+    <div class="card"><span class="idx">ADS</span><h3>Spend gated</h3><p>Creatives are ready from this edition (looks + film cut-downs). The ladder: daily test cells &rarr; kill by waitlist-join cost &rarr; scale winners into the drop window &rarr; retarget viewers. No dollar is spent until the landing QA passes.</p></div>
+  </div>
+  <div class="warn" style="margin-top:14px"><b>Landing QA gate:</b> kendren.us (the QR target on the poster art) must resolve, and the waitlist must capture size and colorway, before any ad or print run. Unverified in this edition.</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Plan 06</div>
+  <h2>The 2027 site</h2>
+  <table>
+    <tr><th>Phase</th><th>What happens</th></tr>
+    <tr><td>1 - redesign in place</td><td>New hero from Night Shift, evergreen drop bar (the Black Friday preorder hero is stale), fixed nav, rewritten story, lookbook and film embeds, waitlist with size capture.</td></tr>
+    <tr><td>2 - commerce upgrade</td><td>Shopify when SKU count or checkout needs outgrow the builder; keep the domain and lists.</td></tr>
+    <tr><td>3 - launch</td><td>Relaunch with the Ep.2 premiere; ads only after landing QA.</td></tr>
+  </table>
+  <p class="lede" style="font-size:13px">The mock in <a href="site.html">the site section</a> is an approval artifact. Deploying needs the client&rsquo;s credentials and sign-off - neither is held here.</p>
+</div></section>
+
+<footer><div class="wrap">VALOR &middot; VII THE BUILD &middot; 2027 &middot; S.D.G.</div></footer>
+</body>
+</html>

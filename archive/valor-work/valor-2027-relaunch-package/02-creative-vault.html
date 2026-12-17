@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 02 Creative Vault</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+<style>
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.looks figure{background:#19181b;padding:10px}
+.looks figcaption{color:var(--sand)}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.films figure{border:1px solid var(--noir);padding:6px;background:#fff}
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.refs figure{border:1px solid var(--noir);padding:6px;background:#fff}
+@media(max-width:900px){.looks{grid-template-columns:1fr 1fr}.films,.refs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.looks,.films,.refs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="01-brand-bible.html">PREV</a><a href="03-product-and-customer.html">NEXT - PRODUCT</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 02</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">CREATIVE VAULT</h1>
+  <p class="lede">Season 1 is the proof that the world already works. Season 2 is new work in the same DNA - Night Shift, no repeated impossible thing. The Ep.1 trailer and the photoreal teaser were produced inside the $10 generation budget and edited locally.</p>
+</div></section>
+
+<section class="band dark-band dark"><div class="wrap">
+  <div class="k">Produced film - VALOR MY HEAD</div>
+  <h2>Ep.1 - &ldquo;The Halo Won&rsquo;t Turn Off&rdquo; (trailer)</h2>
+  <div class="two" style="margin-top:16px">
+    <figure>
+      <video class="film" controls preload="metadata" poster="assets/img/looks-9x16/12-rooftop-halo-shadow.jpg">
+        <source src="assets/video/VALOR-Ep1-trailer.mp4" type="video/mp4">
+        Your browser can&rsquo;t play this video. The file is at assets/video/VALOR-Ep1-trailer.mp4
+      </video>
+      <figcaption>82 seconds &middot; 1080&times;1920 &middot; original adult animation &middot; a trailer, not the full episode</figcaption>
+      <p class="cap" style="margin-top:6px">Player won&rsquo;t open on your device? Open the file directly: <a href="assets/video/VALOR-Ep1-trailer.mp4">VALOR-Ep1-trailer.mp4</a></p>
+    </figure>
+    <div>
+      <p class="lede" style="font-size:14px">Kai (19, lacrosse, skeptic, halo that won&rsquo;t turn off) asks the question every believer is afraid to say out loud: <i>why does suffering feel louder than heaven?</i> Eli (67, mentor) doesn&rsquo;t answer it - he sits in it with him.</p>
+      <p class="lede" style="font-size:14px;margin-top:10px">The spine is honest: <b>Psalm 13</b> (the complaint), <b>Job</b> (the old complaint), <b>John 9</b> (a born question), <b>Romans 8</b> (creation groans), <b>Revelation 21</b> (the end of the answer). Each scripture card is a real reference, not a vibe.</p>
+      <p class="pill-row"><span class="tag">KAI - SERIES LEAD</span><span class="tag">ELI - MENTOR</span><span class="tag">VEo HERO SCENE - DIALOGUE + AUDIO</span></p>
+    </div>
+  </div>
+  <div style="margin-top:28px;max-width:560px">
+    <div class="k">Real-lane teaser - the same world, lived in</div>
+    <h3 class="serif" style="margin:8px 0">Night Shift - Savannah after dark</h3>
+    <video class="film" controls preload="metadata" poster="assets/img/looks-9x16/01-ferry-bell.jpg">
+      <source src="assets/video/VALOR-NightShift-real-teaser.mp4" type="video/mp4">
+      Your browser can&rsquo;t play this video. The file is at assets/video/VALOR-NightShift-real-teaser.mp4
+    </video>
+    <p class="cap">16 seconds &middot; photoreal lane &middot; two clips + title cards</p>
+    <p class="cap" style="margin-top:6px">Player won&rsquo;t open on your device? Open the file directly: <a href="assets/video/VALOR-NightShift-real-teaser.mp4">VALOR-NightShift-real-teaser.mp4</a></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Season 02 - Night Shift</div>
+  <h2>Twelve new looks</h2>
+  <p class="lede" style="font-size:14px;margin-bottom:8px">Generated at 4K on Gemini 3 Pro Image, cropped for the magazine (4:5) and for social (9:16). Nine are production-ready; three carry a subtle impossible cue (diner, record, flower) and are flagged in the shot list instead of hidden.</p>
+  <div class="looks" style="margin-top:14px">
+    <figure><img src="assets/img/looks-4x5/01-ferry-bell.jpg" alt=""><figcaption>LOOK 01 - FERRY BELL</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/02-laundromat-fog-ring.jpg" alt=""><figcaption>LOOK 02 - FOG RING</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/03-barber-late-reflection.jpg" alt=""><figcaption>LOOK 03 - TWO SECONDS LATE</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/04-busstop-paint-up.jpg" alt=""><figcaption>LOOK 04 - PAINT DRIPPED UP</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/05-locker-steam-dove.jpg" alt=""><figcaption>LOOK 05 - STEAM LEFT FIRST</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/06-diner-jukebox-voted.jpg" alt=""><figcaption>LOOK 06 - THE JUKEBOX VOTED</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/07-record-backward-vinyl.jpg" alt=""><figcaption>LOOK 07 - RAN BACKWARD</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/08-library-ladder-helped.jpg" alt=""><figcaption>LOOK 08 - THE LADDER HELPED</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/09-stairwell-shadow-first.jpg" alt=""><figcaption>LOOK 09 - ANSWERED FIRST</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/10-flower-bouquet-arch.jpg" alt=""><figcaption>LOOK 10 - ARRANGED ITSELF</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/11-arcade-rain-up.jpg" alt=""><figcaption>LOOK 11 - RAINED UP</figcaption></figure>
+    <figure><img src="assets/img/looks-4x5/12-rooftop-halo-shadow.jpg" alt=""><figcaption>LOOK 12 - THE SHADOW WORE IT FIRST</figcaption></figure>
+  </div>
+  <p class="cap" style="margin-top:12px">Full-res originals: valor-ugc-season2/02-generated &middot; 9:16 crops in assets/img/looks-9x16 &middot; prompts verbatim in assets/docs/prompts-12.md &middot; call IDs and costs in assets/docs/gen-log.json</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Season 01 - the films that built the world</div>
+  <h2>Twelve films, one Savannah</h2>
+  <p class="lede" style="font-size:14px">Each film is a vertical 10&ndash;12s piece built around one impossible thing. Season 2 maps against this list 1:1 so nothing repeats.</p>
+  <div class="films" style="margin-top:14px">
+    <figure><img src="assets/img/s1/01-lion-in-the-square.jpg" alt=""><figcaption>01 THE LION IN THE SQUARE</figcaption></figure>
+    <figure><img src="assets/img/s1/02-throne-room.jpg" alt=""><figcaption>02 THRONE ROOM</figcaption></figure>
+    <figure><img src="assets/img/s1/03-the-painting-walks.jpg" alt=""><figcaption>03 THE PAINTING WALKS</figcaption></figure>
+    <figure><img src="assets/img/s1/04-market-day.jpg" alt=""><figcaption>04 MARKET DAY</figcaption></figure>
+    <figure><img src="assets/img/s1/05-the-puffer-breathes.jpg" alt=""><figcaption>05 THE PUFFER BREATHES</figcaption></figure>
+    <figure><img src="assets/img/s1/06-balaclava-bottle.jpg" alt=""><figcaption>06 BALACLAVA BOTTLE</figcaption></figure>
+    <figure><img src="assets/img/s1/07-halo-at-practice.jpg" alt=""><figcaption>07 HALO AT PRACTICE</figcaption></figure>
+    <figure><img src="assets/img/s1/08-the-arch-phone.jpg" alt=""><figcaption>08 THE ARCH PHONE</figcaption></figure>
+    <figure><img src="assets/img/s1/09-socks-in-the-chapel.jpg" alt=""><figcaption>09 SOCKS IN THE CHAPEL</figcaption></figure>
+    <figure><img src="assets/img/s1/10-red-backpack-relief.jpg" alt=""><figcaption>10 RED BACKPACK RELIEF</figcaption></figure>
+    <figure><img src="assets/img/s1/11-last-supper-table.jpg" alt=""><figcaption>11 THE LAST SUPPER TABLE</figcaption></figure>
+    <figure><img src="assets/img/s1/12-carnaval-in-savannah.jpg" alt=""><figcaption>12 CARNAVAL IN SAVANNAH</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Ep.1 character &amp; world references</div>
+  <h2>Kai, Eli, and the two worlds</h2>
+  <div class="refs" style="margin-top:14px">
+    <figure><img src="assets/img/R1-kai-hero.jpg" alt=""><figcaption>KAI - SERIES LEAD</figcaption></figure>
+    <figure><img src="assets/img/R2-eli-mentor.jpg" alt=""><figcaption>ELI - MENTOR</figcaption></figure>
+    <figure><img src="assets/img/R3-workshop-world.jpg" alt=""><figcaption>THE SIGNAL WORKSHOP</figcaption></figure>
+    <figure><img src="assets/img/R4-practice-world.jpg" alt=""><figcaption>NIGHT PRACTICE - HALO FLICKER</figcaption></figure>
+  </div>
+  <p class="cap" style="margin-top:12px">Web-sized derivatives shown; 4K masters in valor-ugc-season2/05-ep1-refs</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Interactive extras</div>
+  <h2>Cards and UGC board</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3 class="serif">Fashion Superhumans - 40 cards</h3><p>Open the full card set as a page, with booster pack, back design and checklist.</p>
+      <p class="mono" style="font-size:10px;margin-top:8px"><a href="assets/cards/cards.html">assets/cards/cards.html</a></p></div>
+    <div class="card"><h3 class="serif">UGC content board</h3><p>40 supplied fits, 80 crops, hook scripts and 8 hero concepts, on one board.</p>
+      <p class="mono" style="font-size:10px;margin-top:8px"><a href="assets/cards/ugc-content-board.html">assets/cards/ugc-content-board.html</a></p></div>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 02 CREATIVE VAULT &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALOR · Lookbook · Chapter I</title>
+<link rel="icon" href="../02-identity/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bone:#F6F2EA;--noir:#141416;--espresso:#4F3E32;--sand:#D6C8B5;--stone:#8C867E;--rust:#A3472E;--indigo:#63809A;--gilt:#CE9F6E;
+    --serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif;
+    --edit:"Cormorant Garamond",Baskerville,Georgia,serif;
+    --sans:"Helvetica Now Text","Inter","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bone);color:var(--noir);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .page{max-width:1160px;margin:0 auto;padding:0 40px}
+
+  /* cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+  .cover .k{font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--stone);margin-bottom:30px}
+  .cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1.05;letter-spacing:.02em}
+  .cover h1 em{font-family:var(--edit);font-style:italic}
+  .cover .sub{font-family:var(--edit);font-style:italic;font-size:22px;color:var(--espresso);margin-top:22px}
+  .cover .foot{position:absolute;bottom:28px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone)}
+  .cover .cross{width:44px;margin-bottom:34px}
+  .cover .rule{width:64px;height:1px;background:var(--gilt);margin:34px auto 0}
+
+  /* spreads */
+  .spread{padding:96px 0;border-bottom:1px solid rgba(20,20,22,.12)}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--stone)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,46px);margin:12px 0 26px;letter-spacing:.02em}
+  p{max-width:64ch;margin-bottom:14px}
+  .lede{font-family:var(--edit);font-size:23px;line-height:1.45;max-width:52ch}
+
+  /* moodboard */
+  .mood{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+  .mood figure{border:1px solid rgba(20,20,22,.12);overflow:hidden;background:#fff}
+  .mood img{width:100%;display:block}
+  .mood figcaption{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);padding:9px 11px;border-top:1px solid rgba(20,20,22,.08)}
+
+  /* palette */
+  .pal{display:grid;grid-template-columns:repeat(8,1fr);margin-top:30px;border:1px solid rgba(20,20,22,.12)}
+  .pal div{height:120px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+  .pal b{font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.04em;text-transform:none;margin-bottom:2px}
+
+  /* looks */
+  .looks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+  .look{border:1px solid rgba(20,20,22,.12);display:grid;grid-template-columns:150px 1fr}
+  .look .num{background:var(--noir);color:var(--bone);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:22px;text-align:center}
+  .look .num .n{font-family:var(--serif);font-size:52px;line-height:1}
+  .look .num .s{font-family:var(--mono);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gilt);margin-top:8px}
+  .look .body{padding:22px}
+  .look h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:6px}
+  .look .pieces{font-size:12px;color:#3b3b3e;margin-bottom:8px}
+  .look .note{font-size:11px;color:var(--stone)}
+
+  /* passage block */
+  .word{background:var(--noir);color:var(--bone);padding:90px 40px;text-align:center}
+  .word .inner{max-width:760px;margin:0 auto}
+  .word .k{color:var(--gilt)}
+  .word blockquote{font-family:var(--edit);font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.5;margin-top:26px}
+  .word cite{display:block;font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.32em;color:var(--gilt);margin-top:28px}
+  .vn{font-family:var(--mono);font-size:10px;vertical-align:super;color:var(--gilt);margin-right:3px}
+
+  /* art direction notes */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  ul{padding-left:18px;margin-bottom:14px}
+  li{margin-bottom:7px;max-width:60ch}
+  .tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(20,20,22,.3);padding:4px 9px;margin:0 6px 8px 0}
+
+  footer{padding:60px 40px;text-align:center}
+  footer img{height:22px;margin-bottom:16px}
+  footer .f{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone)}
+
+  @media (max-width:860px){
+    .mood,.looks,.cols{grid-template-columns:1fr}
+    .pal{grid-template-columns:repeat(4,1fr)}
+    .page{padding:0 22px}
+    .look{grid-template-columns:110px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <svg class="cross" viewBox="0 0 100 140" fill="#CE9F6E"><path d="M50 2l5 7-5 7-5-7z"/><path d="M46 16h8v21h-8z"/><path d="M16 37h68v7H16z"/><path d="M46 44h8v68l-4 21-4-21z"/></svg>
+  <div class="k">Lookbook · Chapter I · MMXXVI</div>
+  <h1>The Whole Armor<br><em>a study in faith and fight</em></h1>
+  <div class="sub">VALOR · Christian street luxury</div>
+  <div class="rule"></div>
+  <div class="foot">Soli Deo Gloria · Ephesians 6:10-18</div>
+</header>
+
+<div class="page">
+
+  <!-- moodboard -->
+  <section class="spread">
+    <div class="k">01 · The Moodboard</div>
+    <h2>Where the brand came from.</h2>
+    <p class="lede">156 reference images, one palette. The story starts in the archive you supplied - we read the board, pulled the colors, and built the house on them.</p>
+    <p>The board runs warm: bone paper, city noir, leather brown, desert sand, stone, the rust of old brick, a streak of faded indigo - and one gilt thread of shine. That's the whole wardrobe. Nothing trendy survives the cut.</p>
+    <div class="mood">
+      <figure><img src="moodboard/sheet1.jpg" alt="Moodboard reference sheet 1"><figcaption>Reference sheet 01 · 40 images</figcaption></figure>
+      <figure><img src="moodboard/sheet2.jpg" alt="Moodboard reference sheet 2"><figcaption>Reference sheet 02 · 40 images</figcaption></figure>
+      <figure><img src="moodboard/sheet3.jpg" alt="Moodboard reference sheet 3"><figcaption>Reference sheet 03 · 40 images</figcaption></figure>
+      <figure><img src="moodboard/sheet4.jpg" alt="Moodboard reference sheet 4"><figcaption>Reference sheet 04 · 36 images</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- palette -->
+  <section class="spread">
+    <div class="k">02 · The Palette</div>
+    <h2>Earth and light.</h2>
+    <p>Extracted from the moodboard. Seven colors plus one shine - see <span style="font-family:var(--mono);font-size:12px">02-identity/tokens/tokens.json</span> for full specs.</p>
+    <div class="pal">
+      <div style="background:#F6F2EA;border-right:1px solid rgba(20,20,22,.08)"><b>Bone</b>F6F2EA</div>
+      <div style="background:#141416;color:#F6F2EA"><b>Noir</b>141416</div>
+      <div style="background:#4F3E32;color:#F6F2EA"><b>Espresso</b>4F3E32</div>
+      <div style="background:#D6C8B5"><b>Sand</b>D6C8B5</div>
+      <div style="background:#8C867E;color:#F6F2EA"><b>Stone</b>8C867E</div>
+      <div style="background:#A3472E;color:#F6F2EA"><b>Rust</b>A3472E</div>
+      <div style="background:#63809A;color:#F6F2EA"><b>Indigo</b>63809A</div>
+      <div style="background:#CE9F6E"><b>Gilt</b>CE9F6E</div>
+    </div>
+  </section>
+
+  <!-- art direction -->
+  <section class="spread">
+    <div class="k">03 · Art Direction</div>
+    <h2>Armor in the city.</h2>
+    <p class="lede">The campaign follows six ordinary believers through one golden hour in the city - a barber, a worship leader, a boxer, a courier, a grandmother, a kid on a stoop.</p>
+    <div class="cols">
+      <div>
+        <h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 10px">Look &amp; light</h3>
+        <ul>
+          <li>Golden hour + hard flash: warm ground, cool pop</li>
+          <li>35mm feel, fine grain, no filter</li>
+          <li>Portraits direct to camera, no smiling on cue</li>
+          <li>Set never cleaned up - real streets, real dust</li>
+          <li>Garments always the darkest or the brightest thing in frame</li>
+        </ul>
+        <h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin:18px 0 10px">Casting</h3>
+        <ul>
+          <li>Real communities, not influencers - cast from churches, gyms, barbershops</li>
+          <li>Ages 16-70, all builds; the armor is for everyone</li>
+          <li>Every model gets their hidden word read aloud on set</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 10px">Shot list</h3>
+        <ul>
+          <li>Hero: full look, city depth, flash</li>
+          <li>Detail: hidden word label macro</li>
+          <li>Texture: 520 GSM terry macro, gold stitch</li>
+          <li>Community: hands, exchanged glances, doorways</li>
+          <li>Vertical: 9:16 cutdowns for IG / TikTok</li>
+        </ul>
+        <h3 style="font-family:var(--serif);font-weight:400;font-size:22px;margin:18px 0 10px">Typography on set</h3>
+        <div><span class="tag">Didot caps · widest tracking</span><span class="tag">Cormorant italic</span><span class="tag">Mono reference</span></div>
+        <p style="font-size:12px;color:var(--stone)">Overlay copy is always one verse reference, never the full verse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- looks -->
+  <section class="spread">
+    <div class="k">04 · The Looks</div>
+    <h2>Eight studies.</h2>
+    <p>Each look is a "study" - one idea about wearing faith in the street.</p>
+    <div class="looks">
+      <div class="look"><div class="num"><span class="n">I</span><span class="s">The Watchman</span></div><div class="body"><h3>Study I - The Watchman</h3><div class="pieces">Breastplate Hoodie (Espresso) · Sword Cargo · Helmet Beanie · Gospel Low</div><div class="note">A man on a fire escape at dusk. Hood up, no phone.</div></div></div>
+      <div class="look"><div class="num"><span class="n">II</span><span class="s">The Singer</span></div><div class="body"><h3>Study II - The Singer</h3><div class="pieces">Lamb Knit (Cream) · Solomon Trouser · Belt of Truth</div><div class="note">Worship leader in an empty sanctuary, golden light through stained glass.</div></div></div>
+      <div class="look"><div class="num"><span class="n">III</span><span class="s">The Fighter</span></div><div class="body"><h3>Study III - The Fighter</h3><div class="pieces">Shield Varsity · Lion Tee (Bone) · David Denim</div><div class="note">Boxer wrapping hands in a gym doorway. Calm, not angry.</div></div></div>
+      <div class="look"><div class="num"><span class="n">IV</span><span class="s">The Messenger</span></div><div class="body"><h3>Study IV - The Messenger</h3><div class="pieces">Breastplate Hoodie (Bone) · Gospel Low (Noir) · Beanie</div><div class="note">Courier on a bike, city blur behind, one sharp flash.</div></div></div>
+      <div class="look"><div class="num"><span class="n">V</span><span class="s">The Elder</span></div><div class="body"><h3>Study V - The Elder</h3><div class="pieces">Mary Cardigan · Solomon Trouser · Belt of Truth</div><div class="note">Grandmother on a stoop, arms folded, direct stare.</div></div></div>
+      <div class="look"><div class="num"><span class="n">VI</span><span class="s">The Child</span></div><div class="body"><h3>Study VI - The Child</h3><div class="pieces">Lion Tee (oversized) · Sword Cargo</div><div class="note">Kid leaning on a basketball hoop, tee like a dress.</div></div></div>
+      <div class="look"><div class="num"><span class="n">VII</span><span class="s">The Priest</span></div><div class="body"><h3>Study VII - The Priest</h3><div class="pieces">Solomon Trouser · Lamb Knit · S.D.G. Leather Jacket</div><div class="note">Young pastor in a parking lot after service, jacket over shoulders.</div></div></div>
+      <div class="look"><div class="num"><span class="n">VIII</span><span class="s">The Saint</span></div><div class="body"><h3>Study VIII - The Saint</h3><div class="pieces">Full Atelier look · S.D.G. Leather Jacket · Best pieces</div><div class="note">The finale: every layer, one person, no props. Just the armor.</div></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="word">
+  <div class="inner">
+    <div class="k">The Word</div>
+    <blockquote>
+      <span class="vn">12</span>For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this dark world... <span class="vn">13</span>Therefore put on the full armor of God, so that when the day of evil comes, you may be able to stand your ground.
+      <cite>EPHESIANS 6:12-13</cite>
+    </blockquote>
+  </div>
+</section>
+
+<footer>
+  <img src="../02-identity/logo-wordmark.svg" alt="VALOR">
+  <div class="f">Lookbook · Chapter I · The Whole Armor · Soli Deo Gloria</div>
+</footer>
+
+</body>
+</html>

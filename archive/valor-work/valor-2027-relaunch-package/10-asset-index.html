@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 10 Asset Index</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="09-red-team-approval.html">PREV</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 10</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">ASSET INDEX</h1>
+  <p class="lede">Every file in the vault, counted. 232 files, 103M. Nothing unnamed, nothing claimed that is not on disk.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Package</div>
+  <h2>Pages and sections</h2>
+  <table>
+    <tr><th>Path</th><th>What</th></tr>
+    <tr><td class="mono">index.html</td><td>The door - package index and three pillars</td></tr>
+    <tr><td class="mono">00-investor-board.html</td><td>One-screen investor case</td></tr>
+    <tr><td class="mono">01-brand-bible.html</td><td>House, identity, palette, hidden words, trims</td></tr>
+    <tr><td class="mono">02-creative-vault.html</td><td>Films, stills, refs, video embeds, cards, UGC board</td></tr>
+    <tr><td class="mono">03-product-and-customer.html</td><td>Line sheet, card set, UGC engine, customer</td></tr>
+    <tr><td class="mono">04-lookbook.html</td><td>Magazine lookbook - Night Shift, 12 looks</td></tr>
+    <tr><td class="mono">05-media-engine.html</td><td>VALOR MY HEAD - Ep.1, slate, lanes, pipeline</td></tr>
+    <tr><td class="mono">06-business-case.html</td><td>Architecture, pricing, budget, scenarios, ask</td></tr>
+    <tr><td class="mono">07-execution-plans.html</td><td>Shoot, samples, inventory, channel, ads, site</td></tr>
+    <tr><td class="mono">08-ops-and-legal.html</td><td>IP guardrail, gates, data, provider terms</td></tr>
+    <tr><td class="mono">09-red-team-approval.html</td><td>Seven lenses, fix log, approval statement</td></tr>
+    <tr><td class="mono">10-asset-index.html</td><td>This page</td></tr>
+    <tr><td class="mono">website-upgrade/homepage-mock.html</td><td>Client homepage redesign mock</td></tr>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Assets on disk</div>
+  <h2>Counts</h2>
+  <div class="grid g4">
+    <div class="stat"><div class="n">18</div><p>HTML pages</p></div>
+    <div class="stat"><div class="n">161</div><p>Images (41 core + 120 UGC fits and crops)</p></div>
+    <div class="stat"><div class="n">2</div><p>Films (82s trailer, 16s teaser)</p></div>
+    <div class="stat"><div class="n">34</div><p>Brand-pack files (+ 7 identity SVGs)</p></div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>Folder</th><th>Files</th><th>Contents</th></tr>
+    <tr><td class="mono">assets/img/</td><td class="tr-num">5</td><td>2 contact sheets, 4 character/world refs</td></tr>
+    <tr><td class="mono">assets/img/s1/</td><td class="tr-num">12</td><td>Season 1 film frames 01&ndash;12</td></tr>
+    <tr><td class="mono">assets/img/looks-4x5/</td><td class="tr-num">12</td><td>Night Shift looks, magazine crop (1080&times;1350)</td></tr>
+    <tr><td class="mono">assets/img/looks-9x16/</td><td class="tr-num">12</td><td>Night Shift looks, social crop (1080&times;1920)</td></tr>
+    <tr><td class="mono">assets/video/</td><td class="tr-num">2</td><td>VALOR-Ep1-trailer.mp4 (82.2s, 51MB) &middot; VALOR-NightShift-real-teaser.mp4 (16.3s, 10MB)</td></tr>
+    <tr><td class="mono">assets/docs/</td><td class="tr-num">10</td><td>Scope, production plans, S2 concept, Ep.1 concept, 12 prompts, red-team scorecard, site audit, gen log, UGC scripts, UGC shot list</td></tr>
+    <tr><td class="mono">assets/brand-pack/</td><td class="tr-num">34</td><td>Strategy, identity SVGs, brand book, line sheet, financial model, social kit, launch plan, legal checklists, moodboard sheets</td></tr>
+    <tr><td class="mono">assets/02-identity/</td><td class="tr-num">7</td><td>Identity SVGs referenced by the brand book (also mirrored flat)</td></tr>
+    <tr><td class="mono">assets/cards/</td><td class="tr-num">4</td><td>cards.html, cards.json, set-checklist.md, UGC content board</td></tr>
+    <tr><td class="mono">assets/style.css</td><td class="tr-num">1</td><td>Shared editorial stylesheet</td></tr>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Provenance</div>
+  <h2>Where every generated asset came from</h2>
+  <p class="lede" style="font-size:14px">All paid generation is logged with call IDs in <span class="mono">assets/docs/gen-log.json</span>: 12 Season 2 stills + 4 refs + 1 test still (Gemini 3 Pro Image) and 13 Seedance Lite clips + 1 Veo 3.1 Fast scene. Total spend <b>$4.065 of the $10 cap</b> - stills/refs $0.525, video $3.54. Eleven submitted video calls returned <span class="mono">task_not_found</span> and were not charged; two missing story beats were re-run with rewritten prompts.</p>
+  <p class="lede" style="font-size:14px;margin-top:10px">Human-supplied sources: 12 Season 1 MP4s, 3 PDFs, Zip A (40 UGC fits, 40 cereal posters, index sheets), Zip B (40 fits + 40 cards), a calendar CSV and a prompt TXT. The Fashion Superhumans set (40 cards) and the UGC pack were built from those sources plus original writing.</p>
+</div></section>
+
+<section class="band dark-band dark"><div class="wrap">
+  <div class="k">Verification rules for this vault</div>
+  <h2>How to check us</h2>
+  <table>
+    <tr><th>Claim</th><th>Check</th></tr>
+    <tr><td>12 S2 looks exist</td><td>count files in assets/img/looks-4x5/</td></tr>
+    <tr><td>Trailer is 82s</td><td>ffprobe assets/video/VALOR-Ep1-trailer.mp4</td></tr>
+    <tr><td>$4.07 spent</td><td>assets/docs/gen-log.json - call IDs reconcile with treg billing</td></tr>
+    <tr><td>40 cards</td><td>assets/cards/cards.json length</td></tr>
+    <tr><td>Human shoot not done</td><td>no human-shoot files exist - by design, it is a plan (07)</td></tr>
+  </table>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 10 ASSET INDEX &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

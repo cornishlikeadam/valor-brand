@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 08 Ops &amp; Legal</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="07-execution-plans.html">PREV</a><a href="09-red-team-approval.html">NEXT - GATE</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 08</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">OPS &amp; LEGAL</h1>
+  <p class="lede">The unglamorous half: what is ours, what is borrowed, what must be searched before a single garment prints. Nothing here is legal advice; it is the checklist a lawyer executes.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <div class="k">The original-art guardrail</div>
+    <h2>Ours, or clearly free</h2>
+    <ul style="font-size:14px;line-height:1.9;padding-left:18px">
+      <li><b>Original characters only.</b> Kai and Eli are original designs. No Rick-and-Morty likenesses, no other show&rsquo;s character designs - only the energy of a two-hander that respects its audience.</li>
+      <li><b>No borrowed logos.</b> No other brand&rsquo;s marks appear in any frame; VALOR is the only wordmark on set.</li>
+      <li><b>No celebrity likeness.</b> AI-generated people are fictional; any likeness resemblance is coincidental and must be re-rolled if it lands on a real person.</li>
+      <li><b>Scripture art is public domain</b> where the source is (Renaissance paintings, engravings); each reference is credited in the lookbook and episode notes.</li>
+      <li><b>Music:</b> licensed or original only. The trailer currently ships with the Veo scene&rsquo;s generated audio and no music bed - a licensed score is the next phase.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="k">Pre-launch legal gates</div>
+    <table>
+      <tr><th>Gate</th><th>Status</th></tr>
+      <tr><td>Trademark search + filing, VALOR (apparel class)</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>Trademark search + filing, VALOR MY HEAD (entertainment class)</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>Confirm kendren.us QR target resolves (Zip A posters)</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>Music license for the film lane</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>Factory quotes to replace planning COGS</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>Client sign-off on GoDaddy deploy + pricing architecture</td><td><span class="tag gate">OPEN</span></td></tr>
+      <tr><td>LLC + contracts (manufacturer, photographer, talent releases)</td><td><span class="tag">PLANNED</span></td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Data &amp; privacy</div>
+  <h2>Collect little, say why</h2>
+  <div class="grid g3">
+    <div class="card"><h3 class="serif">Waitlist</h3><p>Email, size, colorway vote. Explicit consent checkbox; one purpose; deletion on request. Size capture is what makes the inventory plan better than guessing.</p></div>
+    <div class="card"><h3 class="serif">SMS</h3><p>Separate opt-in from email. Drop alerts only. STOP honored automatically.</p></div>
+    <div class="card"><h3 class="serif">Analytics</h3><p>Minimum viable: page views, waitlist joins, ad cost per join. No selling of data, ever.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Generated content &amp; provider terms</div>
+  <h2>How the AI work is governed</h2>
+  <table>
+    <tr><th>Question</th><th>Position</th></tr>
+    <tr><td>Who owns the generated stills and clips?</td><td>Per the generation provider&rsquo;s terms (treg/replicate routes); the brand&rsquo;s use is commercial. Keep call IDs as provenance - assets/docs/gen-log.json.</td></tr>
+    <tr><td>Can a generated face land on a real person?</td><td>If it does, the take is rejected and re-generated. Two takes per scene exist precisely for this.</td></tr>
+    <tr><td>Disclosure of AI in ads?</td><td>Where required by platform rules, disclose; synthetic models are never presented as human customers.</td></tr>
+    <tr><td>Reference images of the client&rsquo;s garments?</td><td>Used only to dress the brand&rsquo;s own characters; never resold as standalone images.</td></tr>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Operations at a glance</div>
+  <h2>Who does what</h2>
+  <table>
+    <tr><th>Function</th><th>Now</th><th>Next phase</th></tr>
+    <tr><td>Creative direction</td><td>Founder</td><td>Founder + creative director hire</td></tr>
+    <tr><td>Manufacturing liaison</td><td>Contract</td><td>Agent + factory relationships (Portugal / Italy)</td></tr>
+    <tr><td>Photography</td><td>AI + UGC</td><td>Human shoot (Savannah, one day)</td></tr>
+    <tr><td>PR</td><td>Freelance</td><td>Launch press kit (in brand pack)</td></tr>
+    <tr><td>Fulfillment</td><td>Garage</td><td>3PL trigger at volume threshold</td></tr>
+    <tr><td>Film production</td><td>AI-assisted, edited locally</td><td>Reviewer pass + music + full episode</td></tr>
+  </table>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 08 OPS &amp; LEGAL &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+{
+  "route": "reapi.image-gen.gemini-3-pro-image (Gemini 3 Pro Image preview), 9:16",
+  "balance_before_batch_usd": 10.701835,
+  "cap_usd": 10.0,
+  "stills": [
+    {
+      "n": 1,
+      "slug": "01-ferry-bell",
+      "call_id": "01a2829ca801723f90976167c56d7c0e",
+      "task_id": "task_01a2829caaf47001b05591e7f1abdda6",
+      "resolution": "1K (test)",
+      "reserved_usd": 0.03,
+      "status": "succeeded",
+      "file": "02-generated/01-ferry-bell.jpg",
+      "qa": "PASS photoreal night dock, bell, swag stance, VALOR legible; minor cap patch mark"
+    },
+    {
+      "n": 2,
+      "slug": "02-laundromat-fog-ring",
+      "call_id": "01a282aa66c47726b34d0f2d4340c0e3",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 3,
+      "slug": "03-barber-late-reflection",
+      "call_id": "01a282aa66ab78b6b654d885b7e5c5ad",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 4,
+      "slug": "04-busstop-paint-up",
+      "call_id": "01a282aa67997edebeb11437f89bde12",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 5,
+      "slug": "05-locker-steam-dove",
+      "call_id": "01a282aa681c7c39b2704d277ebc3d69",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 6,
+      "slug": "06-diner-jukebox-voted",
+      "call_id": "01a282aa670c72498fc2be0d87e0deb1",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 7,
+      "slug": "07-record-backward-vinyl",
+      "call_id": "01a282aa68417556ba8e7cb6f79dedb1",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 8,
+      "slug": "08-library-ladder-helped",
+      "call_id": "01a282aa677476a995706c615dcaa9ec",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 9,
+      "slug": "09-stairwell-shadow-first",
+      "call_id": "01a282aa67987dc8b7586815ce3822cc",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 10,
+      "slug": "10-flower-bouquet-arch",
+      "call_id": "01a282aa67697abf84275bb151bca3ba",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 11,
+      "slug": "11-arcade-rain-up",
+      "call_id": "01a282aa670a77259466eaf67bdfdfad",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    },
+    {
+      "n": 12,
+      "slug": "12-rooftop-halo-shadow",
+      "call_id": "01a282aa670b75f3ab3631f54099f999",
+      "resolution": "4K",
+      "reserved_usd": 0.033,
+      "status": "submitted"
+    }
+  ],
+  "video": {
+    "route": "replicate.video-gen.seedance-1-lite (720p, 9:16) + replicate.video-gen.veo-3.1-fast (hero dialogue, 8s 1080p with audio)",
+    "rate_usd": {
+      "seedance_lite_720p_per_s": 0.036,
+      "veo_31_fast_per_s_audio": 0.15
+    },
+    "calls": [
+      {
+        "slug": "ep1-s01-test",
+        "call_id": "01a282acd7e374feb0bb398c0586fde1",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded",
+        "note": "practice halo animation test; output 1248x1664 (3:4), center-cropped to 9:16 in edit"
+      },
+      {
+        "slug": "ep1-s02-t1",
+        "call_id": "01a282ae8ab27f3ca83e83a05df5fa5b",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s02-t2",
+        "call_id": "01a282ae8adb7ae98aaeb95ca49aa7e4",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s03-t2",
+        "call_id": "01a282ae8ac37eed84b95b99ed2aca92",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s05-t1",
+        "call_id": "01a282ae8aaa7c5b8c9a29741a8d33c6",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s05-t2",
+        "call_id": "01a282ae8ac37755ab3a81108a33c275",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s07-t2",
+        "call_id": "01a282aeac09797fbc729046344eb0d1",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s09-t2",
+        "call_id": "01a282aeac08749f9f6a83f0f1724f47",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "ep1-s10-t2",
+        "call_id": "01a282aeac1d7fae89903ff8d69fe2ad",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded"
+      },
+      {
+        "slug": "real-t2-locker-steam",
+        "call_id": "01a282aeac0d763ca3b5b98e354e95d2",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded",
+        "note": "photoreal lane"
+      },
+      {
+        "slug": "real-t3-dock-bell",
+        "call_id": "01a282aeac0c764880c20e8f62a930f8",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded",
+        "note": "photoreal lane"
+      },
+      {
+        "slug": "ep1-s08-veo",
+        "call_id": "01a282aed26b77af9e274cc3cfd53fc4",
+        "model": "veo-3.1-fast",
+        "seconds": 8,
+        "cost_usd": 1.2,
+        "status": "succeeded",
+        "note": "hero dialogue scene with audio, 1080x1920"
+      },
+      {
+        "slug": "ep1-s04-t3",
+        "call_id": "01a282b51744736fb419cfa3c6822b75",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded",
+        "note": "retry after task_not_found"
+      },
+      {
+        "slug": "ep1-s06-t3",
+        "call_id": "01a282b5173a7238b39c550834738b23",
+        "model": "seedance-1-lite",
+        "seconds": 5,
+        "cost_usd": 0.18,
+        "status": "succeeded",
+        "note": "retry after task_not_found"
+      }
+    ],
+    "failed_no_charge": [
+      {
+        "slug": "ep1-s01-t2",
+        "call_id": "01a282ae8ac87edcac1dd304a5f9c57a",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s03-t1",
+        "call_id": "01a282ae8bd87d1caa8e9ba0ac8c76b1",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s04-t1",
+        "call_id": "01a282ae8a9b74afb5989a7b56829285",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s04-t2",
+        "call_id": "01a282ae8acc78b4bd25c05ae6de7ecf",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s06-t1",
+        "call_id": "01a282aeac267f26adee3ed1f22aa647",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s06-t2",
+        "call_id": "01a282aeac2a7192adc29f8745e87260",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s07-t1",
+        "call_id": "01a282aead3c7894b571c6807bceecc6",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s09-t1",
+        "call_id": "01a282aeac0c755ba8cd5f5f9ad30cd9",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "ep1-s10-t1",
+        "call_id": "01a282aeac297b62b78322de5960d3f1",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "real-t1-practice-wide",
+        "call_id": "01a282aeac687589bbe97edc7a7d0647",
+        "state": "task_not_found"
+      },
+      {
+        "slug": "real-t4-rooftop-ring",
+        "call_id": "01a282aeac177b96b6c7afe10b7ac73c",
+        "state": "task_not_found"
+      }
+    ],
+    "video_spend_usd": 3.54,
+    "deliverables": {
+      "trailer": "VALOR-Ep1-trailer.mp4 (82.2s, 20 scenes/cards)",
+      "teaser": "VALOR-NightShift-real-teaser.mp4 (16.25s)"
+    },
+    "spend_note": "13 Seedance Lite clips x $0.18 + 1 Veo 3.1 Fast hero (8s, audio) x $1.20 = $3.54. 11 submitted calls returned task_not_found and held no reservation (no charge)."
+  },
+  "spend_summary_usd": {
+    "stills_and_refs": 0.525,
+    "video": 3.54,
+    "total": 4.065,
+    "cap": 10.0,
+    "remaining": 5.935
+  }
+}

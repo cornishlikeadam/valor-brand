@@ -1,0 +1,73 @@
+{
+  "edition": "VALOR 2027 Relaunch - alternate edition (V2)",
+  "date": "2026-12-17",
+  "routes": {
+    "stills": "reapi.image-gen.gemini-3-pro-image (gemini-3-pro-image-preview)",
+    "animation": "replicate.video-gen.seedance-1-lite (720p, 9:16, 5s)",
+    "hero_dialogue": "replicate.video-gen.veo-3.1-fast (8s, 1080p, audio)"
+  },
+  "rates_usd": {"gemini_1k": 0.03, "gemini_4k": 0.033, "seedance_720p_per_s": 0.036, "veo_per_s_audio": 0.15},
+  "spend_usd": {"ugc_heroes": 0.24, "looks_vol2": 0.396, "seedance": 1.98, "veo": 1.2, "this_edition": 3.816, "previous_edition": 4.065, "cumulative": 7.881, "cap": 10.0, "headroom": 2.119},
+  "calls": {
+    "ugc_heroes": [
+      {"slug": "G1-mirror-grwm-madonna-hoodie", "call_id": "01a282e63f04784aaf0238c14477fcad", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G2-savannah-street-cherub-sweater", "call_id": "01a282e63f157f1ebc871a58812f1405", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G3-lacrosse-practice-green-jersey", "call_id": "01a282e63eed7c8893a7e38c31f4a27b", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G4-candle-varsity-library-detail", "call_id": "01a282e63fca75a68cd65673dcaadefa", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G5-pop-magenta-lion-steps", "call_id": "01a282e641da7809a8fa8d0a00f48a1b", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G6-stained-glass-bomber-back-street", "call_id": "01a282e63fc27833b4c7370c36ad0ba9", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G7-grwm-pink-dove-tracksuit", "call_id": "01a282e63f277f2484a540d58fab17b5", "cost_usd": 0.03, "status": "succeeded"},
+      {"slug": "G8-group-sanctum-friends", "call_id": "01a282e63f2172779a447e255d38c385", "cost_usd": 0.03, "status": "succeeded"}
+    ],
+    "looks_vol2": [
+      {"slug": "13-station-pump", "call_id": "01a282e764f172009f1a45442e791dc5", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "14-carwash-foam-halo", "call_id": "01a282e765137a6aad9206de73fea5bb", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "15-thrift-hanger", "call_id": "01a282e764ee7e9293602d274d5045e3", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "16-bakery-dough-cross", "call_id": "01a282e765197bbeb18d85f9a81931ed", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "17-courthouse-doors", "call_id": "01a282e766507e67b09165e3fda3a97f", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "18-cemetery-grass-path", "call_id": "01a282e7652774f6aa6c5f6b2841b09c", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "19-trolley-rails", "call_id": "01a282e7653f789fae71674111c76eb3", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "20-riverwalk-wave", "call_id": "01a282e765c076a29a265cf73bcb6f7d", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "21-bbq-smoke-ring", "call_id": "01a282e76bfb75d9be5848d35b379e3b", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "22-pawn-clocks", "call_id": "01a282e7659c7b6ea678a9dc5732e04c", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "23-soda-fountain-straw", "call_id": "01a282e765787471af265f71fecf9408", "cost_usd": 0.033, "status": "succeeded"},
+      {"slug": "24-square-dove", "call_id": "01a282e7660078b0b907e22774fe9d3c", "cost_usd": 0.033, "status": "succeeded"}
+    ],
+    "ep2_clips": [
+      {"slug": "ep2-s04-loop-hallway", "call_id": "01a282e830607cc3ac332963b5b32e91", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s06-outrun-loop", "call_id": "01a282e8302977d6a28fe1c33bf7841b", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s07-genesis-assist", "call_id": "01a282e82ffe74abaf694c7976f24ed6", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s09-bleachers", "call_id": "01a282e830107ba5831e402b44a179be", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s11-potter-finished", "call_id": "01a282e8301c73aa8c1438340227d106", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s01-field-wide", "call_id": "01a282eb85eb734fa0275fa11e5cf3e3", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s02-whiteboard", "call_id": "01a282eb86037df3b22880e462b9f841", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s03-workshop-ask", "call_id": "01a282eb85ce7943b35ab6171995a2c2", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s10-deliberate-drill", "call_id": "01a282eb85d37b8b8e1c140f75fbb3b5", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s12-dawn-wide", "call_id": "01a282eb862170ee9fe985398e3e1a8e", "cost_usd": 0.18, "status": "succeeded"},
+      {"slug": "ep2-s05-potter-wheel", "call_id": "01a282ef63c87013b29c4260f4b54fe0", "cost_usd": 0.18, "status": "succeeded", "note": "third attempt after two task_not_found submissions (uncharged)"}
+    ],
+    "ep2_hero_dialogue": [
+      {"slug": "ep2-s08-veo-hero", "call_id": "01a282e8a1b37e448169fb0275464b0c", "cost_usd": 1.2, "status": "succeeded", "note": "8s, 1080p 9:16, with audio"}
+    ]
+  },
+  "failed_no_charge": [
+    {"slug": "ep2-s01 (first submission)", "call_id": "01a282e830407386a6cd61f934b54466", "state": "task_not_found"},
+    {"slug": "ep2-s02 (first submission)", "call_id": "01a282e8304c74b6b21a441c54665743", "state": "task_not_found"},
+    {"slug": "ep2-s03 (first submission)", "call_id": "01a282e830947d6c830b16ad1f918f9d", "state": "task_not_found"},
+    {"slug": "ep2-s05 (first submission)", "call_id": "01a282e8302070b586fa8b2ce189b3fa", "state": "task_not_found"},
+    {"slug": "ep2-s10 (first submission)", "call_id": "01a282e830b2770594bf2880c09373a0", "state": "task_not_found"},
+    {"slug": "ep2-s12 (first submission)", "call_id": "01a282e830347f47a7279779a1928b34", "state": "task_not_found"},
+    {"slug": "ep2-s05 (second submission)", "call_id": "01a282eb86027ce5b50fceae29986ea7", "state": "task_not_found"}
+  ],
+  "deliverables": {
+    "film": "VALOR-Ep2-practice-field.mp4 (78s, 12 scenes + 7 cards)",
+    "looks": "12 plates, 4:5 crops for the lookbook",
+    "ugc_heroes": "8 images",
+    "pages": "11 HTML sections + site mock"
+  },
+  "notes": [
+    "The previous edition is archived untouched at ~/Desktop/VALOR-2027-relaunch-package-ORIGINAL.",
+    "This edition carries no Season 1 material.",
+    "task_not_found submissions hold no reservation and cost nothing; only succeeded calls are billed."
+  ]
+}

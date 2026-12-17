@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALOR · Brand Book · Edition One</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+    --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+    --serif:"Didot","Bodoni 72","Playfair Display",Didot,Georgia,serif;
+    --edit:"Cormorant Garamond",Baskerville,Georgia,serif;
+    --sans:"Helvetica Now Text","Inter","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bone);color:var(--noir);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .page{max-width:1100px;margin:0 auto;padding:110px 56px;border-bottom:1px solid rgba(20,20,22,.12);position:relative}
+  .page:last-of-type{border-bottom:none}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--stone)}
+  h2{font-family:var(--serif);font-weight:400;font-size:48px;letter-spacing:.02em;margin:14px 0 34px}
+  h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:38px 0 14px}
+  p{max-width:66ch;margin-bottom:16px}
+  .lede{font-family:var(--edit);font-size:24px;line-height:1.4;max-width:56ch}
+  .small{font-size:12px;color:var(--stone)}
+  em{font-family:var(--edit);font-style:italic;font-size:1.06em}
+  ol,ul{padding-left:20px;margin-bottom:16px}
+  li{margin-bottom:6px;max-width:66ch}
+  a{color:inherit}
+
+  /* cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--noir);color:var(--bone);text-align:center;padding:80px 40px}
+  .cover .mark{width:64px;height:90px;margin-bottom:44px}
+  .cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,116px);letter-spacing:.24em;margin-left:.24em;line-height:1}
+  .cover .sub{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gilt);margin-top:26px}
+  .cover .line{width:56px;height:1px;background:var(--gilt);margin:36px auto}
+  .cover .tag{font-family:var(--edit);font-style:italic;font-size:22px;color:var(--sand)}
+  .cover .meta{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--stone);margin-top:60px;text-transform:uppercase}
+
+  /* toc */
+  .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
+  .toc a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(20,20,22,.12);text-decoration:none}
+  .toc .n{font-family:var(--mono);font-size:11px;color:var(--gilt)}
+  .toc .t{font-family:var(--serif);font-size:19px}
+  .toc .p{font-family:var(--mono);font-size:11px;color:var(--stone)}
+
+  /* grids */
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+  .card{border:1px solid rgba(20,20,22,.14);padding:26px;background:rgba(255,255,255,.35)}
+  .card h4{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:8px}
+  .card p{font-size:13px;margin-bottom:0;color:#3b3b3e}
+  .num{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gilt);text-transform:uppercase}
+
+  /* logos */
+  .logo-stage{background:var(--bone);border:1px solid rgba(20,20,22,.14);display:flex;align-items:center;justify-content:center;padding:56px;min-height:260px}
+  .logo-stage.dark{background:var(--noir);border-color:var(--noir)}
+  .logo-stage img{max-width:100%;max-height:200px}
+  .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .logo-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);padding:8px 2px 0}
+  .clearspace{position:relative;display:inline-block;padding:44px;border:1px dashed var(--stone)}
+  .clearspace::after{content:"x";position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;color:var(--stone)}
+  .clearspace img{display:block;height:80px}
+  .dont-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .dont{background:rgba(255,255,255,.4);border:1px solid rgba(20,20,22,.12);padding:20px;text-align:center}
+  .dont img{height:52px;margin-bottom:12px;display:block;margin-inline:auto}
+  .dont .x{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--rust);text-transform:uppercase}
+  .dont .why{font-size:11px;color:var(--stone);margin-top:4px}
+  .stretch{transform:scaleX(1.8)}
+  .squash{transform:scaleY(.45)}
+  .tiny{height:8px!important}
+  .busy{background:linear-gradient(45deg,#A3472E 25%,#63809A 25% 50%,#CE9F6E 50% 75%,#4F3E32 75%);padding:10px}
+  .rotate{transform:rotate(-12deg)}
+
+  /* color */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sw{border:1px solid rgba(20,20,22,.1)}
+  .sw .chip{height:130px}
+  .sw .meta{background:var(--bone);padding:12px 14px}
+  .sw .name{font-family:var(--serif);font-size:17px}
+  .sw .hex{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--stone)}
+  .sw .use{font-size:11px;color:#4a4a4d;margin-top:4px}
+  .ratio{display:flex;height:56px;margin:32px 0 10px;border:1px solid rgba(20,20,22,.1)}
+  .ratio div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;letter-spacing:.1em}
+  .ratio .r60{flex:60;background:var(--bone);border-right:1px solid rgba(20,20,22,.08)}
+  .ratio .r25{flex:25;background:var(--noir);color:var(--bone)}
+  .ratio .r10{flex:10;background:var(--sand)}
+  .ratio .r5{flex:5;background:var(--gilt)}
+
+  /* type */
+  .spec{border-top:1px solid rgba(20,20,22,.14);padding:26px 0;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:baseline}
+  .spec .label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+  .display-spec{font-family:var(--serif);font-size:64px;line-height:1;letter-spacing:.04em}
+  .edit-spec{font-family:var(--edit);font-size:34px;font-style:italic}
+  .body-spec{font-size:17px}
+  .mono-spec{font-family:var(--mono);font-size:13px;letter-spacing:.2em}
+  .pair{background:var(--noir);color:var(--bone);padding:56px;text-align:center;margin-top:28px}
+  .pair .l1{font-family:var(--serif);font-size:40px;letter-spacing:.3em;text-transform:uppercase;margin-left:.3em}
+  .pair .l2{font-family:var(--edit);font-style:italic;font-size:20px;color:var(--sand);margin-top:12px}
+  .pair .l3{font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--gilt);margin-top:16px}
+
+  /* voice table */
+  table{width:100%;border-collapse:collapse;margin:10px 0 20px}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:left;color:var(--stone);padding:10px 12px;border-bottom:1px solid rgba(20,20,22,.2)}
+  td{padding:11px 12px;border-bottom:1px solid rgba(20,20,22,.1);vertical-align:top;font-size:13.5px}
+  td.good{color:#2c4a33}
+  td.bad{color:var(--rust)}
+  .chip-label{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(20,20,22,.25);margin:0 6px 6px 0}
+
+  /* product */
+  .prod{display:grid;grid-template-columns:56px 1fr 110px 90px;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(20,20,22,.1)}
+  .prod .n{font-family:var(--mono);font-size:10px;color:var(--gilt)}
+  .prod .nm{font-family:var(--serif);font-size:18px}
+  .prod .cat{font-size:12px;color:var(--stone)}
+  .prod .pr{font-family:var(--mono);font-size:12px;text-align:right}
+
+  /* footer */
+  footer{background:var(--noir);color:var(--stone);padding:64px 56px;text-align:center}
+  footer img{height:26px;margin-bottom:20px}
+  footer .f1{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+  footer .f2{font-family:var(--edit);font-style:italic;font-size:18px;color:var(--sand);margin-top:14px}
+
+  @media (max-width:820px){
+    .page{padding:72px 26px}
+    .cols,.cols-3,.logo-grid{grid-template-columns:1fr}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .dont-grid{grid-template-columns:repeat(2,1fr)}
+    .toc{grid-template-columns:1fr}
+    .spec{grid-template-columns:1fr;gap:8px}
+    .prod{grid-template-columns:36px 1fr 80px}
+    .prod .cat{display:none}
+  }
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff}
+    .page{border-bottom:none;page-break-after:always;padding:36px 8px;max-width:none}
+    .cover{min-height:auto;page-break-after:always}
+    .toc a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <svg class="mark" viewBox="0 0 100 140" fill="#CE9F6E" aria-hidden="true">
+    <path d="M50 2l5 7-5 7-5-7z"/>
+    <path d="M46 16h8v21h-8z"/>
+    <path d="M16 37h68v7H16z"/>
+    <path d="M46 44h8v68l-4 21-4-21z"/>
+  </svg>
+  <img src="logo-wordmark-bone.svg" alt="VALOR" style="width:min(78vw,620px);margin-bottom:8px">
+  <div class="sub">Christian street luxury</div>
+  <div class="line"></div>
+  <div class="tag">Dress Courage.</div>
+  <div class="meta">Brand Book · Edition One · Soli Deo Gloria</div>
+</header>
+
+<!-- ============ TOC ============ -->
+<section class="page" id="toc">
+  <div class="kicker">Contents</div>
+  <h2>What's inside</h2>
+  <nav class="toc">
+    <a href="#brand"><span class="n">01</span><span class="t">The Brand</span><span class="p">Who we are</span></a>
+    <a href="#logo"><span class="n">02</span><span class="t">The Marks</span><span class="p">Logo system</span></a>
+    <a href="#color"><span class="n">03</span><span class="t">The Palette</span><span class="p">Color</span></a>
+    <a href="#type"><span class="n">04</span><span class="t">The Letters</span><span class="p">Typography</span></a>
+    <a href="#voice"><span class="n">05</span><span class="t">The Voice</span><span class="p">Tone &amp; copy</span></a>
+    <a href="#product"><span class="n">06</span><span class="t">The Goods</span><span class="p">Chapter I</span></a>
+    <a href="#world"><span class="n">07</span><span class="t">In the World</span><span class="p">Touchpoints</span></a>
+    <a href="#legal"><span class="n">08</span><span class="t">The Fine Print</span><span class="p">Legal &amp; care</span></a>
+  </nav>
+</section>
+
+<!-- ============ 01 BRAND ============ -->
+<section class="page" id="brand">
+  <div class="kicker">01 · The Brand</div>
+  <h2>Faith, cut heavy.</h2>
+  <p class="lede">VALOR is Christian street luxury - faith-forward streetwear made for the fearless believer, in the silhouette of the culture and the finish of a leather house.</p>
+
+  <div class="cols" style="margin-top:40px">
+    <div>
+      <h3>Mission</h3>
+      <p>To dress courage: to clothe a generation in garments that remind them, every time they get dressed, who they belong to.</p>
+      <h3>Vision</h3>
+      <p>A global house where faith and culture meet at the highest level of craft.</p>
+    </div>
+    <div>
+      <h3>Promise</h3>
+      <p>Every VALOR garment carries three things: a heavyweight build, a hidden word, and a mark that means something.</p>
+      <h3>Motto</h3>
+      <p><em>Soli Deo Gloria.</em> To God alone be glory. Printed as <span style="font-family:var(--mono)">S.D.G.</span> on every care label.</p>
+    </div>
+  </div>
+
+  <h3>The four pillars</h3>
+  <div class="dont-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="dont"><div class="num">Pillar 01</div><h4 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:6px 0 4px">Faith</h4><div class="why">Rooted, not preachy. Scripture is source material.</div></div>
+    <div class="dont"><div class="num">Pillar 02</div><h4 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:6px 0 4px">Craft</h4><div class="why">Luxury is a construction standard, not a price.</div></div>
+    <div class="dont"><div class="num">Pillar 03</div><h4 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:6px 0 4px">Culture</h4><div class="why">Cool before holy. Streetwear is the language.</div></div>
+    <div class="dont"><div class="num">Pillar 04</div><h4 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:6px 0 4px">Courage</h4><div class="why">We make people braver. That's the job.</div></div>
+  </div>
+
+  <h3>Positioning</h3>
+  <p>For young believers and streetwear collectors who refuse to choose between faith and fashion, VALOR is the Christian street-luxury house that dresses courage - heavyweight fabrics, leather and gold-thread craft, and scripture woven into every piece - unlike graphic-tee faith brands that stop at the slogan, or luxury street brands that leave the soul out of the design.</p>
+
+  <h3>Who it's for</h3>
+  <div class="cols">
+    <div class="card"><div class="num">Primary</div><h4>The Believer in the City · 18-34</h4><p>Church-going or spiritually curious, collects sneakers, posts fits. Wants quality and identity in one garment.</p></div>
+    <div class="card"><div class="num">Secondary</div><h4>The Church Creative · 22-40</h4><p>Worship leaders and young pastors. Buys for self and team. Cares about the story.</p></div>
+  </div>
+</section>
+
+<!-- ============ 02 LOGO ============ -->
+<section class="page" id="logo">
+  <div class="kicker">02 · The Marks</div>
+  <h2>The sign of the house.</h2>
+  <p class="lede">A cross that is also a sword: the faith and the fight in one mark. Set in Didot, tracked wide - the authority of a fashion house, the weight of a scripture.</p>
+
+  <div class="logo-grid">
+    <div>
+      <div class="logo-stage"><img src="logo-primary.svg" alt="VALOR primary lockup"></div>
+      <div class="logo-cap"><span>Primary</span><span>logo-primary.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage"><img src="logo-horizontal.svg" alt="VALOR horizontal lockup"></div>
+      <div class="logo-cap"><span>Horizontal</span><span>logo-horizontal.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage"><img src="logo-wordmark.svg" alt="VALOR wordmark" style="max-height:110px"></div>
+      <div class="logo-cap"><span>Wordmark</span><span>logo-wordmark.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage dark"><img src="logo-wordmark-bone.svg" alt="VALOR wordmark, bone on noir" style="max-height:110px"></div>
+      <div class="logo-cap"><span>Wordmark on dark</span><span>logo-wordmark-bone.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage"><img src="monogram-v.svg" alt="VALOR monogram" style="max-height:150px"></div>
+      <div class="logo-cap"><span>Monogram</span><span>monogram-v.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage dark"><img src="cross-mark.svg" alt="The sword-cross mark" style="max-height:150px"></div>
+      <div class="logo-cap"><span>Mark</span><span>cross-mark.svg</span></div>
+    </div>
+    <div>
+      <div class="logo-stage"><img src="favicon.svg" alt="Favicon" style="max-height:110px"></div>
+      <div class="logo-cap"><span>App icon / favicon</span><span>favicon.svg</span></div>
+    </div>
+  </div>
+
+  <h3>Clear space &amp; minimum size</h3>
+  <div style="display:flex;gap:48px;align-items:flex-end;flex-wrap:wrap">
+    <div class="clearspace"><img src="logo-wordmark.svg" alt="clear space"></div>
+    <div>
+      <p class="small" style="margin:0 0 4px">Clear space: x = cap height of the V.</p>
+      <p class="small" style="margin:0 0 4px">Wordmark min width: 96px digital / 24mm print.</p>
+      <p class="small" style="margin:0">Mark min height: 16px digital / 6mm print.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">Do not</h3>
+  <div class="dont-grid">
+    <div class="dont"><img src="logo-wordmark.svg" class="stretch" alt=""><div class="x">Don't stretch</div><div class="why">Lock the aspect ratio.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" class="squash" alt=""><div class="x">Don't squash</div><div class="why">Scale proportionally.</div></div>
+    <div class="dont busy"><img src="logo-wordmark-bone.svg" alt=""><div class="x">Don't place on busy art</div><div class="why">Use a solid or quiet ground.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" class="rotate" alt=""><div class="x">Don't rotate</div><div class="why">The wordmark sits level.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" alt="" style="filter:hue-rotate(140deg)"><div class="x">Don't recolor</div><div class="why">Noir, bone or gilt only.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" style="filter:drop-shadow(4px 4px 0 #A3472E)" alt=""><div class="x">Don't add effects</div><div class="why">No shadows, outlines, glows.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" class="tiny" alt=""><div class="x">Don't go too small</div><div class="why">Respect the minimum size.</div></div>
+    <div class="dont"><img src="logo-wordmark.svg" alt="" style="opacity:.5"><div class="x">Don't lower opacity</div><div class="why">Full strength, always.</div></div>
+  </div>
+</section>
+
+<!-- ============ 03 COLOR ============ -->
+<section class="page" id="color">
+  <div class="kicker">03 · The Palette</div>
+  <h2>Seven colors, one story.</h2>
+  <p class="lede">Earth and light: bone paper, city noir, leather espresso, desert sand, stone, the rust of old brick - and gilt, the only shine. Drawn from the house moodboard.</p>
+
+  <div class="swatches" style="margin-top:36px">
+    <div class="sw"><div class="chip" style="background:#F6F2EA"></div><div class="meta"><div class="name">Bone</div><div class="hex">#F6F2EA · RGB 246 242 234</div><div class="use">Primary ground · paper · packaging interior</div></div></div>
+    <div class="sw"><div class="chip" style="background:#141416"></div><div class="meta"><div class="name">Noir</div><div class="hex">#141416 · RGB 20 20 22</div><div class="use">Primary ground inverse · wordmark · text</div></div></div>
+    <div class="sw"><div class="chip" style="background:#4F3E32"></div><div class="meta"><div class="name">Espresso</div><div class="hex">#4F3E32 · RGB 79 62 50</div><div class="use">Leather goods · hoodie colorway</div></div></div>
+    <div class="sw"><div class="chip" style="background:#D6C8B5"></div><div class="meta"><div class="name">Sand</div><div class="hex">#D6C8B5 · RGB 214 200 181</div><div class="use">Knitwear · tissue · warm neutral</div></div></div>
+    <div class="sw"><div class="chip" style="background:#8C867E"></div><div class="meta"><div class="name">Stone</div><div class="hex">#8C867E · RGB 140 134 126</div><div class="use">Secondary text · hardware · labels</div></div></div>
+    <div class="sw"><div class="chip" style="background:#A3472E"></div><div class="meta"><div class="name">Rust</div><div class="hex">#A3472E · RGB 163 71 46</div><div class="use">Accent · editorial marks · limited tags</div></div></div>
+    <div class="sw"><div class="chip" style="background:#63809A"></div><div class="meta"><div class="name">Indigo</div><div class="hex">#63809A · RGB 99 128 154</div><div class="use">Denim story · secondary accent</div></div></div>
+    <div class="sw"><div class="chip" style="background:#CE9F6E"></div><div class="meta"><div class="name">Gilt</div><div class="hex">#CE9F6E · RGB 206 159 110</div><div class="use">The mark · embroidery · hardware · foil</div></div></div>
+  </div>
+
+  <h3>How to use the ratio</h3>
+  <div class="ratio">
+    <div class="r60">60 · BONE</div>
+    <div class="r25">25 · NOIR</div>
+    <div class="r10">10 · SAND</div>
+    <div class="r5">5 · GILT</div>
+  </div>
+  <p class="small">60% ground · 25% dark · 10% warm neutral · 5% gilt or accent. Rust and indigo are season accents - never more than one per surface.</p>
+
+  <h3>Accessibility</h3>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>Verdict</th></tr>
+    <tr><td>Noir on Bone</td><td>≈ 16.8:1</td><td>AAA - body &amp; display</td></tr>
+    <tr><td>Bone on Noir</td><td>≈ 16.8:1</td><td>AAA - body &amp; display</td></tr>
+    <tr><td>Espresso on Bone</td><td>≈ 8.0:1</td><td>AAA - body</td></tr>
+    <tr><td>Gilt on Noir</td><td>≈ 7.6:1</td><td>AA - large text &amp; graphics only</td></tr>
+    <tr><td>Stone on Bone</td><td>≈ 3.2:1</td><td>Graphics only - not body text</td></tr>
+  </table>
+</section>
+
+<!-- ============ 04 TYPE ============ -->
+<section class="page" id="type">
+  <div class="kicker">04 · The Letters</div>
+  <h2>Three voices. No shouting.</h2>
+  <p class="lede">A fashion-magazine serif for authority, an old-style serif for scripture, a workhorse sans for everything that must be read fast. Never more than two in one layout.</p>
+
+  <div style="margin-top:30px">
+    <div class="spec">
+      <div class="label">Display · Didot<br>Fallback: Playfair Display</div>
+      <div class="display-spec">THE WHOLE ARMOR</div>
+    </div>
+    <div class="spec">
+      <div class="label">Editorial · Cormorant Garamond</div>
+      <div class="edit-spec">"Be strong and courageous."</div>
+    </div>
+    <div class="spec">
+      <div class="label">Body · Inter / Helvetica Now</div>
+      <div class="body-spec">Heavyweight French terry, 520 gsm. Pre-shrunk. Garment-dyed. Built to be handed down, repaired for life.</div>
+    </div>
+    <div class="spec">
+      <div class="label">Technical · IBM Plex Mono</div>
+      <div class="mono-spec">EPH 6:11 · VAL-ARM-001 · 520 GSM · MADE IN PORTUGAL</div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="l1">Dress courage.</div>
+    <div class="l2">Be strong and courageous. Do not be afraid.</div>
+    <div class="l3">JOSHUA 1:9</div>
+  </div>
+
+  <h3>Rules</h3>
+  <ol>
+    <li>All caps with wide tracking (<span style="font-family:var(--mono);font-size:12px">0.12-0.32em</span>) for the wordmark, labels and slogans. Never for paragraphs.</li>
+    <li>Scripture in italic editorial serif; the reference in mono, always <span style="font-family:var(--mono);font-size:12px">BOOK CH 1:2</span> format.</li>
+    <li>Product names in display caps: <em style="font-family:var(--serif);font-style:normal">THE JOSHUA HOODIE</em>.</li>
+    <li>Never stretch, outline, gradient or shadow the wordmark.</li>
+    <li>Body text never below 15px on web; labels never below 10px at 300dpi print.</li>
+  </ol>
+</section>
+
+<!-- ============ 05 VOICE ============ -->
+<section class="page" id="voice">
+  <div class="kicker">05 · The Voice</div>
+  <h2>Reverent. Direct. Unbothered.</h2>
+  <p class="lede">A soldier-poet, not a youth pastor and not an ad agency. Short lines. Conviction. No desperation, no exclamation marks.</p>
+
+  <h3>Say / Don't say</h3>
+  <table>
+    <tr><th>Say</th><th>Don't say</th></tr>
+    <tr><td class="good">Dress courage.</td><td class="bad">Unleash your inner warrior!!!</td></tr>
+    <tr><td class="good">Chapter I - The Whole Armor. Eph 6:10-18.</td><td class="bad">God says you're a BOSS babe</td></tr>
+    <tr><td class="good">Heavyweight cotton. Hidden word. Made to last.</td><td class="bad">Blessed &amp; highly favored tee (HOT PINK)</td></tr>
+    <tr><td class="good">For the ones who stay.</td><td class="bad">Sinners need Jesus (you know who you are)</td></tr>
+  </table>
+
+  <h3>Copy samples</h3>
+  <ul>
+    <li><strong>Product:</strong> THE JOSHUA HOODIE · 520 GSM brushed terry · Espresso · <span style="font-family:var(--mono);font-size:12px">Hidden word: JOS 1:9</span></li>
+    <li><strong>Social:</strong> We don't sell armor. We remind you you're wearing it. Chapter I, live Friday 7PM ET.</li>
+    <li><strong>Email subject:</strong> The Whole Armor - Chapter I is live.</li>
+  </ul>
+
+  <h3>Microcopy</h3>
+  <div class="cols">
+    <div class="card"><h4>Cart, empty</h4><p>"Nothing here yet. The armor waits."</p></div>
+    <div class="card"><h4>Sold out</h4><p>"Gone for now. Chapter II opens next."</p></div>
+    <div class="card" style="margin-top:18px"><h4>Newsletter</h4><p>"Get the word before the drop. No spam, only chapters."</p></div>
+    <div class="card" style="margin-top:18px"><h4>Returns</h4><p>"If it doesn't fit, send it back. We'll make it right - grace is policy."</p></div>
+  </div>
+</section>
+
+<!-- ============ 06 PRODUCT ============ -->
+<section class="page" id="product">
+  <div class="kicker">06 · The Goods</div>
+  <h2>Chapter I - The Whole Armor</h2>
+  <p class="lede">Ephesians 6:10-18. Twelve pieces, one passage: the helmet, the breastplate, the belt, the shoes, the shield, the sword. Full line sheet in <span style="font-family:var(--mono);font-size:12px">04-collection/</span>.</p>
+
+  <div style="margin-top:24px">
+    <div class="prod"><span class="n">01</span><span class="nm">THE HELMET BEANIE</span><span class="cat">Knit · Merino blend</span><span class="pr">$65</span></div>
+    <div class="prod"><span class="n">02</span><span class="nm">THE BREASTPLATE HOODIE</span><span class="cat">520gsm French terry</span><span class="pr">$230</span></div>
+    <div class="prod"><span class="n">03</span><span class="nm">THE BELT OF TRUTH</span><span class="cat">Full-grain leather</span><span class="pr">$145</span></div>
+    <div class="prod"><span class="n">04</span><span class="nm">THE GOSPEL LOW</span><span class="cat">Leather sneaker</span><span class="pr">$260</span></div>
+    <div class="prod"><span class="n">05</span><span class="nm">THE SHIELD VARSITY</span><span class="cat">Wool/leather sleeves</span><span class="pr">$490</span></div>
+    <div class="prod"><span class="n">06</span><span class="nm">THE SWORD CARGO</span><span class="cat">Ripstop nylon</span><span class="pr">$250</span></div>
+    <div class="prod"><span class="n">07</span><span class="nm">THE LION TEE</span><span class="cat">260gsm boxy tee</span><span class="pr">$95</span></div>
+    <div class="prod"><span class="n">08</span><span class="nm">THE LAMB KNIT</span><span class="cat">Merino · Cream</span><span class="pr">$190</span></div>
+    <div class="prod"><span class="n">09</span><span class="nm">THE DAVID DENIM JACKET</span><span class="cat">14oz Japanese denim</span><span class="pr">$330</span></div>
+    <div class="prod"><span class="n">10</span><span class="nm">THE SOLOMON TROUSER</span><span class="cat">Wool blend · tailored</span><span class="pr">$290</span></div>
+    <div class="prod"><span class="n">11</span><span class="nm">THE MARY CARDIGAN</span><span class="cat">WMNS · Mohair</span><span class="pr">$210</span></div>
+    <div class="prod"><span class="n">12</span><span class="nm">THE S.D.G. LEATHER JACKET</span><span class="cat">Lambskin · Atelier</span><span class="pr">$1,200</span></div>
+  </div>
+
+  <p class="small" style="margin-top:18px">Retail prices shown. Full SKUs, costs and margins in <span style="font-family:var(--mono)">04-collection/collection-one-line-sheet.md</span> and <span style="font-family:var(--mono)">05-gtm/pricing-and-financial-model.md</span>.</p>
+</section>
+
+<!-- ============ 07 WORLD ============ -->
+<section class="page" id="world">
+  <div class="kicker">07 · In the World</div>
+  <h2>Touchpoints.</h2>
+  <p class="lede">Where the brand is met before the garment is worn - and what it says when it's quiet.</p>
+
+  <div class="cols">
+    <div>
+      <h3>Packaging</h3>
+      <ul>
+        <li><strong>Mailer:</strong> matte noir, gilt mark centered, no window.</li>
+        <li><strong>Tissue:</strong> bone, printed with scripture references in stone mono.</li>
+        <li><strong>Box (high value):</strong> rigid bone box, noir inner lid: <em>"You already have the armor."</em></li>
+        <li><strong>Sticker:</strong> 3" circle, noir, gilt sword-cross.</li>
+        <li><strong>Dust bag:</strong> cotton, bone, espresso wordmark.</li>
+      </ul>
+      <h3>Labels</h3>
+      <ul>
+        <li><strong>Woven neck label:</strong> noir ground, bone wordmark, gilt mark, size.</li>
+        <li><strong>Hidden word label:</strong> inner side seam, mono reference only.</li>
+        <li><strong>Care label:</strong> composition + <span style="font-family:var(--mono);font-size:12px">S.D.G.</span> + made-in.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Digital</h3>
+      <ul>
+        <li><strong>Site:</strong> bone ground, noir type, one product at a time, huge images.</li>
+        <li><strong>Instagram:</strong> 4:5 editorial photos; scripture reference in the first line of every caption.</li>
+        <li><strong>Email:</strong> plain text voice, one image, one link.</li>
+        <li><strong>Drop page:</strong> countdown in mono; the passage printed in full.</li>
+      </ul>
+      <h3>Experiential</h3>
+      <ul>
+        <li><strong>Launch:</strong> one-night "Armor" installation - garments hung in a dim room, verses projected in mono on the walls.</li>
+        <li><strong>Community:</strong> 10% of Chapter I profits to a prison-ministry or youth-discipleship partner (named at launch).</li>
+        <li><strong>Church partnerships:</strong> wholesale tier for church bookstores, minimum 12 units.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 LEGAL ============ -->
+<section class="page" id="legal">
+  <div class="kicker">08 · The Fine Print</div>
+  <h2>Care &amp; keeping.</h2>
+  <div class="cols">
+    <div>
+      <h3>Trademark</h3>
+      <p>"VALOR" in class 25 is a crowded mark. Commission a clearance search before launch; file the wordmark <strong>and</strong> the sword-cross device, in stylized form. See <span style="font-family:var(--mono);font-size:12px">08-legal-starter/trademark-notes.md</span>.</p>
+      <h3>Scripture &amp; copyright</h3>
+      <p>Verse <em>references</em> are always safe. Quoting full verses on garments requires a public-domain translation (KJV, ASV, WEB) or a license. Never reproduce another ministry's paraphrase.</p>
+    </div>
+    <div>
+      <h3>Garment care</h3>
+      <ul>
+        <li>Wash cold, inside out. Hang dry knitwear. No bleach on bone colorways.</li>
+        <li>Leather: condition 2× yearly. Lifetime repair included on Atelier pieces.</li>
+      </ul>
+      <h3>Assets in this book</h3>
+      <p class="small">All marks are vector (SVG) and outlined - no font file required. Regenerate from source with <span style="font-family:var(--mono)">02-identity/_src/generate_logos.py</span>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo-wordmark-bone.svg" alt="VALOR">
+  <div class="f1">Christian street luxury · Edition One</div>
+  <div class="f2">Soli Deo Gloria.</div>
+</footer>
+
+</body>
+</html>

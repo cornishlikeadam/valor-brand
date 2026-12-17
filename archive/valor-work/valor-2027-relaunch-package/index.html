@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - The 2027 Relaunch - Package Index</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono">
+    <a href="00-investor-board.html">INVESTOR BOARD</a>
+    <a href="04-lookbook.html">LOOKBOOK</a>
+    <a href="05-media-engine.html">FILM</a>
+    <a href="06-business-case.html">BUSINESS</a>
+    <a href="09-red-team-approval.html">GATE</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Valor Apparel Co. presents &middot; a client upgrade for thevalorapparel.com</div>
+  <h1>THE 2027<br>RELAUNCH</h1>
+  <div class="hr-stripes" style="max-width:420px"></div>
+  <p class="lede" style="margin-top:18px"><b>Creative proof leads. Business proof follows. Media multiplies both.</b>
+  The complete relaunch package for a living apparel brand: a Season 02 capsule &ldquo;Night Shift,&rdquo; a magazine lookbook,
+  an animated Bible-metaphysics film lane with a produced Episode One trailer, a 40-card Fashion Superhumans set,
+  a UGC engine, and the honest execution plans behind them. Everything generated here was made inside a
+  <b>$10 generation budget</b>, logged call by call, and every claim below is tagged for what it is.</p>
+  <div class="pill-row">
+    <span class="tag">12 S1 FILMS - PROOF</span><span class="tag">12 S2 LOOKS - NEW</span><span class="tag">EP.1 TRAILER - PRODUCED</span><span class="tag">40 CARDS</span><span class="tag">$4.07 OF $10 - LOGGED</span><span class="tag gate">HUMAN SHOOT - PLANNED, NOT DONE</span>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">The door - investor first, customer second</div>
+  <h2>Read the package</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <a class="card" href="00-investor-board.html" style="text-decoration:none"><span class="tag">00</span> <span class="tag done">DONE</span>
+      <h3>Investor board</h3><p>The one-screen case: architecture, drop snapshot, red-team gate. Open this first.</p></a>
+    <a class="card" href="01-brand-bible.html" style="text-decoration:none"><span class="tag">01</span> <span class="tag done">DONE</span>
+      <h3>Brand bible</h3><p>House, identity, palette, voice, hidden-word system, packaging. VALOR the house, VALOR MY HEAD the film line.</p></a>
+    <a class="card" href="02-creative-vault.html" style="text-decoration:none"><span class="tag">02</span> <span class="tag done">DONE</span>
+      <h3>Creative vault</h3><p>Season 1 films (proof), Season 2 stills (new), character and world references, the Ep.1 trailer and the real-lane teaser.</p></a>
+    <a class="card" href="03-product-and-customer.html" style="text-decoration:none"><span class="tag">03</span> <span class="tag done">DONE</span>
+      <h3>Product &amp; customer</h3><p>Chapter I line sheet, the 40-card Fashion Superhumans set, the UGC engine, and who this is actually for.</p></a>
+    <a class="card" href="04-lookbook.html" style="text-decoration:none"><span class="tag">04</span> <span class="tag done">DONE</span>
+      <h3>Magazine lookbook</h3><p>Season 02 &ldquo;Night Shift&rdquo; - 12 looks, Off-White-typographic energy, VALOR originals, Savannah as the set.</p></a>
+    <a class="card" href="05-media-engine.html" style="text-decoration:none"><span class="tag">05</span> <span class="tag done">DONE</span>
+      <h3>Media engine</h3><p>VALOR MY HEAD: Ep.1 &ldquo;The Halo Won&rsquo;t Turn Off,&rdquo; the series slate, real AND cartoon lanes, the hermeneutic spine.</p></a>
+    <a class="card" href="06-business-case.html" style="text-decoration:none"><span class="tag">06</span> <span class="tag done">DONE</span>
+      <h3>Business case</h3><p>Core + premium architecture, drop economics, COGS and retail, and exactly what is and isn&rsquo;t claimed.</p></a>
+    <a class="card" href="07-execution-plans.html" style="text-decoration:none"><span class="tag">07</span> <span class="tag done">DONE</span>
+      <h3>Execution plans</h3><p>Human shoot, samples, inventory buy, channel launch, ads, website upgrade - costed, gated, investor-funded.</p></a>
+    <a class="card" href="08-ops-and-legal.html" style="text-decoration:none"><span class="tag">08</span> <span class="tag done">DONE</span>
+      <h3>Ops &amp; legal</h3><p>Original-art guardrails, IP posture, trademark gates, privacy, and the pre-launch checklist.</p></a>
+    <a class="card" href="09-red-team-approval.html" style="text-decoration:none"><span class="tag">09</span> <span class="tag gate">HONEST GATE</span>
+      <h3>Red team &amp; approval</h3><p>Seven expert lenses, their attacks, our fixes, and the approval statement - only once every lens clears.</p></a>
+    <a class="card" href="10-asset-index.html" style="text-decoration:none"><span class="tag">10</span> <span class="tag done">DONE</span>
+      <h3>Asset index</h3><p>Every file in the vault, with counts, sizes and provenance. Nothing unnamed.</p></a>
+    <a class="card" href="website-upgrade/homepage-mock.html" style="text-decoration:none"><span class="tag">SITE</span> <span class="tag done">MOCK</span>
+      <h3>Homepage upgrade mock</h3><p>The client&rsquo;s live GoDaddy site, redesigned for 2027 - approval artifact, not a deploy.</p></a>
+  </div>
+</div></section>
+
+<section class="band dark-band dark"><div class="wrap">
+  <div class="k">The three pillars</div>
+  <h2>Why this package exists</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="stat"><div class="n">01</div><p>Creative proof</p>
+      <p style="color:#cfc9bd;font-size:13px;margin-top:8px">Twelve Season 1 films, twelve new Season 2 looks, a produced Ep.1 trailer. The work is the argument.</p></div>
+    <div class="stat"><div class="n">02</div><p>Business proof</p>
+      <p style="color:#cfc9bd;font-size:13px;margin-top:8px">Core keeps the client&rsquo;s live line. Premium capsule adds margin. Every number is an estimate until a factory quotes it.</p></div>
+    <div class="stat"><div class="n">03</div><p>Produced media</p>
+      <p style="color:#cfc9bd;font-size:13px;margin-top:8px">A YouTube film lane - Bible stories as AI film, real and cartoon - that turns garments into stories people subscribe to.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">How to read the tags</div>
+  <div class="grid g3">
+    <div class="card"><span class="tag done">DONE</span><p style="margin-top:8px">Finished in this package and included in the vault.</p></div>
+    <div class="card"><span class="tag">PLANNED</span><p style="margin-top:8px">Costed and specified, waiting on funding or a person - never claimed as done.</p></div>
+    <div class="card"><span class="tag gate">GATE</span><p style="margin-top:8px">A real-world check before launch: factory quote, trademark search, domain/QR verification, client sign-off.</p></div>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR APPAREL CO. &middot; 2027 RELAUNCH &middot; DRESS COURAGE &middot; S.D.G. &middot; SAVANNAH, GA</div></div>
+</body>
+</html>

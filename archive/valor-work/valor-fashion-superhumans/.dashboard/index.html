@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="10">
+<title>VALOR — Fashion Superhumans, Series One · Progress</title>
+<style>
+  :root{
+    --accent:#2563EB;
+    --accent-ink:#FFFFFF;
+    --bg:#F7F7F8;
+    --panel:#FFFFFF;
+    --ink:#141416;
+    --muted:#5B5B60;
+    --faint:#8C867E;
+    --line:#E3E1DC;
+    --line-strong:#D6C8B5;
+    --chip:#EEF2FF;
+    --radius:8px;
+    --pad:12px;
+    --row:34px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:14px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.35;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  header{
+    background:var(--panel);border-bottom:1px solid var(--line);
+    padding:10px 16px 12px;position:sticky;top:0;z-index:5;
+  }
+  .head-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .eyebrow b{color:var(--accent)}
+  h1{font-size:20px;line-height:1.15;margin:2px 0 2px;font-weight:750;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:var(--muted);max-width:72ch}
+  .sub code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#F1EFE9;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink)}
+  .clockbox{text-align:right;min-width:210px}
+  .clock{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .clock small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .updated{font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  .updated.stale{color:var(--accent);font-weight:700}
+  .updated .stale-tag{font-weight:750}
+  .progress-wrap{margin-top:10px}
+  .progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .progress-meta strong{color:var(--ink)}
+  .bar{height:8px;background:#ECEAE4;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--accent);width:0%}
+
+  main{padding:12px 16px 28px;max-width:1180px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;align-items:start}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.clockbox{text-align:left}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .panel + .panel{margin-top:12px}
+  .panel-h{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px var(--pad);border-bottom:1px solid var(--line);background:#FBFAF7;
+  }
+  .panel-h h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0;font-weight:750}
+  .panel-h .count{font-size:11px;font-weight:700;color:var(--accent);background:var(--chip);border:1px solid #D6E0FD;border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+  .panel-b{padding:6px 0 4px}
+  .empty{padding:10px var(--pad);color:var(--muted);font-size:12.5px}
+  .empty strong{color:var(--ink)}
+
+  /* Tasks */
+  ol.tasks{list-style:none;margin:0;padding:0}
+  ol.tasks li{
+    display:flex;gap:10px;align-items:center;min-height:var(--row);
+    padding:6px var(--pad);border-bottom:1px solid #F0EEE8;
+  }
+  ol.tasks li:last-child{border-bottom:0}
+  .num{
+    width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;font-size:12px;font-weight:750;color:var(--muted);background:#FBFAF7;font-variant-numeric:tabular-nums;
+  }
+  li[data-status="done"] .num{background:var(--accent);border-color:var(--accent);color:#fff}
+  li[data-status="in_progress"] .num{border-color:var(--accent);color:var(--accent);background:var(--chip)}
+  li[data-status="done"] .t{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9C4BA}
+  .t{flex:1;font-size:13px;font-weight:600}
+  .t small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);background:#FAF9F6;white-space:nowrap}
+  .pill.todo{color:#3D3D42;background:#F3F2EF}
+  .pill.in_progress{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .pill.done{color:var(--accent);background:var(--chip);border-color:#D6E0FD}
+  .pill.blocked{color:#fff;background:#141416;border-color:#141416}
+  .pill.unknown{color:var(--muted)}
+
+  /* Questions / deliverables / stuck rows */
+  .rows{list-style:none;margin:0;padding:0}
+  .rows li{padding:8px var(--pad);border-bottom:1px solid #F0EEE8}
+  .rows li:last-child{border-bottom:0}
+  .rows .ttl{font-size:13px;font-weight:650}
+  .rows .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .rows .meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#F1EFE9;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ink);word-break:break-all}
+  .default{font-size:12px;margin-top:4px;background:var(--chip);border:1px solid #D6E0FD;border-left:3px solid var(--accent);border-radius:4px;padding:6px 8px;color:#1E2A4A}
+  .default b{color:var(--accent)}
+  time[data-iso]{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ago{color:var(--muted);font-size:11.5px}
+
+  /* Brief / palette */
+  .brief{padding:10px var(--pad) 12px;font-size:12.5px;color:#2B2B2E}
+  .brief p{margin:0 0 8px}
+  .anatomy{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
+  .anatomy span{font-size:11.5px;font-weight:650;border:1px solid var(--line);background:#FBFAF7;border-radius:999px;padding:3px 8px}
+  .anatomy span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+  .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+  @media (min-width:560px){.swatches{grid-template-columns:repeat(4,1fr)}}
+  .sw{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+  .sw i{display:block;height:22px}
+  .sw span{display:block;padding:4px 6px;font-size:11px;line-height:1.25}
+  .sw b{display:block;font-size:11.5px}
+  .sw code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:12px;margin-top:10px}
+  .kv dt{color:var(--muted);font-weight:650}
+  .kv dd{margin:0;font-weight:600;word-break:break-word}
+  .kv dd code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:400}
+
+  footer{max-width:1180px;margin:0 auto;padding:0 16px 22px;color:var(--faint);font-size:11.5px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    .bar-fill{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">VALOR · Progress <b>●</b> Series One</div>
+      <h1 id="title">VALOR — Fashion Superhumans, Series One</h1>
+      <p class="sub" id="subtitle"></p>
+    </div>
+    <div class="clockbox" aria-live="off">
+      <div class="clock"><span id="clock">—</span><small id="clockDate">Local time</small></div>
+      <div class="updated" id="updatedLine">Last updated …</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta"><span><strong id="progText">0 of 8 done</strong> <span id="progPct">· 0%</span></span><span>40-card set · 8 steps</span></div>
+    <div class="bar" role="progressbar" aria-label="Task progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <div>
+      <section class="panel" aria-labelledby="h-tasks">
+        <div class="panel-h"><h2 id="h-tasks">Tasks</h2><span class="count" id="taskCount">0 / 8</span></div>
+        <div class="panel-b"><ol class="tasks" id="taskList"></ol></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-brief">
+        <div class="panel-h"><h2 id="h-brief">Series brief</h2><span class="count">40 cards</span></div>
+        <div class="brief">
+          <p>A collectible trading-card set: <strong>40 cards</strong>, each a sports/fashion superhuman with a unique outfit, drawn as vector emblems in the VALOR house style (Christian street luxury).</p>
+          <p style="margin-bottom:2px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Card anatomy — Pokémon-style</p>
+          <div class="anatomy" id="anatomy"></div>
+          <p style="margin-bottom:2px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">VALOR house palette</p>
+          <div class="swatches" id="swatches"></div>
+          <dl class="kv" id="briefKv"></dl>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel" aria-labelledby="h-q">
+        <div class="panel-h"><h2 id="h-q">Questions waiting for you</h2><span class="count" id="qCount">0</span></div>
+        <div class="panel-b" id="qBody"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-d">
+        <div class="panel-h"><h2 id="h-d">Latest deliverables</h2><span class="count" id="dCount">0</span></div>
+        <div class="panel-b" id="dBody"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-s">
+        <div class="panel-h"><h2 id="h-s">Stuck</h2><span class="count" id="sCount">0</span></div>
+        <div class="panel-b" id="sBody"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Data is embedded in this file and rendered locally — no network requests. This page reloads every 10 seconds to pick up the next update. Times are shown in your local timezone.</footer>
+<noscript><p style="padding:12px 16px">Enable JavaScript to render the embedded dashboard data.</p></noscript>
+
+<script id="data" type="application/json">
+{
+  "updatedAt": "2026-12-17T05:23:11Z",
+  "title": "VALOR — Fashion Superhumans, Series One",
+  "subtitle": "Complete · 40-card set · 8 types · 40 champions · 5 rarities",
+  "projectDir": "/Users/kjcornish/valor-work/valor-fashion-superhumans/",
+  "tasks": [
+    {"n": 1, "title": "Project folder setup", "detail": "/Users/kjcornish/valor-work/valor-fashion-superhumans/", "status": "done"},
+    {"n": 2, "title": "Type system + card schema + 40 characters", "detail": "8 types · 40 champions · 5 rarities", "status": "done"},
+    {"n": 3, "title": "Procedural emblem/sigil generator", "detail": "Unique vector sigil per card", "status": "done"},
+    {"n": 4, "title": "Card template + CSS design", "detail": "Dark VALOR card frame · stat bars · holo effect", "status": "done"},
+    {"n": 5, "title": "Generate 40-card HTML set", "detail": "cards.html + cards.json", "status": "done"},
+    {"n": 6, "title": "Card back + booster pack designs", "detail": "card-back.svg · booster-pack.svg", "status": "done"},
+    {"n": 7, "title": "Set checklist + docs", "detail": "set-checklist.md · README.md", "status": "done"},
+    {"n": 8, "title": "Visual QA + final report", "detail": "Rendered and inspected; set is coherent", "status": "done"}
+  ],
+  "questions": [],
+  "deliverables": [
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/cards.html", "description": "40-card HTML set", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/cards.json", "description": "40-card set data (cards.json)", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/card-back.svg", "description": "Card back design", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/booster-pack.svg", "description": "Booster pack design", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/set-checklist.md", "description": "Set checklist", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/generate_cards.py", "description": "Card generator script", "at": null},
+    {"path": "/Users/kjcornish/valor-work/valor-fashion-superhumans/README.md", "description": "Project README / docs", "at": null}
+  ],
+  "stuck": [],
+  "anatomy": ["Name", "Spirit number", "Type", "Art window", "Ability", "Weakness", "Stats", "Rarity"],
+  "palette": [
+    {"name": "Bone", "hex": "#F6F2EA"},
+    {"name": "Noir", "hex": "#141416"},
+    {"name": "Gilt", "hex": "#CE9F6E"},
+    {"name": "Rust", "hex": "#A3472E"},
+    {"name": "Indigo", "hex": "#63809A"},
+    {"name": "Sand", "hex": "#D6C8B5"},
+    {"name": "Stone", "hex": "#8C867E"},
+    {"name": "Espresso", "hex": "#4F3E32"}
+  ],
+  "brief": [
+    {"k": "Set", "v": "FASHION SUPERHUMANS, SERIES ONE — 40 cards · complete"},
+    {"k": "Characters", "v": "40 champions · 8 types · 5 rarities"},
+    {"k": "Art", "v": "Unique vector sigil per card · dark VALOR frame · stat bars · holo effect"},
+    {"k": "QA", "v": "Rendered and inspected; set is coherent"},
+    {"k": "Deliverables in", "v": "/Users/kjcornish/valor-work/valor-fashion-superhumans/"}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('data').textContent);
+  var updatedAt = new Date(data.updatedAt);
+
+  function fmtLocal(d){
+    if (isNaN(d)) return 'unknown';
+    return d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  }
+  function ago(d){
+    var s = Math.floor((Date.now() - d.getTime())/1000);
+    if (s < 0) return 'in the future';
+    if (s < 60) return s + 's ago';
+    var m = Math.floor(s/60); if (m < 60) return m + ' min ago';
+    var h = Math.floor(m/60); if (h < 24) return h + 'h ago';
+    var days = Math.floor(h/24); return days + 'd ago';
+  }
+  function timeEl(iso){
+    var t = document.createElement('time');
+    t.setAttribute('datetime', iso);
+    t.setAttribute('data-iso', iso);
+    var d = new Date(iso);
+    t.textContent = fmtLocal(d);
+    var a = document.createElement('span');
+    a.className = 'ago'; a.setAttribute('data-ago-for', iso);
+    a.textContent = ' (' + ago(d) + ')';
+    var wrap = document.createElement('span');
+    wrap.appendChild(t); wrap.appendChild(a);
+    return wrap;
+  }
+  function esc(s){ return String(s==null?'unknown':s); }
+
+  document.title = data.title + ' · Progress';
+  document.getElementById('title').textContent = data.title;
+  document.getElementById('subtitle').innerHTML =
+    esc(data.subtitle) + ' &nbsp;·&nbsp; <code>' + esc(data.projectDir) + '</code>';
+
+  /* --- Header clock + updated --- */
+  function tickClock(){
+    var now = new Date();
+    document.getElementById('clock').textContent =
+      now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'});
+    document.getElementById('clockDate').textContent =
+      now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}) + ' · local';
+    var stale = (now - updatedAt) > 10*60*1000;
+    var line = document.getElementById('updatedLine');
+    line.className = 'updated' + (stale ? ' stale' : '');
+    line.innerHTML = '';
+    line.appendChild(document.createTextNode('Last updated '));
+    var t = timeEl(data.updatedAt); line.appendChild(t);
+    if (stale){ var s=document.createElement('span'); s.className='stale-tag'; s.textContent=' · stale'; line.appendChild(s); }
+    document.querySelectorAll('[data-ago-for]').forEach(function(el){
+      el.textContent = ' (' + ago(new Date(el.getAttribute('data-ago-for'))) + ')';
+    });
+    document.querySelectorAll('time[data-iso]').forEach(function(el){
+      el.textContent = fmtLocal(new Date(el.getAttribute('data-iso')));
+    });
+  }
+
+  /* --- Progress --- */
+  var tasks = data.tasks || [];
+  var done = tasks.filter(function(t){ return t.status==='done'; }).length;
+  var pct = tasks.length ? Math.round(done/tasks.length*100) : 0;
+  document.getElementById('progText').textContent = done + ' of ' + tasks.length + ' done';
+  document.getElementById('progPct').textContent = '· ' + pct + '%';
+  document.getElementById('barFill').style.width = pct + '%';
+  document.getElementById('progressbar').setAttribute('aria-valuenow', String(pct));
+  document.getElementById('taskCount').textContent = done + ' / ' + tasks.length;
+
+  /* --- Tasks --- */
+  var labels = {todo:'Todo', in_progress:'In progress', done:'Done', blocked:'Blocked'};
+  var ol = document.getElementById('taskList');
+  tasks.forEach(function(t){
+    var li = document.createElement('li');
+    li.setAttribute('data-status', t.status);
+    var num = document.createElement('span'); num.className='num';
+    num.textContent = t.status==='done' ? '✓' : String(t.n);
+    var mid = document.createElement('div'); mid.className='t';
+    mid.textContent = t.title;
+    if (t.detail){ var sm=document.createElement('small'); sm.textContent=t.detail; mid.appendChild(sm); }
+    var pill = document.createElement('span');
+    pill.className = 'pill ' + (labels[t.status] ? t.status : 'unknown');
+    pill.textContent = labels[t.status] || 'unknown';
+    li.appendChild(num); li.appendChild(mid); li.appendChild(pill);
+    ol.appendChild(li);
+  });
+  if (!tasks.length){ ol.innerHTML = '<li class="empty">No tasks reported — <strong>unknown</strong>.</li>'; }
+
+  /* --- Generic panel renderer --- */
+  function renderPanel(bodyId, countId, items, emptyHTML, rowFn){
+    document.getElementById(countId).textContent = String(items.length);
+    var body = document.getElementById(bodyId);
+    if (!items.length){ body.innerHTML = '<div class="empty">' + emptyHTML + '</div>'; return; }
+    var ul = document.createElement('ul'); ul.className='rows';
+    items.forEach(function(it){ ul.appendChild(rowFn(it)); });
+    body.appendChild(ul);
+  }
+
+  renderPanel('qBody','qCount', data.questions||[],
+    '<strong>None.</strong> Nothing is waiting on you yet.',
+    function(q){
+      var li=document.createElement('li');
+      var ttl=document.createElement('div'); ttl.className='ttl'; ttl.textContent=esc(q.question||q.title);
+      li.appendChild(ttl);
+      if (q.defaultAction || q.default){
+        var d=document.createElement('div'); d.className='default';
+        d.innerHTML='<b>Default meanwhile:</b> '; d.appendChild(document.createTextNode(q.defaultAction||q.default));
+        li.appendChild(d);
+      }
+      if (q.since){ var m=document.createElement('div'); m.className='meta'; m.appendChild(document.createTextNode('Since ')); m.appendChild(timeEl(q.since)); li.appendChild(m); }
+      return li;
+    });
+
+  renderPanel('dBody','dCount', data.deliverables||[],
+    '<strong>None reported yet.</strong><br>Expected in <code style="font-family:ui-monospace,Menlo,monospace;font-size:11px">' + esc(data.projectDir) + '</code>',
+    function(d){
+      var li=document.createElement('li');
+      var ttl=document.createElement('div'); ttl.className='ttl'; ttl.textContent=esc(d.description||d.title||d.path);
+      li.appendChild(ttl);
+      var m=document.createElement('div'); m.className='meta';
+      if (d.path){ var c=document.createElement('code'); c.textContent=d.path; m.appendChild(c); m.appendChild(document.createTextNode(' ')); }
+      if (d.at||d.time){ m.appendChild(timeEl(d.at||d.time)); } else { m.appendChild(document.createTextNode(' · time unknown')); }
+      li.appendChild(m); return li;
+    });
+
+  renderPanel('sBody','sCount', data.stuck||[],
+    '<strong>Nothing stuck.</strong> No blockers reported.',
+    function(s){
+      var li=document.createElement('li');
+      var ttl=document.createElement('div'); ttl.className='ttl'; ttl.textContent=esc(s.what||s.title);
+      li.appendChild(ttl);
+      var m=document.createElement('div'); m.className='meta';
+      if (s.since){ m.appendChild(document.createTextNode('Since ')); m.appendChild(timeEl(s.since)); m.appendChild(document.createTextNode(' · ')); }
+      m.appendChild(document.createTextNode('Needed: ' + esc(s.needed||s.needs||'unknown')));
+      li.appendChild(m); return li;
+    });
+
+  /* --- Brief --- */
+  var an = document.getElementById('anatomy');
+  (data.anatomy||[]).forEach(function(x){ var s=document.createElement('span'); s.textContent=x; an.appendChild(s); });
+
+  var sw = document.getElementById('swatches');
+  (data.palette||[]).forEach(function(p){
+    var d=document.createElement('div'); d.className='sw';
+    var i=document.createElement('i'); i.style.background=p.hex; d.appendChild(i);
+    var sp=document.createElement('span');
+    var b=document.createElement('b'); b.textContent=p.name; sp.appendChild(b);
+    var c=document.createElement('code'); c.textContent=p.hex; sp.appendChild(c);
+    d.appendChild(sp); sw.appendChild(d);
+  });
+
+  var kv = document.getElementById('briefKv');
+  (data.brief||[]).forEach(function(r){
+    var dt=document.createElement('dt'); dt.textContent=r.k;
+    var dd=document.createElement('dd');
+    if (/^\/Users\//.test(r.v)){ var c=document.createElement('code'); c.textContent=r.v; dd.appendChild(c); }
+    else dd.textContent=r.v;
+    kv.appendChild(dt); kv.appendChild(dd);
+  });
+
+  tickClock();
+  setInterval(tickClock, 1000);
+})();
+</script>
+</body>
+</html>

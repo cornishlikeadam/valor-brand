@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR 2027 - VI The Business</title>
+<style>
+/* VALOR 2027 - V2 "Night Dossier" design system - complete new alternate version */
+:root{
+  --ink:#0B0B0F; --panel:#12121A; --panel2:#171724; --line:#26263A;
+  --bone:#F2EEE4; --muted:#A7A296; --faint:#6E6A60;
+  --gilt:#C9A24B; --rust:#B4532F; --indigo:#6E8BB0; --sage:#7E8C6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:"Helvetica Neue",Inter,Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:"SF Mono",Menlo,monospace}
+.roman{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400}
+.wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+header.bar{position:sticky;top:0;z-index:9;background:rgba(11,11,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;min-height:54px}
+.mark{letter-spacing:.42em;font-size:15px;font-family:Didot,Georgia,serif}
+nav.micro{font-family:"SF Mono",Menlo,monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+nav.micro a{margin-left:16px;text-decoration:none;border-bottom:1px dotted transparent}
+nav.micro a:hover{border-color:var(--gilt);color:var(--bone)}
+.hero{padding:74px 0 46px;border-bottom:1px solid var(--line);position:relative}
+.hero:after{content:"";display:block;width:120px;height:3px;background:var(--gilt);margin-top:26px}
+.kicker{font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gilt)}
+h1{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;font-size:clamp(42px,6.4vw,92px);line-height:1.02;margin:14px 0 0;letter-spacing:.01em}
+h2{font-family:Didot,Georgia,serif;font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.12;margin:6px 0 14px}
+h3{font-family:Didot,Georgia,serif;font-weight:400;font-size:19px;margin:0 0 8px}
+.lede{max-width:70ch;color:#CFCABD;font-size:15.5px}
+.lede b{color:var(--bone)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;position:relative}
+.card .idx{position:absolute;top:10px;right:12px;font-family:"SF Mono",Menlo,monospace;font-size:9px;color:var(--faint);letter-spacing:.2em}
+.card p{font-size:13px;color:var(--muted)}
+.card b{color:var(--bone)}
+a.card{text-decoration:none;display:block;transition:border-color .15s ease}
+a.card:hover{border-color:var(--gilt)}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);padding:2px 8px;font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.g{color:var(--gilt);border-color:#4A3D20}
+.tag.r{color:var(--rust);border-color:#4A2A20}
+.tag.s{color:var(--sage);border-color:#33402c}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);font-weight:400}
+td.n{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:#D8D3C6}
+figure{margin:0}
+figcaption{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:7px}
+.plate{background:var(--panel);border:1px solid var(--line);padding:8px}
+.film{width:100%;background:#000;border:1px solid var(--line)}
+.stat{border-top:2px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:38px;line-height:1}
+.stat p{font-family:"SF Mono",Menlo,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.note{border-left:3px solid var(--gilt);padding:10px 14px;font-size:13px;color:var(--muted);background:var(--panel)}
+.warn{border-left:3px solid var(--rust);padding:10px 14px;font-size:13px;color:var(--muted);background:var(--panel)}
+footer{padding:34px 0;font-family:"SF Mono",Menlo,monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.looks figure{background:var(--panel);border:1px solid var(--line);padding:7px}
+.looks figcaption{color:var(--muted)}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.looks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3,.g4,.looks{grid-template-columns:1fr}nav.micro{display:none}}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="mark">VALOR</div>
+  <nav class="micro"><a href="index.html">DOSSIER</a><a href="05-engine.html">PREV</a><a href="07-build.html">NEXT &middot; VII BUILD</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kicker">Section VI &middot; the business</div>
+  <h1 style="font-size:clamp(38px,5vw,68px)">ONE HOUSE,<br>TWO PRICE STORIES</h1>
+  <p class="lede" style="margin-top:20px">The client already sells. Built Different hoodies start at $50, a beanie is $20, bundles start at $65. This capsule prices a hoodie at $230. Both are true - if the architecture separates them. Every figure on this page is an estimate with its source named, or a target. None is revenue.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Architecture</div>
+  <h2>Three layers and a film</h2>
+  <table>
+    <tr><th>Layer</th><th>Offer</th><th>Price band</th><th>Job</th></tr>
+    <tr><td><b>Core</b></td><td>Built Different - the client&rsquo;s live line, kept</td><td class="n">$20-95</td><td>Volume, bundles, community</td></tr>
+    <tr><td><b>Premium</b></td><td>Night Shift capsule + Chapter pieces</td><td class="n">$95-490</td><td>Margin, press, the lookbook</td></tr>
+    <tr><td><b>Atelier</b></td><td>S.D.G. leather jacket</td><td class="n">$1,200</td><td>Halo product, 20 units</td></tr>
+    <tr><td><b>Media</b></td><td>VALOR MY HEAD episodes</td><td class="n">free</td><td>The funnel: film to waitlist to drop</td></tr>
+  </table>
+  <div class="note">The bridge is one word held two ways: the client says COURAGE &middot; STRENGTH &middot; AUTHORITY; the house says DRESS COURAGE.</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Pricing</div>
+  <h2>The multiplier rule</h2>
+  <div class="grid g2">
+    <div>
+      <p class="lede" style="font-size:14px"><b>SRP = landed cost &times; multiplier.</b> Never discount the main line more than 20%. Wholesale is keystone (SRP/2), minimum 12 units.</p>
+      <table>
+        <tr><th>Category</th><th>Multiplier</th></tr>
+        <tr><td>Core tees, fleece, knits</td><td class="n">4.5-6.0x</td></tr>
+        <tr><td>Denim &amp; bottoms</td><td class="n">5.0-6.0x</td></tr>
+        <tr><td>Outerwear</td><td class="n">3.5-4.5x</td></tr>
+        <tr><td>Leather &amp; footwear</td><td class="n">3.0-4.0x</td></tr>
+        <tr><td>Atelier</td><td class="n">3.5-4.5x</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <span class="idx">EXAMPLE</span><h3>The $230 hoodie, landed</h3>
+      <table>
+        <tr><td>Factory</td><td class="n">$38.00</td></tr>
+        <tr><td>Freight</td><td class="n">$2.20</td></tr>
+        <tr><td>Duty ~12%</td><td class="n">$4.56</td></tr>
+        <tr><td>Packaging</td><td class="n">$2.30</td></tr>
+        <tr><td>Processing</td><td class="n">$6.97</td></tr>
+        <tr><td><b>Landed + selling</b></td><td class="n"><b>$54.03</b></td></tr>
+        <tr><td>SRP</td><td class="n">$230</td></tr>
+        <tr><td><b>Contribution</b></td><td class="n"><b>$175.97 (77%)</b></td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">The drop</div>
+  <h2>Drop 1 in numbers</h2>
+  <div class="grid g4">
+    <div class="stat"><div class="n">1,090</div><p>Units, 12 styles</p></div>
+    <div class="stat"><div class="n">$24.9k</div><p>Inventory at COGS (est.)</p></div>
+    <div class="stat"><div class="n">$163k</div><p>Full retail value (est.)</p></div>
+    <div class="stat"><div class="n">$185</div><p>Mix-weighted average unit retail</p></div>
+  </div>
+  <table style="margin-top:16px">
+    <tr><th>Scenario</th><th>Sell-through</th><th>Units</th><th>Revenue</th><th>Gross margin (75%)</th></tr>
+    <tr><td>Conservative</td><td class="n">35%</td><td class="n">382</td><td class="n">$70,670</td><td class="n">$53,000</td></tr>
+    <tr><td>Base</td><td class="n">60%</td><td class="n">654</td><td class="n">$120,990</td><td class="n">$90,740</td></tr>
+    <tr><td>Stretch</td><td class="n">85%</td><td class="n">927</td><td class="n">$171,495</td><td class="n">$128,620</td></tr>
+  </table>
+  <p class="lede" style="font-size:12.5px">Arithmetic, not a forecast. There is no traction to report - no sales, no followers, no waitlist.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Year one</div>
+  <h2>The startup budget</h2>
+  <table>
+    <tr><th>Item</th><th>Cost</th></tr>
+    <tr><td>Brand pack &amp; identity</td><td class="n">$25,000</td></tr>
+    <tr><td>Product development &amp; sampling</td><td class="n">$12,000</td></tr>
+    <tr><td>Inventory, Drop 1 (landed)</td><td class="n">$31,000</td></tr>
+    <tr><td>Packaging &amp; labels</td><td class="n">$4,500</td></tr>
+    <tr><td>Website (1 year)</td><td class="n">$3,000</td></tr>
+    <tr><td>Photography &amp; campaign (the human shoot)</td><td class="n">$8,000</td></tr>
+    <tr><td>Launch event</td><td class="n">$7,500</td></tr>
+    <tr><td>Legal</td><td class="n">$5,500</td></tr>
+    <tr><td>Marketing</td><td class="n">$15,500</td></tr>
+    <tr><td>Contingency</td><td class="n">$11,200</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>&asymp;$123,200</b></td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:8px">
+    <div class="card"><span class="idx">ASK</span><h3>$150,000</h3><p>Inventory $45k &middot; marketing $35k &middot; product $20k &middot; team/ops $30k &middot; buffer $20k.</p></div>
+    <div class="card"><span class="idx">12 MONTHS</span><h3>Targets, not results</h3><p>Drop 1 sell-through &gt;55% &middot; 15k followers &middot; 2,500 waitlist &middot; path to $600-900k in year 2.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">VALOR &middot; VI THE BUSINESS &middot; 2027 &middot; S.D.G.</div></footer>
+</body>
+</html>

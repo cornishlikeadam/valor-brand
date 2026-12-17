@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 07 Execution Plans</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="06-business-case.html">PREV</a><a href="08-ops-and-legal.html">NEXT - OPS</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 07</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">EXECUTION PLANS</h1>
+  <p class="lede">The human shoot, the samples, the inventory, the channel, the ads, the site. None of it was executed in this package - all of it is planned, costed at planning grade, and gated. This is what the investor funds next.</p>
+  <p class="pill-row"><span class="tag gate">NOT DONE</span><span class="tag">INVESTOR-FUNDED NEXT PHASE</span><span class="tag">ESTIMATES, TO QUOTE</span></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 01</div>
+  <h2>Human shoot - one day, Savannah</h2>
+  <div class="two">
+    <div>
+      <p class="lede" style="font-size:14px">Real faces in real garments - the human proof under the AI proof. One blue-hour-to-night day matching Night Shift: ferry dock, laundromat after close, barbershop after hours, diner counter, record store, rooftop. Backup daylight: the Savannah square and chapel steps from Season 1.</p>
+      <table>
+        <tr><th>Piece</th><th>Plan</th></tr>
+        <tr><td>Cast</td><td>Lead creator-athlete + 5 faces (2W/3M, 19&ndash;30, mixed), one older mentor face for Ep.1 tie-in stills. Cast via campus/team.</td></tr>
+        <tr><td>Crew (lean)</td><td>Photographer, phone shooter/PA (UGC lane), stylist/rack assistant, MUA for 2 faces. Borrowed locations after hours.</td></tr>
+        <tr><td>Wardrobe</td><td>Chapter I samples + S2 new pieces; steamer, backup sizes, lint/tape.</td></tr>
+        <tr><td>Shot list</td><td>12 Night Shift framings as human twins of the AI stills + magazine editorial + Ep.1 live-action frames + GRWM set + detail macros (embroidery, hidden-word labels).</td></tr>
+        <tr><td>Golden rule</td><td>One impossible thing stays a real prop: halo ring, bell, fog machine. Deadpan locals as extras.</td></tr>
+        <tr><td>Deliverables</td><td>12 editorial stills, 20+ UGC phone frames, lookbook selects, BTS clips for ads and channel.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="k">Budget bands (to quote locally)</div>
+      <table>
+        <tr><th>Option</th><th>Order of magnitude</th></tr>
+        <tr><td>Lean indie day - owned phones, borrowed locations, student crew</td><td class="tr-num">low four figures</td></tr>
+        <tr><td>Agency day - full crew, rentals, permits</td><td class="tr-num">five figures</td></tr>
+      </table>
+      <p style="font-size:12px;color:var(--stone)">Both presented; the investor chooses. Nothing claimed as booked.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 02</div>
+  <h2>Samples - proto &rarr; fit &rarr; photo</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 class="serif">Hero six first (they sell the drop)</h3>
+      <table>
+        <tr><th>Style</th><th>SRP</th><th>COGS est.</th></tr>
+        <tr><td>Breastplate Hoodie</td><td class="tr-num">$230</td><td class="tr-num">$38</td></tr>
+        <tr><td>Lion Tee</td><td class="tr-num">$95</td><td class="tr-num">$18.50</td></tr>
+        <tr><td>David Denim Jacket</td><td class="tr-num">$330</td><td class="tr-num">$54</td></tr>
+        <tr><td>Lamb Knit</td><td class="tr-num">$190</td><td class="tr-num">$36</td></tr>
+        <tr><td>Shield Varsity</td><td class="tr-num">$490</td><td class="tr-num">$118</td></tr>
+        <tr><td>S.D.G. Leather Jacket (Atelier, sample last)</td><td class="tr-num">$1,200</td><td class="tr-num">$260</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3 class="serif">Rounds and locks</h3>
+      <p style="font-size:13px">Proto (shape) &rarr; fit sample (XS&ndash;XXL graded) &rarr; photo sample (print/embroidery placement locked). The Madonna/Lion copy rule: the print must not melt or morph; the relief method for the lion is confirmed on a sample before committing. Sourcing per line sheet: Portugal cut-and-sew, Italy leather. MOQs and lead times confirmed by quote before any date is promised.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 03</div>
+  <h2>Inventory - Drop 1, waitlist-driven</h2>
+  <div class="grid g3">
+    <div class="stat"><div class="n">1,090</div><p>Units across 12 styles</p></div>
+    <div class="stat"><div class="n">$24.9k</div><p>COGS at plan (est.)</p></div>
+    <div class="stat"><div class="n">$163k</div><p>Full retail (est.)</p></div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>Rule</th><th>Detail</th></tr>
+    <tr><td>Sequence</td><td>Waitlist first (Ep.1 premiere funnel) &rarr; core 6 heroes &rarr; drop Friday 7PM ET &rarr; restock vote &rarr; Atelier 20 units last</td></tr>
+    <tr><td>Size curve</td><td>XS&ndash;XXL unisex / XS&ndash;XL WMNS; depth to L/XL from waitlist size capture - data beats guessing</td></tr>
+    <tr><td>Cash rule</td><td>Never commit full COGS before the waitlist threshold; split hero tranche + chase tranche</td></tr>
+    <tr><td>Storage / ship</td><td>Matte noir mailers, bone tissue, hangtags; 3PL trigger at order-volume threshold</td></tr>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 04</div>
+  <h2>Channel launch - VALOR MY HEAD</h2>
+  <table>
+    <tr><th>Element</th><th>Plan</th></tr>
+    <tr><td>Launch event</td><td>Ep.1 trailer premiere; S1 films cut as Shorts (720&times;1280 native) in premiere week; S2 real teaser as a community post</td></tr>
+    <tr><td>Cadence</td><td>Premieres Fridays, Shorts Monday/Wednesday; 90-day calendar rhythm adapted from the brand pack launch plan</td></tr>
+    <tr><td>Funnel</td><td>Every video &rarr; pinned hermeneutic question &rarr; waitlist &rarr; drop email/SMS (consent only). Metric rule: saves, shares and waitlist joins over views.</td></tr>
+    <tr><td>Cartoon economics at scale</td><td>Verified rates from this pilot: Seedance Lite $0.036/s at 720p, Gemini refs $0.033, Veo hero scenes capped. Full 8&ndash;11 min episode math once pilot actuals land.</td></tr>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 05</div>
+  <h2>Ads - creative ready, spend gated</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>Element</th><th>Plan</th></tr>
+        <tr><td>Hero creative</td><td>6s lion-sunglasses pass-by (S1 proof), 15s throne-room phone check, 15s halo-at-practice, plus Night Shift: 6s ferry-bell and Ep.1 trailer cut-downs</td></tr>
+        <tr><td>Audiences</td><td>Believer in the City 18&ndash;34 (primary) &middot; Church Creative 22&ndash;40 (secondary) &middot; luxury-street collector (tertiary). No gag-tee inventory.</td></tr>
+        <tr><td>Test ladder</td><td>Small daily cells &rarr; kill losers by waitlist-join cost &rarr; scale winners into the drop window &rarr; retarget viewers and waitlist engagers. Thresholds set before the first dollar.</td></tr>
+      </table>
+    </div>
+    <div class="card" style="border-color:var(--rust)">
+      <div class="k" style="color:var(--rust)">Landing QA gate</div>
+      <p style="font-size:13px">Before any ad dollar or print run: verify <b>kendren.us</b> (the QR target on the Zip A posters) resolves, and that the waitlist form captures size and colorway vote. <b>This is an open gate</b> - the QR target has not been confirmed by the client in this session.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Plan 06</div>
+  <h2>Website upgrade - the 2027 Relaunch</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>Phase</th><th>What happens</th></tr>
+        <tr><td>Phase 1 - redesign in place (GoDaddy, days)</td><td>New hero (S2 ferry still + &ldquo;Built Different. Now: Night Shift.&rdquo;), evergreen drop bar replacing the stale Black Friday preorder hero, fixed nav (&ldquo;Built Di&rdquo; truncation), rewritten story, lookbook embed, Ep.1 trailer embed, reviews strip (real reviews only), size guide, newsletter &rarr; waitlist with size capture.</td></tr>
+        <tr><td>Phase 2 - commerce upgrade (post-revenue trigger)</td><td>Migrate to Shopify (or keep GoDaddy if sales prove out) when SKU count or checkout needs exceed the builder. Preserve domain, redirects, email lists.</td></tr>
+        <tr><td>Launch tie-in</td><td>Site relaunch timed to the Ep.1 premiere + Night Shift waitlist; ads only after landing QA.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="k">Audit findings (live site, Dec 2026)</div>
+      <p style="font-size:13px">GoDaddy builder + store &middot; stale Black Friday preorder hero &middot; truncated &ldquo;Built Di&rdquo; nav label &middot; builder preview leaks &ldquo;Signed in as filler@godaddy.com&rdquo; in fetched markup - strip before launch &middot; no lookbook, no film proof, no size/fabric proof &middot; phone 314.669.4811 published.</p>
+      <p class="mono" style="font-size:10px;margin-top:10px"><a href="website-upgrade/homepage-mock.html">Open the homepage upgrade mock &rarr;</a></p>
+      <p class="cap" style="margin-top:6px">Mock is an approval artifact; deploying needs the client&rsquo;s GoDaddy credentials and sign-off - not held here.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 07 EXECUTION PLANS &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

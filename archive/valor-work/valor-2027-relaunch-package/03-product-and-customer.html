@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 03 Product &amp; Customer</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+<style>
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mini .card{padding:12px}
+.mini h3{font-size:16px}
+@media(max-width:900px){.mini{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="02-creative-vault.html">PREV</a><a href="04-lookbook.html">NEXT - LOOKBOOK</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 03</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">PRODUCT &amp; CUSTOMER</h1>
+  <p class="lede">Two price stories, told honestly: the client&rsquo;s live core (Built Different, $20&ndash;$95) and the Chapter I premium line. Plus the two things that make the brand move without ads first - a collectible card set and a UGC engine.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="k">Chapter I - &ldquo;The Whole Armor&rdquo; (Ephesians 6)</div>
+  <h2>The line sheet</h2>
+  <p class="lede" style="font-size:14px">12 styles &middot; XS&ndash;XXL &middot; small batch 60&ndash;150 units &middot; Portugal cut-and-sew, Italian leather &middot; retail $65&ndash;$1,200, core band $95&ndash;$490. COGS are planning estimates for small-batch production and must be confirmed with factory quotes.</p>
+  <table>
+    <tr><th>#</th><th>Style</th><th>SRP</th><th>COGS</th><th>GM %</th><th>Units</th></tr>
+    <tr><td class="tr-num">01</td><td>The Helmet Beanie</td><td class="tr-num">$65</td><td class="tr-num">$9.50</td><td class="tr-num">85%</td><td class="tr-num">150</td></tr>
+    <tr><td class="tr-num">02</td><td>The Breastplate Hoodie</td><td class="tr-num">$230</td><td class="tr-num">$38.00</td><td class="tr-num">83%</td><td class="tr-num">120</td></tr>
+    <tr><td class="tr-num">03</td><td>The Belt of Truth</td><td class="tr-num">$145</td><td class="tr-num">$32.00</td><td class="tr-num">78%</td><td class="tr-num">80</td></tr>
+    <tr><td class="tr-num">04</td><td>The Gospel Low</td><td class="tr-num">$260</td><td class="tr-num">$58.00</td><td class="tr-num">78%</td><td class="tr-num">90</td></tr>
+    <tr><td class="tr-num">05</td><td>The Shield Varsity</td><td class="tr-num">$490</td><td class="tr-num">$118.00</td><td class="tr-num">76%</td><td class="tr-num">60</td></tr>
+    <tr><td class="tr-num">06</td><td>The Sword Cargo</td><td class="tr-num">$250</td><td class="tr-num">$41.00</td><td class="tr-num">84%</td><td class="tr-num">90</td></tr>
+    <tr><td class="tr-num">07</td><td>The Lion Tee</td><td class="tr-num">$95</td><td class="tr-num">$18.50</td><td class="tr-num">81%</td><td class="tr-num">200</td></tr>
+    <tr><td class="tr-num">08</td><td>The Lamb Knit</td><td class="tr-num">$190</td><td class="tr-num">$36.00</td><td class="tr-num">81%</td><td class="tr-num">80</td></tr>
+    <tr><td class="tr-num">09</td><td>The David Denim Jacket</td><td class="tr-num">$330</td><td class="tr-num">$54.00</td><td class="tr-num">84%</td><td class="tr-num">70</td></tr>
+    <tr><td class="tr-num">10</td><td>The Solomon Trouser</td><td class="tr-num">$290</td><td class="tr-num">$46.00</td><td class="tr-num">84%</td><td class="tr-num">60</td></tr>
+    <tr><td class="tr-num">11</td><td>The Mary Cardigan (WMNS)</td><td class="tr-num">$210</td><td class="tr-num">$39.00</td><td class="tr-num">81%</td><td class="tr-num">70</td></tr>
+    <tr><td class="tr-num">12</td><td>The S.D.G. Leather Jacket (Atelier)</td><td class="tr-num">$1,200</td><td class="tr-num">$260.00</td><td class="tr-num">78%</td><td class="tr-num">20</td></tr>
+  </table>
+  <div class="grid g3">
+    <div class="stat"><div class="n">1,090</div><p>Drop 1 units</p></div>
+    <div class="stat"><div class="n">$24,935</div><p>Inventory at COGS (est.)</p></div>
+    <div class="stat"><div class="n">$163,485</div><p>Full retail value (est.)</p></div>
+  </div>
+  <p class="cap" style="margin-top:10px">Full sheet with compositions, colorways and hidden words: assets/brand-pack/collection-one-line-sheet.md</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Collectible - Fashion Superhumans</div>
+  <h2>40 cards. One armor bearer.</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p class="lede" style="font-size:14px">A 40-card set of original champions, each wearing a VALOR outfit. Rarity ladder: <b>Common 12 &middot; Rare 12 &middot; Ultra 10 &middot; Legend 5 &middot; Secret 1</b> - card #40, <b>THE ARMORBEARER</b>. Booster pack, card back and checklist included. These are collectibles and content, not a gambling mechanic: no paid random packs at launch.</p>
+      <p class="pill-row"><span class="tag">40 CARDS</span><span class="tag">5 RARITIES</span><span class="tag">BOOSTER PACK</span><span class="tag">CARD BACK</span><span class="tag">CHECKLIST</span></p>
+      <p class="mono" style="font-size:10px"><a href="../valor-2027-relaunch-package/assets/cards/cards.html">Open the full card set</a> &middot; cards.json &middot; set-checklist.md in assets/cards/</p>
+    </div>
+    <div class="card"><div class="k">Why cards</div>
+      <p style="font-size:13px">Cards are the cheapest way a customer holds the world in their hand, and the cheapest way the world recruits the next customer. They also give the films a merch shelf that isn&rsquo;t a t-shirt. The set exists as an artifact now; printing is a costed plan.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">UGC engine</div>
+  <h2>Fifty-two assets from what already exists</h2>
+  <div class="mini" style="margin-top:14px">
+    <div class="card"><h3 class="serif">40 supplied fits</h3><p>Real UGC photos from the client&rsquo;s audience, indexed and catalogued.</p></div>
+    <div class="card"><h3 class="serif">80 crops</h3><p>Every fit in 9:16 (1080&times;1920) and 4:5 (1080&times;1350), ready to post.</p></div>
+    <div class="card"><h3 class="serif">88-row shot list</h3><p>40 ZipA + 40 ZipB + 8 hero concepts, one row each, prompt-ready.</p></div>
+    <div class="card"><h3 class="serif">Hooks &amp; captions</h3><p>Scripts, hooks and captions written per asset, in the house voice.</p></div>
+    <div class="card"><h3 class="serif">8 hero prompts</h3><p>Eight produced-looking UGC concepts, ready for the image model once credentials are available.</p></div>
+  </div>
+  <p class="cap" style="margin-top:10px">Honest note: the 8 hero UGC images were not generated - the default platform image model returned &ldquo;Invalid credential&rdquo; 8/8. They exist as prompt-ready briefs, not images. The 40 supplied fits and 80 crops are real files.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <div class="k">Customer</div>
+    <h2>The believer in the city</h2>
+    <p class="lede" style="font-size:15px">18&ndash;34, church-and-culture, spends on streetwear and on faith, refuses anything that makes the faith look corny or the fit look cheap. They discover through film and cards, buy the core first, and earn their way into the premium band. Second audience: the investor who has watched the films and wants the business behind them.</p>
+  </div>
+  <div class="card">
+    <div class="k">What they get</div>
+    <table>
+      <tr><th>Layer</th><th>Offer</th><th>Price</th></tr>
+      <tr><td>Core</td><td>Built Different (client&rsquo;s live line)</td><td class="tr-num">$20&ndash;$95</td></tr>
+      <tr><td>Premium</td><td>Night Shift / Chapter I heroes</td><td class="tr-num">$95&ndash;$490</td></tr>
+      <tr><td>Atelier</td><td>S.D.G. Leather Jacket</td><td class="tr-num">$1,200</td></tr>
+      <tr><td>Media</td><td>VALOR MY HEAD films</td><td class="tr-num">Free on YouTube</td></tr>
+      <tr><td>Collectible</td><td>Fashion Superhumans cards</td><td class="tr-num">With purchase / event</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 03 PRODUCT &amp; CUSTOMER &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>

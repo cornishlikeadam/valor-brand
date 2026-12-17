@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="10">
+<title>VALOR UGC — Progress</title>
+<style>
+  :root{
+    --accent:#2563EB;
+    --accent-dark:#1D4ED8;
+    --accent-soft:#EFF6FF;
+    --bg:#F8FAFC;
+    --surface:#FFFFFF;
+    --border:#E2E8F0;
+    --border-strong:#CBD5E1;
+    --text:#0F172A;
+    --muted:#475569;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  a{color:var(--accent-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:16px 16px 32px}
+  header{
+    display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;
+    padding:4px 0 14px;border-bottom:2px solid var(--text);
+  }
+  h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:750}
+  h1 .accent{color:var(--accent-dark)}
+  .subtitle{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:680px}
+  .clockbox{text-align:right;min-width:210px}
+  .clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .updated{font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .updated .stale{color:var(--accent);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:900px){
+    .grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+    .col-main{display:grid;gap:12px;align-content:start}
+    .col-side{display:grid;gap:12px;align-content:start}
+  }
+  .col-main,.col-side{display:grid;gap:12px;align-content:start}
+  section{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  section.alert{border-left:4px solid var(--accent);background:linear-gradient(180deg,#fff, var(--accent-soft))}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px;color:var(--muted);font-weight:700}
+  h2 .count{color:var(--accent-dark)}
+  .lede{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .lede strong{color:var(--text)}
+  ul{list-style:none;margin:0;padding:0}
+  li{padding:8px 0;border-top:1px solid var(--border)}
+  li:first-child{border-top:0;padding-top:2px}
+  .task{display:flex;gap:10px;align-items:flex-start}
+  .num{
+    flex:0 0 24px;width:24px;height:24px;border-radius:999px;border:1px solid var(--border-strong);
+    display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px;background:#fff;
+  }
+  .task-title{flex:1;font-size:13.5px}
+  .task-title small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#F1F5F9;border:1px solid var(--border);border-radius:4px;padding:1px 4px;word-break:break-all}
+  .pill{
+    flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted);background:#fff;margin-top:2px;
+  }
+  .pill.done{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pill.doing{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft)}
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 8px}
+  .progress-row strong{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .progress-row span{font-size:12.5px;color:var(--muted)}
+  .bar{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);width:0%}
+  .q-label{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:#fff;background:var(--accent);border-radius:4px;padding:3px 7px;margin-bottom:6px;
+  }
+  .q-text{font-size:14px;font-weight:650;margin:0 0 6px}
+  .q-default{font-size:13px;color:var(--muted);margin:0}
+  .q-default strong{color:var(--text)}
+  .empty{font-size:13px;color:var(--muted);padding:6px 0 2px}
+  .empty strong{color:var(--text)}
+  .kv{display:grid;gap:8px}
+  .kv div{border-top:1px solid var(--border);padding-top:8px}
+  .kv div:first-child{border-top:0;padding-top:2px}
+  .kv dt{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 2px}
+  .kv dd{margin:0;font-size:13px}
+  .kv dd small{display:block;color:var(--muted);margin-top:2px}
+  .time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  footer{margin-top:14px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+  .tag{display:inline-block;font-size:11px;font-weight:650;border:1px solid var(--border);border-radius:999px;padding:2px 7px;background:#F8FAFC;color:var(--muted)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>VALOR UGC <span class="accent">—</span> real fashion content</h1>
+      <p class="subtitle">Real-photo / phone-shot UGC set for TikTok, Reels &amp; GRWM — mirror fit-check, street fit built from your supplied packs, PDFs, 40 Fashion Superhumans outfits &amp; brand tokens.</p>
+    </div>
+    <div class="clockbox" aria-live="off">
+      <div class="clock" id="clock">—</div>
+      <div class="updated" id="updatedLine">Last updated …</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col-main">
+      <section aria-labelledby="tasks-h">
+        <div class="row" style="align-items:flex-end">
+          <div>
+            <h2 id="tasks-h">Tasks <span class="count" id="taskCount"></span></h2>
+            <p class="lede" id="taskSummary">…</p>
+          </div>
+          <div style="text-align:right">
+            <strong id="progressPct" style="font-size:20px;font-variant-numeric:tabular-nums">0%</strong>
+            <div class="bar" style="width:140px;margin-top:6px" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><i id="progressBar"></i></div>
+          </div>
+        </div>
+        <ul id="tasks"></ul>
+      </section>
+
+      <section aria-labelledby="deliverables-h">
+        <h2 id="deliverables-h">Latest deliverables</h2>
+        <div id="deliverables"></div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <section class="alert" aria-labelledby="questions-h">
+        <h2 id="questions-h">Questions waiting for you <span class="count" id="questionCount"></span></h2>
+        <div id="questions"></div>
+      </section>
+
+      <section aria-labelledby="stuck-h">
+        <h2 id="stuck-h">Stuck</h2>
+        <div id="stuck"></div>
+      </section>
+
+      <section aria-labelledby="scope-h">
+        <h2 id="scope-h">Scope &amp; inputs</h2>
+        <p class="lede">From the task brief — anything not supplied is shown as <strong>unknown</strong>, not invented.</p>
+        <dl class="kv" id="inputs"></dl>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Auto-refreshes every 10 seconds · All times converted to your local time in-browser</span>
+    <span>Style: light · dense · <span style="color:var(--accent-dark);font-weight:700">electric blue #2563EB</span></span>
+  </footer>
+</div>
+
+<script id="data" type="application/json">
+{
+  "title": "VALOR UGC — real fashion content",
+  "updatedAt": "2026-12-17T05:37:05Z",
+  "tasks": [
+    {"id": 1, "title": "Inspect supplied assets — ZIP counts, dimensions, PDF text/prompts extracted", "status": "done", "note": "ZipA: 40 UGC fits + 40 posters (88 files); ZipB: 40 fits + 40 cards (88 files); 3 PDFs text-extracted to _supplied_extract/pdf-text/. ZipA fits ~1062x2004."},
+    {"id": 2, "title": "Check image generation availability + pricing (no spend without approval)", "status": "done", "note": "$0 spent. Listed $0: muse-image-2.0 / seedream-5.5 / grok-imagine-image-2.0 — actual calls failed. treg: Gemini 3 Pro Image reapi $0.03/call (range .03-.034), GPT Image 2 piapi $0.0064, GPT 2.5 reapi $0.005, Flux Schnell $0.003; no daily-free image tool."},
+    {"id": 3, "title": "Curate supplied real photos into UGC categories — contact sheets", "status": "done", "note": "40 ZipA UGC fits copied to 01-supplied-ugc-40/."},
+    {"id": 4, "title": "Build UGC shot list — outfits tied to concept, hook, on-screen text, caption", "status": "done", "note": "shot-list.csv 88 rows (40A ready + 40B ready + 8G prompt-ready); scripts-hooks-captions.md with PDF03 hooks/rhythm/14-day order."},
+    {"id": 5, "title": "Generate hero UGC IF confirmed free; otherwise prompt-ready pack", "status": "done", "note": "Prompt-ready branch: 8 prompts sent to muse-image-2.0, ALL 8 failed 'Invalid credential', 0 generated. Verbatim prompts in 02-generated-ugc/PROMPTS-8-hero-ugc.md. No unchanged retry."},
+    {"id": 6, "title": "Grade/crop to 4:5 and 9:16, build HTML UGC content board", "status": "done", "note": "03-crops-9x16/ 40x 1080x1920; 04-crops-4x5/ 40x 1080x1350; content-board.html previewed with 0 console errors, images inlined."},
+    {"id": 7, "title": "Verify counts/links, report supplied vs generated vs prompt-ready", "status": "done", "note": "Counts verified by script (40/40/40, CSV parsed clean); board visually inspected. Supplied 80 ready; generated 0; prompt-ready 8."}
+  ],
+  "questions": [
+    {
+      "label": "Waiting on you",
+      "question": "Approve paid generation of the 8 hero UGC images? Recommended: Gemini 3 Pro Image (reapi) ~$0.24-$0.27 for 8, cap $0.50.",
+      "defaultAction": "Do NOT spend; supplied pack ships today, prompts ready to fire on approval. See valor-ugc/00-README.md."
+    }
+  ],
+  "deliverables": [
+    {"path": "/Users/kjcornish/valor-work/valor-ugc/00-README.md", "description": "README / paid-generation decision point"},
+    {"path": "content-board.html", "description": "HTML UGC content board — images inlined, 0 console errors on preview"},
+    {"path": "shot-list.csv", "description": "88 rows: 40A ready + 40B ready + 8G prompt-ready"},
+    {"path": "scripts-hooks-captions.md", "description": "Scripts, hooks, captions, rhythm & 14-day order (PDF03)"},
+    {"path": "01-supplied-ugc-40/", "description": "40 supplied ZipA UGC fits"},
+    {"path": "03-crops-9x16/", "description": "40 crops, 1080x1920"},
+    {"path": "04-crops-4x5/", "description": "40 crops, 1080x1350"},
+    {"path": "02-generated-ugc/PROMPTS-8-hero-ugc.md", "description": "8 verbatim hero prompts; 0 generated (Invalid credential)"},
+    {"path": "build_ugc_pack.py", "description": "Build script, as listed by caller"}
+  ],
+  "stuck": [
+    {"what": "Free image model credential invalid — 8/8 muse-image-2.0 calls failed 'Invalid credential', 0 hero images generated", "needed": "Your approval for paid route (see Questions waiting) or a valid free credential"}
+  ],
+  "inputs": [
+    {"label": "Supplied vs generated vs prompt-ready", "detail": "Supplied 80 ready (40A + 40B) · Generated 0 · Prompt-ready 8G", "note": "Verified: counts 40/40/40 by script, CSV parsed clean, board visually inspected"},
+    {"label": "Spend", "detail": "$0 spent", "note": "No daily-free image tool found; paid prices in task 2"},
+    {"label": "ZipA / ZipB", "detail": "ZipA 88 files (40 fits + 40 posters), fits ~1062x2004 · ZipB 88 files (40 fits + 40 cards)", "note": "3 PDFs extracted to _supplied_extract/pdf-text/"},
+    {"label": "Cropping", "detail": "9:16 1080x1920 (40) · 4:5 1080x1350 (40)", "note": "03-crops-9x16/ · 04-crops-4x5/"}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('data').textContent);
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function relTime(iso, now){
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    var s = Math.max(0, Math.floor((now - t)/1000));
+    if (s < 10) return 'just now';
+    if (s < 60) return s + ' sec ago';
+    var m = Math.floor(s/60);
+    if (m < 60) return m + ' min ago';
+    var h = Math.floor(m/60);
+    if (h < 24) return h + (h===1 ? ' hr ago' : ' hrs ago');
+    var d = Math.floor(h/24);
+    return d + (d===1 ? ' day ago' : ' days ago');
+  }
+  function localFmt(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return iso;
+    return d.toLocaleString(undefined, {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  }
+
+  // Tasks
+  var tasks = data.tasks || [];
+  var done = tasks.filter(function(t){return t.status==='done'||t.status==='complete'||t.status==='completed'}).length;
+  var doing = tasks.filter(function(t){return t.status==='in-progress'||t.status==='doing'||t.status==='in_progress'}).length;
+  var pct = tasks.length ? Math.round(done/tasks.length*100) : 0;
+  document.getElementById('taskCount').textContent = done + '/' + tasks.length + ' done';
+  document.getElementById('taskSummary').innerHTML =
+    '<strong>' + done + ' done</strong> · ' + doing + ' in progress · ' + (tasks.length-done-doing) + ' to do';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressBarWrap').setAttribute('aria-valuenow', pct);
+
+  function pill(status){
+    var s = String(status||'todo').toLowerCase();
+    var label = s === 'in-progress' || s === 'in_progress' ? 'in progress' : s;
+    var cls = 'pill' + (s==='done'||s==='complete'||s==='completed' ? ' done' : (s==='in-progress'||s==='doing'||s==='in_progress' ? ' doing' : ''));
+    return '<span class="' + cls + '">' + esc(label) + '</span>';
+  }
+  document.getElementById('tasks').innerHTML = tasks.map(function(t){
+    return '<li><div class="task"><span class="num">' + esc(t.id) + '</span>' +
+      '<span class="task-title">' + esc(t.title) + (t.note ? '<small>' + esc(t.note) + '</small>' : '') + '</span>' + pill(t.status) + '</div></li>';
+  }).join('') || '<li class="empty">No tasks reported.</li>';
+
+  // Questions waiting
+  var qs = data.questions || [];
+  document.getElementById('questionCount').textContent = qs.length ? '(' + qs.length + ')' : '';
+  document.getElementById('questions').innerHTML = qs.length ? qs.map(function(q){
+    return '<div style="padding:4px 0 8px">' +
+      (q.label ? '<span class="q-label">' + esc(q.label) + '</span>' : '') +
+      '<p class="q-text">' + esc(q.question) + '</p>' +
+      (q.defaultAction ? '<p class="q-default"><strong>Default action meanwhile:</strong> ' + esc(q.defaultAction) + '</p>' : '') +
+      '</div>';
+  }).join('') : '<p class="empty"><strong>None.</strong> No decisions waiting.</p>';
+
+  // Deliverables
+  var ds = data.deliverables || [];
+  document.getElementById('deliverables').innerHTML = ds.length ? '<ul>' + ds.map(function(d){
+    var when = d.at || d.time || d.updatedAt || '';
+    return '<li><div class="row"><div><code>' + esc(d.path || 'unknown path') + '</code>' +
+      '<div style="font-size:13px;margin-top:3px">' + esc(d.description || d.what || '') + '</div></div>' +
+      (when ? '<span class="time" data-iso="' + esc(when) + '">' + esc(when) + '</span>' : '<span class="time">time unknown</span>') +
+      '</div></li>';
+  }).join('') + '</ul>'
+  : '<p class="empty"><strong>None yet.</strong> No deliverables reported — paths and times unknown until created.</p>';
+
+  // Stuck
+  var st = data.stuck || [];
+  document.getElementById('stuck').innerHTML = st.length ? '<ul>' + st.map(function(s){
+    var when = s.since || s.at || s.time || '';
+    return '<li><div style="font-size:13.5px">' + esc(s.what || s.title || 'Stuck item') + '</div>' +
+      '<div style="font-size:12.5px;color:var(--muted);margin-top:2px">' +
+      (when ? 'Since <span data-iso="' + esc(when) + '">' + esc(when) + '</span> · ' : 'Since unknown · ') +
+      'Needed: ' + esc(s.needed || s.needs || 'unknown') + '</div></li>';
+  }).join('') + '</ul>'
+  : '<p class="empty"><strong>Nothing reported stuck.</strong></p>';
+
+  // Inputs / scope
+  document.getElementById('inputs').innerHTML = (data.inputs||[]).map(function(i){
+    return '<div><dt>' + esc(i.label) + '</dt><dd>' + esc(i.detail) +
+      (i.note ? '<small>' + esc(i.note) + '</small>' : '') + '</dd></div>';
+  }).join('') || '<p class="empty">Unknown.</p>';
+
+  // Clock + last-updated (live browser clock, ISO updatedAt from data)
+  var clockEl = document.getElementById('clock');
+  var updatedEl = document.getElementById('updatedLine');
+  function tick(){
+    var now = new Date();
+    clockEl.textContent = now.toLocaleTimeString(undefined, {hour:'numeric',minute:'2-digit',second:'2-digit'});
+    var iso = data.updatedAt;
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) {
+      updatedEl.textContent = 'Last updated: unknown';
+    } else {
+      var ageMin = (now.getTime() - t)/60000;
+      var stale = ageMin > 10;
+      updatedEl.innerHTML = 'Last updated <time datetime="' + esc(iso) + '">' + esc(localFmt(iso)) +
+        '</time> · ' + esc(relTime(iso, now.getTime())) +
+        (stale ? ' · <span class="stale">stale</span>' : '');
+    }
+    document.querySelectorAll('[data-iso]').forEach(function(el){
+      var v = el.getAttribute('data-iso');
+      el.textContent = localFmt(v) + ' (' + relTime(v, now.getTime()) + ')';
+      el.setAttribute('datetime', v);
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

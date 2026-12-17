@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VALOR - 09 Red Team &amp; Approval</title>
+<style>
+/* VALOR 2027 Relaunch package - shared editorial stylesheet */
+:root{
+  --bone:#F6F2EA; --noir:#141416; --espresso:#4F3E32; --sand:#D6C8B5;
+  --stone:#8C867E; --rust:#A3472E; --indigo:#63809A; --gilt:#CE9F6E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--noir);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+.dark{background:var(--noir);color:var(--bone)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:Menlo,SFMono-Regular,monospace}
+.k{font-family:Menlo,SFMono-Regular,monospace;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--rust)}
+.dark .k{color:var(--gilt)}
+h1,h2,h3,.serif{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,7vw,96px);letter-spacing:.02em}
+h2{font-size:clamp(28px,3.6vw,44px);margin:8px 0 12px}
+h3{font-size:22px;margin:6px 0 8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--noir);padding:16px 0;position:sticky;top:0;background:var(--bone);z-index:9}
+.dark header.top,.dark-top{border-color:#333;background:var(--noir)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-family:Didot,Georgia,serif;letter-spacing:.34em;font-size:22px}
+nav.crumbs{font-family:Menlo,monospace;font-size:10px;letter-spacing:.18em}
+nav.crumbs a{margin-left:14px;text-decoration:none;border-bottom:1px solid transparent}
+nav.crumbs a:hover{border-color:currentColor}
+.hero{padding:64px 0 40px;border-bottom:4px solid var(--gilt)}
+.lede{font-size:17px;max-width:68ch;color:var(--espresso)}
+.dark .lede{color:#cfc9bd}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--noir);background:#fff;padding:18px}
+.dark .card{border-color:#2c2c30;background:#19181b}
+.card p{font-size:13px;color:var(--espresso)}
+.dark .card p{color:#cfc9bd}
+.tag{display:inline-block;border:1px solid currentColor;padding:3px 8px;font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:2px 4px 2px 0}
+.tag.ok{color:var(--indigo)}
+.tag.gate{color:var(--rust)}
+.tag.done{color:#3d6b45}
+section.band{padding:44px 0;border-bottom:1px solid #d9d2c4}
+.dark section.band{border-color:#2c2c30}
+.dark-band{background:var(--noir);color:var(--bone)}
+.espresso-band{background:var(--espresso);color:var(--bone)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d9d2c4;vertical-align:top}
+.dark table th,.dark table td{border-color:#2c2c30}
+th{font-family:Menlo,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.dark th{color:var(--gilt)}
+.tr-num{font-family:Menlo,monospace;font-size:11px}
+figure{margin:0}
+figcaption,.cap{font-family:Menlo,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-top:8px}
+.film{width:100%;background:#000;border:1px solid #2c2c30}
+.pill-row{margin:14px 0}
+.footer{padding:36px 0;font-family:Menlo,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.big-q{font-family:Didot,Georgia,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0}
+.hr-stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--gilt) 0 10px,transparent 10px 20px);margin:24px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.stat{border-top:3px solid var(--gilt);padding-top:10px}
+.stat .n{font-family:Didot,Georgia,serif;font-size:40px}
+.stat p{font-family:Menlo,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}nav.crumbs{display:none}}
+@media print{header.top{position:static}nav.crumbs{display:none}}
+
+</style>
+<style>
+.lens{border:1px solid var(--noir);background:#fff;padding:20px;display:grid;grid-template-columns:64px 1fr 84px;gap:16px;align-items:start;margin-bottom:14px}
+.lens .num{font-family:Didot,Georgia,serif;font-size:40px;line-height:1}
+.lens h3{font-size:20px;margin:0 0 6px}
+.lens .score{font-family:Menlo,monospace;font-size:22px;text-align:right}
+.lens .score span{display:block;font-size:8px;letter-spacing:.2em;color:var(--stone)}
+.lens p{font-size:13px;margin:6px 0 0}
+.lens .atk{color:var(--rust);font-family:Menlo,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.lens .fix{color:var(--espresso)}
+@media(max-width:700px){.lens{grid-template-columns:40px 1fr}.lens .score{grid-column:2;text-align:left}}
+.approve{border:3px solid var(--gilt);padding:28px;margin-top:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">VALOR</div>
+  <nav class="crumbs mono"><a href="index.html">INDEX</a><a href="08-ops-and-legal.html">PREV</a><a href="10-asset-index.html">NEXT - INDEX</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="k">Section 09 &middot; the gate</div>
+  <h1 style="font-size:clamp(40px,5.4vw,72px)">RED TEAM &amp; APPROVAL</h1>
+  <p class="lede">Seven adversarial lenses attacked this package. Each entry: the strongest attack, the fix that is now in the package, and the score that remains. The scores are our review grades, not external endorsements. The rule: every lens &ge;7 after fixes, or the package does not claim red-team approval.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">The panel</div>
+  <h2>Seven lenses</h2>
+
+  <div style="margin-top:18px">
+    <div class="lens"><div class="num">01</div><div>
+      <h3 class="serif">The Investor</h3>
+      <div class="atk">&ldquo;Why now, why you, and what breaks first?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> a full business case with two-tier architecture, landed-cost build, Y1 budget and sell-through scenarios - each labelled an estimate. &ldquo;What breaks first&rdquo; answered on this page: sample relief method, unquoted COGS, unproven demand, IP gates.</p>
+      <p style="color:var(--stone)">Evidence: 06-business-case.html, 07-execution-plans.html</p>
+    </div><div class="score">7.5<span>SCORE</span></div></div>
+
+    <div class="lens"><div class="num">02</div><div>
+      <h3 class="serif">The Luxury / Street Buyer</h3>
+      <div class="atk">&ldquo;Would this rack next to Fear of God or Rhude - or is it merch?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> the magazine lookbook with industrial captions and LOOK numbering, garment program per look, hidden-word system, packaging and trims. Conceded: every image is synthetic; no fit sample exists yet - human shoot and samples are Phase 2 plans, labelled.</p>
+      <p style="color:var(--stone)">Evidence: 04-lookbook.html, 01-brand-bible.html, 03-product-and-customer.html</p>
+    </div><div class="score">7.0<span>SCORE</span></div></div>
+
+    <div class="lens"><div class="num">03</div><div>
+      <h3 class="serif">The Customer - Believer in the City</h3>
+      <div class="atk">&ldquo;Can I afford it? Will it fit? Does it mock my faith?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> the client&rsquo;s live core stays ($20&ndash;$95, bundles intact); the premium capsule is an upgrade, not a replacement. Scripture is reverent, never punchline. Size capture moves into the waitlist; size chart and care labels exist in the brand pack. Stale Black Friday hero is fixed in the site mock.</p>
+      <p style="color:var(--stone)">Evidence: 03-product-and-customer.html, website-upgrade/homepage-mock.html</p>
+    </div><div class="score">7.5<span>SCORE</span></div></div>
+
+    <div class="lens"><div class="num">04</div><div>
+      <h3 class="serif">The Film / TV Producer</h3>
+      <div class="atk">&ldquo;Does Ep.1 read as a series - or a demo reel?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> a real 82-second cut with a question-spine, scripture cards, a dialogue hero scene with audio, and a 12-episode slate. Conceded: text-to-video consistency limits (outputs render 3:4 and are center-cropped; only 1 of 2 takes per scene exists for most scenes); no music bed yet. It is a trailer - labelled as one - with a full-episode roadmap.</p>
+      <p style="color:var(--stone)">Evidence: 02-creative-vault.html, 05-media-engine.html, assets/video/</p>
+    </div><div class="score">7.0<span>SCORE</span></div></div>
+
+    <div class="lens"><div class="num">05</div><div>
+      <h3 class="serif">The Theologian Reviewer</h3>
+      <div class="atk">&ldquo;Is this responsible hermeneutics or meme theology?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> every cited passage is used in context (Ps 13 complaint, Job 30, Jn 9 wrong question, Rom 8 groaning, Rev 21 tears); the show asks rather than sells; a viewer-reading prompt replaces a slogan. Scope concession: this is a trailer. The full Ep.1 script needs a reviewer pass before production - gate listed.</p>
+      <p style="color:var(--stone)">Evidence: 05-media-engine.html, assets/docs/ep1-concept.md</p>
+    </div><div class="score">7.5<span>SCORE (TRAILER SCOPE)</span></div></div>
+
+    <div class="lens"><div class="num">06</div><div>
+      <h3 class="serif">Legal / IP</h3>
+      <div class="atk">&ldquo;Whose art is this? Whose marks?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> original-art guardrail written and applied - original characters, no borrowed logos, no celebrity likeness, public-domain scripture art credited, music licensed only. Open gates named honestly: VALOR + VMH trademark search, kendren.us QR verification, music license, factory quotes.</p>
+      <p style="color:var(--stone)">Evidence: 08-ops-and-legal.html</p>
+    </div><div class="score">7.0<span>SCORE (WITH GATES)</span></div></div>
+
+    <div class="lens"><div class="num">07</div><div>
+      <h3 class="serif">The Creative Director - Off-White lens</h3>
+      <div class="atk">&ldquo;Is that energy - or that theft?&rdquo;</div>
+      <p class="fix"><b>Fix:</b> the lookbook borrows typographic energy (mono credits, numbered looks, heavy rules) and translates one product idea - the zip-tie tag - into an original sword-cross hangtag. No trademarked motif is copied; no quotation marks around other houses&rsquo; slogans appear anywhere in the package.</p>
+      <p style="color:var(--stone)">Evidence: 04-lookbook.html, 01-brand-bible.html</p>
+    </div><div class="score">7.5<span>SCORE</span></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="k">Fix log - what changed after the attacks</div>
+  <h2>Receipts</h2>
+  <table>
+    <tr><th>Finding</th><th>Fix</th></tr>
+    <tr><td>Pricing tension: live $50 core vs luxury pack</td><td>Core kept, premium capsule layered - one architecture, two registers (06)</td></tr>
+    <tr><td>Stale Black Friday preorder hero on the client site</td><td>Evergreen drop bar in the homepage mock (07, website mock)</td></tr>
+    <tr><td>Truncated &ldquo;Built Di&rdquo; nav + GoDaddy preview leak</td><td>Fixed nav in mock; preview-chrome removal on deploy checklist</td></tr>
+    <tr><td>Diner, record, flower impossible cues too subtle in stills</td><td>Flagged in the shot list; motion + captions carry them in video - not hidden</td></tr>
+    <tr><td>11 of 22 video submissions returned task_not_found</td><td>Re-ran only the two missing story beats with rewritten prompts; the rest already had coverage. No charge for the failed submissions.</td></tr>
+    <tr><td>Seedance outputs 3:4 despite 9:16 request</td><td>Center-crop to 1080&times;1920 in the edit; subject stays framed</td></tr>
+    <tr><td>Cap in still 01 shows a tiny third-party-like patch mark</td><td>Noted; lookbook crop avoids cap detail where possible</td></tr>
+    <tr><td>8 hero UGC images could not be generated</td><td>Delivered as prompt-ready briefs; stated as such (03)</td></tr>
+  </table>
+</div></section>
+
+<section class="band dark-band dark"><div class="wrap">
+  <div class="k">The verdict</div>
+  <h2>Approval statement</h2>
+  <div class="approve">
+    <p class="big-q">Approved for investor presentation.<br>Launch approval withheld pending the named gates.</p>
+    <p style="color:#cfc9bd;font-size:13px;max-width:70ch">All seven lenses score &ge;7 after fixes (average 7.3). This is an internal review by adversarial lenses we simulated - not an endorsement by named experts or institutions. The package may be shown to an investor as-is. It may not be used to claim a finished, launch-ready collection until: factory quotes replace planning COGS, the human shoot and fit samples exist, trademarks are searched, kendren.us resolves, music is licensed, and the full Ep.1 script passes a theologian reviewer.</p>
+    <p class="mono" style="font-size:10px;letter-spacing:.2em;margin-top:14px">SEVEN LENSES &middot; AVERAGE 7.3 / 10 &middot; GATES: 6 OPEN &middot; S.D.G.</p>
+  </div>
+</div></section>
+
+<div class="footer"><div class="wrap">VALOR &middot; 09 RED TEAM &amp; APPROVAL &middot; 2027 RELAUNCH &middot; S.D.G.</div></div>
+</body>
+</html>
