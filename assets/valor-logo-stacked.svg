@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" role="img" aria-labelledby="valorStackedTitle" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" color="#1c1917">
+  <title id="valorStackedTitle">VALOR logo, stacked lockup</title>
+  <g transform="translate(100 20)">
+    <path d="M24 104 L24 56 A36 36 0 0 1 96 56 L96 104 Z"/>
+    <path d="M42 62 L60 90 L78 62"/>
+    <path d="M60 24 L62.4 29.4 L68 31.5 L62.4 33.6 L60 39 L57.6 33.6 L52 31.5 L57.6 29.4 Z" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="180" y="176" text-anchor="middle" font-family="Cormorant Garamond, Playfair Display, Georgia, serif" font-size="64" letter-spacing="12" fill="currentColor" stroke="none">VALOR</text>
+  <text x="180" y="204" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="11" letter-spacing="4" fill="currentColor" stroke="none" opacity="0.7">FAITH · CRAFT · SAVANNAH</text>
+</svg>

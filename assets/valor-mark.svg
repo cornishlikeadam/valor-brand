@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="valorMarkTitle" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title id="valorMarkTitle">VALOR Halo Arch mark</title>
+  <path d="M24 104 L24 56 A36 36 0 0 1 96 56 L96 104 Z"/>
+  <path d="M42 62 L60 90 L78 62"/>
+  <path d="M60 24 L62.4 29.4 L68 31.5 L62.4 33.6 L60 39 L57.6 33.6 L52 31.5 L57.6 29.4 Z" fill="currentColor" stroke="none"/>
+</svg>
