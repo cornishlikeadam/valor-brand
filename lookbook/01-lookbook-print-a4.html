@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VALOR Lookbook · Scenes from the VALOR AIR Catalog · Print draft A4</title>
+<!--
+  VALOR print lookbook, draft. Built locally from frames extracted from
+  catalog/valor-air-catalog.pdf (lookbook/plates/). No generated imagery.
+  Export: google-chrome --headless=new --no-pdf-header-footer \
+          --print-to-pdf=lookbook/01-lookbook-print-a4.pdf lookbook/01-lookbook-print-a4.html
+  Page = A4 + 3 mm bleed on every side (216 x 303 mm). Trim marks are drawn in the bleed.
+-->
+<style>
+  :root{
+    --ink:#1c1917; --cream:#fbf7ee; --oxblood:#7d1a25; --gold:#b08d3c;
+    --sage:#5c6656; --plaster:#e7dfd2; --line:#d8cfc0;
+    --display:"Cormorant Garamond","Playfair Display",Georgia,serif;
+    --body:Inter,ui-sans-serif,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @page{ size:216mm 303mm; margin:0; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  .page{
+    position:relative; width:216mm; height:303mm; overflow:hidden;
+    page-break-after:always; break-after:page; background:var(--cream); color:var(--ink);
+    font-family:var(--body);
+  }
+  .page:last-child{page-break-after:auto}
+  .page.dark{background:var(--ink); color:var(--cream)}
+  /* trim marks: trim box is inset 3mm */
+  .tm{position:absolute;background:#000;z-index:9}
+  .tm.v{width:0.15mm;height:2.2mm} .tm.h{height:0.15mm;width:2.2mm}
+  .safe{position:absolute; inset:15mm;}
+  .mono{font-family:var(--mono); font-size:7.5pt; letter-spacing:.22em; text-transform:uppercase}
+  .folio{position:absolute; left:15mm; right:15mm; bottom:8.5mm; display:flex; justify-content:space-between;
+         font-family:var(--mono); font-size:6.5pt; letter-spacing:.2em; text-transform:uppercase; color:var(--sage)}
+  .dark .folio{color:#a89f93}
+  h1,h2,h3{font-family:var(--display); font-weight:500; margin:0}
+  .rule{height:0.3mm; background:var(--gold); border:0}
+
+  /* cover */
+  .cover .art{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+  .cover .veil{position:absolute; inset:0; background:linear-gradient(to bottom, rgba(28,25,23,.55) 0%, rgba(28,25,23,0) 30%, rgba(28,25,23,0) 55%, rgba(28,25,23,.78) 100%)}
+  .cover .top{position:absolute; top:16mm; left:0; right:0; text-align:center; color:var(--cream)}
+  .cover .top img{width:50mm}
+  .cover .bottom{position:absolute; left:18mm; right:18mm; bottom:20mm; color:var(--cream)}
+  .cover h1{font-size:64pt; line-height:.95; letter-spacing:.02em}
+  .cover .sub{font-family:var(--display); font-style:italic; font-size:18pt; margin-top:3mm}
+  .cover .meta{margin-top:6mm; display:flex; justify-content:space-between}
+
+  /* contents */
+  .contents h2{font-size:40pt; margin-bottom:2mm}
+  .contents .intro{font-family:var(--display); font-size:15pt; line-height:1.35; max-width:150mm; margin:6mm 0 8mm}
+  table.toc{width:100%; border-collapse:collapse}
+  table.toc td{padding:2.1mm 0; border-bottom:0.2mm solid var(--line); vertical-align:baseline}
+  table.toc td.n{font-family:var(--mono); font-size:8pt; width:14mm; color:var(--oxblood)}
+  table.toc td.t{font-family:var(--display); font-size:16pt}
+  table.toc td.p{font-family:var(--mono); font-size:8pt; text-align:right; width:16mm}
+  table.toc tr.sec td{padding-top:6mm; font-family:var(--mono); font-size:7.5pt; letter-spacing:.22em; text-transform:uppercase; color:var(--sage); border-bottom:0}
+
+  /* plate pages */
+  .plate .imgwrap{position:absolute; top:15mm; bottom:15mm; left:15mm; width:118mm; background:var(--plaster); overflow:hidden}
+  .plate .imgwrap img{width:100%; height:100%; object-fit:cover}
+  .plate .txt{position:absolute; top:15mm; bottom:15mm; left:141mm; right:15mm; display:flex; flex-direction:column}
+  .plate .num{font-family:var(--display); font-size:54pt; line-height:1; color:var(--oxblood)}
+  .plate .loc{margin-top:3mm; color:var(--sage)}
+  .plate h2{font-size:30pt; line-height:1.02; margin-top:4mm}
+  .plate .desc{font-family:var(--display); font-size:13.5pt; line-height:1.38; margin-top:6mm}
+  .plate .look{margin-top:6mm; padding-top:4mm; border-top:0.3mm solid var(--gold); font-size:8.5pt; line-height:1.5; color:#3a3430}
+  .plate .look b{font-family:var(--mono); font-weight:500; font-size:7pt; letter-spacing:.2em; display:block; margin-bottom:1.5mm; color:var(--sage)}
+  .plate .prods{margin-top:auto}
+  .plate .prods .hd{font-family:var(--mono); font-size:7pt; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); padding-bottom:1.5mm; border-bottom:0.2mm solid var(--line)}
+  .plate .prod{display:grid; grid-template-columns:1fr auto; gap:2mm; padding:2.2mm 0; border-bottom:0.2mm solid var(--line)}
+  .plate .prod .nm{font-family:var(--display); font-size:12pt; line-height:1.1}
+  .plate .prod .sku{font-family:var(--mono); font-size:6.8pt; letter-spacing:.12em; color:var(--sage); margin-top:.8mm}
+  .plate .prod .pr{font-family:var(--mono); font-size:8.5pt; white-space:nowrap}
+
+  /* new styles: two plates per page */
+  .duo .hd{position:absolute; top:15mm; left:15mm; right:15mm; display:flex; justify-content:space-between; align-items:baseline; padding-bottom:3mm; border-bottom:0.3mm solid var(--gold)}
+  .duo .hd h2{font-size:26pt}
+  .duo .col{position:absolute; top:34mm; width:89mm; bottom:15mm}
+  .duo .col.l{left:15mm} .duo .col.r{right:15mm}
+  .duo .pic{width:89mm; height:114.5mm; overflow:hidden; background:var(--plaster)}
+  .duo .pic img{width:100%; height:100%; object-fit:cover}
+  .duo .k{margin-top:5mm; color:var(--oxblood)}
+  .duo h3{font-size:21pt; line-height:1.05; margin-top:2mm}
+  .duo .prod{display:grid; grid-template-columns:1fr auto; margin-top:4mm; padding-top:2.5mm; border-top:0.2mm solid var(--line)}
+  .duo .prod .nm{font-size:8.5pt}
+  .duo .prod .sku{font-family:var(--mono); font-size:7pt; color:var(--sage); margin-top:1mm}
+  .duo .prod .pr{font-family:var(--mono); font-size:8.5pt}
+
+  /* index */
+  table.idx{width:100%; border-collapse:collapse; margin-top:6mm}
+  table.idx th{font-family:var(--mono); font-weight:500; font-size:7pt; letter-spacing:.2em; text-transform:uppercase; text-align:left; color:var(--sage); padding:0 2mm 2mm 0; border-bottom:0.3mm solid var(--gold)}
+  table.idx td{padding:2.3mm 2mm 2.3mm 0; border-bottom:0.2mm solid var(--line); font-size:9pt; vertical-align:baseline}
+  table.idx td.sku{font-family:var(--mono); font-size:8pt; width:26mm}
+  table.idx td.nm{font-family:var(--display); font-size:13pt}
+  table.idx td.r{text-align:right; font-family:var(--mono); font-size:8pt}
+  .note{font-size:8pt; line-height:1.55; color:#3a3430; margin-top:6mm; max-width:170mm}
+
+  /* credits */
+  .credits h2{font-size:40pt}
+  .credits h3{font-size:18pt; margin:8mm 0 2mm}
+  .credits p, .credits li{font-size:9pt; line-height:1.6; max-width:165mm}
+  .credits ul{padding-left:5mm; margin:1mm 0}
+  .credits .sw{display:flex; gap:4mm; margin-top:3mm}
+  .credits .sw div{width:24mm}
+  .credits .sw i{display:block; height:12mm; border:0.2mm solid var(--line)}
+  .credits .sw span{display:block; font-family:var(--mono); font-size:6.5pt; margin-top:1.2mm; letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 COVER ============ -->
+<section class="page cover"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <img class="art" src="plates/01-lion-in-the-square.jpg" alt="Scene 01, Lion in the Square">
+  <div class="veil"></div>
+  <div class="top"><img src="../press-kit/01-logo-png/logo-stacked-cream-1440w.png" alt="VALOR"></div>
+  <div class="bottom">
+    <div class="mono" style="color:#e7dfd2">Lookbook · Print draft</div>
+    <h1 style="margin-top:3mm">The Painting,<br>Worn.</h1>
+    <div class="sub">Twelve scenes from Savannah, and the pieces in them.</div>
+    <div class="meta mono"><span>Wear the painting.</span><span>Savannah, GA</span></div>
+  </div>
+</section>
+
+<!-- ============ 02 CONTENTS ============ -->
+<section class="page contents"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="safe">
+    <div class="mono" style="color:var(--sage)">VALOR · Lookbook</div>
+    <h2 style="margin-top:3mm">Contents</h2>
+    <p class="intro">Every picture in this book was taken, frame by frame, from the twelve short films set around Savannah and first printed in the VALOR AIR catalog. One impossible thing in each frame. Everything else ordinary. The wearer, unbothered.</p>
+    <table class="toc">
+      <tr class="sec"><td colspan="3">Scenes</td></tr>
+      <tr><td class="n">01</td><td class="t">Lion in the Square</td><td class="p">03</td></tr>
+      <tr><td class="n">02</td><td class="t">Throne Room</td><td class="p">04</td></tr>
+      <tr><td class="n">03</td><td class="t">The Painting Walks</td><td class="p">05</td></tr>
+      <tr><td class="n">04</td><td class="t">Market Day</td><td class="p">06</td></tr>
+      <tr><td class="n">05</td><td class="t">The Puffer Breathes</td><td class="p">07</td></tr>
+      <tr><td class="n">06</td><td class="t">Balaclava Bottle</td><td class="p">08</td></tr>
+      <tr><td class="n">07</td><td class="t">Halo at Practice</td><td class="p">09</td></tr>
+      <tr><td class="n">08</td><td class="t">The Arch Phone</td><td class="p">10</td></tr>
+      <tr><td class="n">09</td><td class="t">Socks in the Chapel</td><td class="p">11</td></tr>
+      <tr><td class="n">10</td><td class="t">Red Backpack Relief</td><td class="p">12</td></tr>
+      <tr><td class="n">11</td><td class="t">Last Supper Table</td><td class="p">13</td></tr>
+      <tr><td class="n">12</td><td class="t">Carnaval in Savannah</td><td class="p">14</td></tr>
+      <tr class="sec"><td colspan="3">New styles</td></tr>
+      <tr><td class="n">13–20</td><td class="t">Other models, same universe</td><td class="p">15–18</td></tr>
+      <tr class="sec"><td colspan="3">Back matter</td></tr>
+      <tr><td class="n"></td><td class="t">Product index</td><td class="p">19</td></tr>
+      <tr><td class="n"></td><td class="t">Credits, sources and print notes</td><td class="p">20</td></tr>
+    </table>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>02</span></div>
+</section>
+
+<!--PLATES-START-->
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/01-lion-in-the-square.jpg" alt="Scene 01, Lion in the Square"></div>
+  <div class="txt">
+    <div class="num">01</div>
+    <div class="mono loc">Savannah, golden hour</div>
+    <h2>Lion in the Square</h2>
+    <div class="desc">Our hero stands next to a stone lion. The lion is wearing sunglasses. Nobody asked why. Nobody will.</div>
+    <div class="look"><b>In this look</b>The cream VALOR Madonna hoodie, black durag, maroon backpack strap, and a halo we did not charge extra for.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">The Madonna Hoodie (Cream)</div><div class="sku">SKU VLR-001</div></div><div class="pr">$98</div></div><div class="prod"><div><div class="nm">Knotted Black Durag</div><div class="sku">SKU VLR-002</div></div><div class="pr">$18</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>03</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/02-throne-room.jpg" alt="Scene 02, Throne Room"></div>
+  <div class="txt">
+    <div class="num">02</div>
+    <div class="mono loc">The throne room</div>
+    <h2>Throne Room</h2>
+    <div class="desc">He sits on a throne. He holds a lacrosse stick like a scepter and a phone like a decree.</div>
+    <div class="look"><b>In this look</b>Cherub-print balaclava, black hoodie, gold sash worn diagonally, silver chain.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Cherub Balaclava (Putti Print)</div><div class="sku">SKU VLR-010</div></div><div class="pr">$38</div></div><div class="prod"><div><div class="nm">Gold Ceremonial Sash + Black Hoodie Set</div><div class="sku">SKU VLR-011</div></div><div class="pr">$120</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>04</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/03-the-painting-walks.jpg" alt="Scene 03, The Painting Walks"></div>
+  <div class="txt">
+    <div class="num">03</div>
+    <div class="mono loc">The museum</div>
+    <h2>The Painting Walks</h2>
+    <div class="desc">The hoodie print is a painting. The man wearing it is in a museum. The painting, arguably, shops here now.</div>
+    <div class="look"><b>In this look</b>The hero hoodie under gallery lighting, neon floor strips doing their best.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">The Madonna Hoodie (Gallery Edition)</div><div class="sku">SKU VLR-001G</div></div><div class="pr">$98</div></div><div class="prod"><div><div class="nm">Knotted Black Durag (Museum Safe)</div><div class="sku">SKU VLR-002</div></div><div class="pr">$18</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>05</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/04-market-day.jpg" alt="Scene 04, Market Day"></div>
+  <div class="txt">
+    <div class="num">04</div>
+    <div class="mono loc">Market day</div>
+    <h2>Market Day</h2>
+    <div class="desc">Peaches, coins, a green tracksuit, and a vendor who has absolutely seen some things. Possibly several centuries of things.</div>
+    <div class="look"><b>In this look</b>Green VALOR zip top with the NOT2L8 tote, the cherub balaclava at frame left, robes with a sash that means business.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">NOT2L8 Market Tote (Cream Canvas)</div><div class="sku">SKU VLR-020</div></div><div class="pr">$24</div></div><div class="prod"><div><div class="nm">Vendor Robe &amp; Burgundy Sash Set</div><div class="sku">SKU VLR-021</div></div><div class="pr">$110</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>06</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/05-the-puffer-breathes.jpg" alt="Scene 05, The Puffer Breathes"></div>
+  <div class="txt">
+    <div class="num">05</div>
+    <div class="mono loc">Studio, somehow</div>
+    <h2>The Puffer Breathes</h2>
+    <div class="desc">A puffer jacket embossed with a roaring lion flanked by two angels, floating under a halo.</div>
+    <div class="look"><b>In this look</b>One heroic puffer. It is breathing. We are not going to pretend otherwise.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Lion &amp; Angels Relief Puffer (Cream)</div><div class="sku">SKU VLR-030</div></div><div class="pr">$248</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>07</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/06-balaclava-bottle.jpg" alt="Scene 06, Balaclava Bottle"></div>
+  <div class="txt">
+    <div class="num">06</div>
+    <div class="mono loc">The café</div>
+    <h2>Balaclava Bottle</h2>
+    <div class="desc">A man in a black balaclava and VALOR tee contemplates a cream knit balaclava. For a bottle. Everyone is incognito.</div>
+    <div class="look"><b>In this look</b>Black ribbed balaclava, gold VALOR NOT2L8 tee, and the world&#x27;s most committed bottle cozy.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Knit Balaclava Bottle Cozy (Cream)</div><div class="sku">SKU VLR-040</div></div><div class="pr">$22</div></div><div class="prod"><div><div class="nm">Black Balaclava + VALOR Tee Combo</div><div class="sku">SKU VLR-041</div></div><div class="pr">$70</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>08</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/07-halo-at-practice.jpg" alt="Scene 07, Halo at Practice"></div>
+  <div class="txt">
+    <div class="num">07</div>
+    <div class="mono loc">Dawn practice</div>
+    <h2>Halo at Practice</h2>
+    <div class="desc">Mist, a lacrosse field, and a halo hovering over a baseball cap like the sport itself has been blessed.</div>
+    <div class="look"><b>In this look</b>Cream-and-black VALOR practice jersey, black cap, arm sleeve, and one green-jersey teammate passing through frame left.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">VALOR Practice Jersey (Cream/Black)</div><div class="sku">SKU VLR-050</div></div><div class="pr">$64</div></div><div class="prod"><div><div class="nm">Black Cap + Floating Halo Combo</div><div class="sku">SKU VLR-051</div></div><div class="pr">$35</div></div><div class="prod"><div><div class="nm">Opponent Green Jersey (Relaxed Fit)</div><div class="sku">SKU VLR-052</div></div><div class="pr">$64</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>09</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/08-the-arch-phone.jpg" alt="Scene 08, The Arch Phone"></div>
+  <div class="txt">
+    <div class="num">08</div>
+    <div class="mono loc">Macro, extreme</div>
+    <h2>The Arch Phone</h2>
+    <div class="desc">The phone case is a stone arch with stairs, statues, cherubs, and a glowing doorway. Your phone lives here now.</div>
+    <div class="look"><b>In this look</b>The case. Just the case.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Cathedral Arch Phone Case (Stone Finish)</div><div class="sku">SKU VLR-060</div></div><div class="pr">$44</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>10</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/09-socks-in-the-chapel.jpg" alt="Scene 09, Socks in the Chapel"></div>
+  <div class="txt">
+    <div class="num">09</div>
+    <div class="mono loc">The chapel floor</div>
+    <h2>Socks in the Chapel</h2>
+    <div class="desc">Cream ribbed socks printed edge-to-edge with a Renaissance painting, walking across old chapel stone like the floor requested it.</div>
+    <div class="look"><b>In this look</b>The socks. Also red slides waiting in the background.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Renaissance Painting Crew Socks</div><div class="sku">SKU VLR-070</div></div><div class="pr">$18</div></div><div class="prod"><div><div class="nm">Red Chapel Slides</div><div class="sku">SKU VLR-071</div></div><div class="pr">$32</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>11</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/10-red-backpack-relief.jpg" alt="Scene 10, Red Backpack Relief"></div>
+  <div class="txt">
+    <div class="num">10</div>
+    <div class="mono loc">From behind</div>
+    <h2>Red Backpack Relief</h2>
+    <div class="desc">The hero walks away from camera wearing a burgundy backpack with a cream relief sculpture of two classical figures. The backpack is carrying the conversation.</div>
+    <div class="look"><b>In this look</b>Relief backpack, cream hoodie from the reverse angle, black durag knot.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Relief Sculpture Backpack (Burgundy)</div><div class="sku">SKU VLR-080</div></div><div class="pr">$128</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>12</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/11-last-supper-table.jpg" alt="Scene 11, Last Supper Table"></div>
+  <div class="txt">
+    <div class="num">11</div>
+    <div class="mono loc">Candlelit, wings</div>
+    <h2>Last Supper Table</h2>
+    <div class="desc">Three friends in matching black VALOR shirts share glazed wings under a halo. The table is long, the mood is reverent.</div>
+    <div class="look"><b>In this look</b>Black button shirts with gold compass-star embroidery, one QR sleeve patch, chains, hoops.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">Compass-Star Button Shirt (Black/Gold)</div><div class="sku">SKU VLR-090</div></div><div class="pr">$76</div></div><div class="prod"><div><div class="nm">The Center Seat Shirt (Main Character Fit)</div><div class="sku">SKU VLR-091</div></div><div class="pr">$76</div></div><div class="prod"><div><div class="nm">QR Sleeve Patch (add-on)</div><div class="sku">SKU VLR-092</div></div><div class="pr">$9</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>13</span></div>
+</section>
+<section class="page plate"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="imgwrap"><img src="plates/12-carnaval-in-savannah.jpg" alt="Scene 12, Carnaval in Savannah"></div>
+  <div class="txt">
+    <div class="num">12</div>
+    <div class="mono loc">Carnival, Savannah</div>
+    <h2>Carnaval in Savannah</h2>
+    <div class="desc">Side profile, hands in pockets, Spanish moss overhead, church steeple behind him, lion in sunglasses bottom-left.</div>
+    <div class="look"><b>In this look</b>Cream Madonna hoodie in motion, black baggy pants, black beanie.</div>
+    <div class="prods"><div class="hd">In the catalog</div><div class="prod"><div><div class="nm">The Madonna Hoodie (In Motion)</div><div class="sku">SKU VLR-001</div></div><div class="pr">$98</div></div><div class="prod"><div><div class="nm">The Altar Flat-Lay (bundle)</div><div class="sku">SKU VLR-100</div></div><div class="pr">$194</div></div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>14</span></div>
+</section>
+<section class="page duo"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="hd"><h2>New Styles</h2><div class="mono" style="color:var(--sage)">Other models, same universe</div></div>
+  <div class="col l">
+    <div class="pic"><img src="plates/13-new-lion-relief-puffer.jpg" alt="New style 13, Lion Relief Puffer on Her"></div>
+    <div class="mono k">New style 13</div>
+    <h3>Lion Relief Puffer on Her</h3>
+    <div class="prod"><div><div class="nm">Lion &amp; Angels Relief Puffer (Cream)</div><div class="sku">SKU VLR-030N</div></div><div class="pr">$248</div></div>
+  </div>
+  <div class="col r">
+    <div class="pic"><img src="plates/14-new-throne-sash-midnight-mask.jpg" alt="New style 14, Throne Sash, Midnight Mask"></div>
+    <div class="mono k">New style 14</div>
+    <h3>Throne Sash, Midnight Mask</h3>
+    <div class="prod"><div><div class="nm">Gold Ceremonial Sash + Black Hoodie Set</div><div class="sku">SKU VLR-011N</div></div><div class="pr">$120</div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>15</span></div>
+</section>
+<section class="page duo"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="hd"><h2 style="font-style:italic">New Styles</h2><div class="mono" style="color:var(--sage)">Continued</div></div>
+  <div class="col l">
+    <div class="pic"><img src="plates/15-new-relief-backpack-square.jpg" alt="New style 15, Relief Backpack, Square Edition"></div>
+    <div class="mono k">New style 15</div>
+    <h3>Relief Backpack, Square Edition</h3>
+    <div class="prod"><div><div class="nm">Relief Sculpture Backpack (Burgundy)</div><div class="sku">SKU VLR-080N</div></div><div class="pr">$128</div></div>
+  </div>
+  <div class="col r">
+    <div class="pic"><img src="plates/16-new-halo-athlete-dawn-game.jpg" alt="New style 16, Halo Athlete, Dawn Game"></div>
+    <div class="mono k">New style 16</div>
+    <h3>Halo Athlete, Dawn Game</h3>
+    <div class="prod"><div><div class="nm">Practice jersey + halo cap combo</div><div class="sku">SKU VLR-050N</div></div><div class="pr">$89 bundle</div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>16</span></div>
+</section>
+<section class="page duo"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="hd"><h2 style="font-style:italic">New Styles</h2><div class="mono" style="color:var(--sage)">Continued</div></div>
+  <div class="col l">
+    <div class="pic"><img src="plates/17-new-candlelit-compass-shirt.jpg" alt="New style 17, Candlelit Compass Shirt"></div>
+    <div class="mono k">New style 17</div>
+    <h3>Candlelit Compass Shirt</h3>
+    <div class="prod"><div><div class="nm">Compass-Star Button Shirt (Black/Gold)</div><div class="sku">SKU VLR-090N</div></div><div class="pr">$76</div></div>
+  </div>
+  <div class="col r">
+    <div class="pic"><img src="plates/18-new-madonna-hoodie-lion.jpg" alt="New style 18, Madonna Hoodie + Lion, Director&#x27;s Cut"></div>
+    <div class="mono k">New style 18</div>
+    <h3>Madonna Hoodie + Lion, Director&#x27;s Cut</h3>
+    <div class="prod"><div><div class="nm">The Madonna Hoodie (Cream)</div><div class="sku">SKU VLR-001N</div></div><div class="pr">$98</div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>17</span></div>
+</section>
+<section class="page duo"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="hd"><h2 style="font-style:italic">New Styles</h2><div class="mono" style="color:var(--sage)">Continued</div></div>
+  <div class="col l">
+    <div class="pic"><img src="plates/19-new-painting-socks-red-slides.jpg" alt="New style 19, Painting Socks + Red Slides"></div>
+    <div class="mono k">New style 19</div>
+    <h3>Painting Socks + Red Slides</h3>
+    <div class="prod"><div><div class="nm">Socks + slides bundle</div><div class="sku">SKU VLR-070N</div></div><div class="pr">$50 bundle</div></div>
+  </div>
+  <div class="col r">
+    <div class="pic"><img src="plates/20-new-cafe-still-life.jpg" alt="New style 20, Café Still Life, Cozy + Case"></div>
+    <div class="mono k">New style 20</div>
+    <h3>Café Still Life, Cozy + Case</h3>
+    <div class="prod"><div><div class="nm">Bottle cozy + phone case bundle</div><div class="sku">SKU VLR-040N</div></div><div class="pr">$66 bundle</div></div>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>18</span></div>
+</section>
+<section class="page"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="safe">
+    <div class="mono" style="color:var(--sage)">Back matter</div>
+    <h2 style="font-size:40pt;margin-top:3mm">Product Index</h2>
+    <table class="idx"><tr><th>SKU</th><th>Piece</th><th style="text-align:right">Catalog price</th><th>Seen in</th></tr><tr><td class="sku">VLR-001</td><td class="nm">The Madonna Hoodie (Cream)</td><td class="r">$98</td><td>Scene 01 · Lion in the Square</td></tr><tr><td class="sku">VLR-002</td><td class="nm">Knotted Black Durag</td><td class="r">$18</td><td>Scene 01 · Lion in the Square</td></tr><tr><td class="sku">VLR-010</td><td class="nm">Cherub Balaclava (Putti Print)</td><td class="r">$38</td><td>Scene 02 · Throne Room</td></tr><tr><td class="sku">VLR-011</td><td class="nm">Gold Ceremonial Sash + Black Hoodie Set</td><td class="r">$120</td><td>Scene 02 · Throne Room</td></tr><tr><td class="sku">VLR-001G</td><td class="nm">The Madonna Hoodie (Gallery Edition)</td><td class="r">$98</td><td>Scene 03 · The Painting Walks</td></tr><tr><td class="sku">VLR-002</td><td class="nm">Knotted Black Durag (Museum Safe)</td><td class="r">$18</td><td>Scene 03 · The Painting Walks</td></tr><tr><td class="sku">VLR-020</td><td class="nm">NOT2L8 Market Tote (Cream Canvas)</td><td class="r">$24</td><td>Scene 04 · Market Day</td></tr><tr><td class="sku">VLR-021</td><td class="nm">Vendor Robe &amp; Burgundy Sash Set</td><td class="r">$110</td><td>Scene 04 · Market Day</td></tr><tr><td class="sku">VLR-030</td><td class="nm">Lion &amp; Angels Relief Puffer (Cream)</td><td class="r">$248</td><td>Scene 05 · The Puffer Breathes</td></tr><tr><td class="sku">VLR-040</td><td class="nm">Knit Balaclava Bottle Cozy (Cream)</td><td class="r">$22</td><td>Scene 06 · Balaclava Bottle</td></tr><tr><td class="sku">VLR-041</td><td class="nm">Black Balaclava + VALOR Tee Combo</td><td class="r">$70</td><td>Scene 06 · Balaclava Bottle</td></tr><tr><td class="sku">VLR-050</td><td class="nm">VALOR Practice Jersey (Cream/Black)</td><td class="r">$64</td><td>Scene 07 · Halo at Practice</td></tr><tr><td class="sku">VLR-051</td><td class="nm">Black Cap + Floating Halo Combo</td><td class="r">$35</td><td>Scene 07 · Halo at Practice</td></tr><tr><td class="sku">VLR-052</td><td class="nm">Opponent Green Jersey (Relaxed Fit)</td><td class="r">$64</td><td>Scene 07 · Halo at Practice</td></tr><tr><td class="sku">VLR-060</td><td class="nm">Cathedral Arch Phone Case (Stone Finish)</td><td class="r">$44</td><td>Scene 08 · The Arch Phone</td></tr><tr><td class="sku">VLR-070</td><td class="nm">Renaissance Painting Crew Socks</td><td class="r">$18</td><td>Scene 09 · Socks in the Chapel</td></tr><tr><td class="sku">VLR-071</td><td class="nm">Red Chapel Slides</td><td class="r">$32</td><td>Scene 09 · Socks in the Chapel</td></tr><tr><td class="sku">VLR-080</td><td class="nm">Relief Sculpture Backpack (Burgundy)</td><td class="r">$128</td><td>Scene 10 · Red Backpack Relief</td></tr><tr><td class="sku">VLR-090</td><td class="nm">Compass-Star Button Shirt (Black/Gold)</td><td class="r">$76</td><td>Scene 11 · Last Supper Table</td></tr><tr><td class="sku">VLR-091</td><td class="nm">The Center Seat Shirt (Main Character Fit)</td><td class="r">$76</td><td>Scene 11 · Last Supper Table</td></tr><tr><td class="sku">VLR-092</td><td class="nm">QR Sleeve Patch (add-on)</td><td class="r">$9</td><td>Scene 11 · Last Supper Table</td></tr><tr><td class="sku">VLR-001</td><td class="nm">The Madonna Hoodie (In Motion)</td><td class="r">$98</td><td>Scene 12 · Carnaval in Savannah</td></tr><tr><td class="sku">VLR-100</td><td class="nm">The Altar Flat-Lay (bundle)</td><td class="r">$194</td><td>Scene 12 · Carnaval in Savannah</td></tr><tr><td class="sku">VLR-030N</td><td class="nm">Lion &amp; Angels Relief Puffer (Cream)</td><td class="r">$248</td><td>New style 13</td></tr><tr><td class="sku">VLR-011N</td><td class="nm">Gold Ceremonial Sash + Black Hoodie Set</td><td class="r">$120</td><td>New style 14</td></tr><tr><td class="sku">VLR-080N</td><td class="nm">Relief Sculpture Backpack (Burgundy)</td><td class="r">$128</td><td>New style 15</td></tr><tr><td class="sku">VLR-050N</td><td class="nm">Practice jersey + halo cap combo</td><td class="r">$89 bundle</td><td>New style 16</td></tr><tr><td class="sku">VLR-090N</td><td class="nm">Compass-Star Button Shirt (Black/Gold)</td><td class="r">$76</td><td>New style 17</td></tr><tr><td class="sku">VLR-001N</td><td class="nm">The Madonna Hoodie (Cream)</td><td class="r">$98</td><td>New style 18</td></tr><tr><td class="sku">VLR-070N</td><td class="nm">Socks + slides bundle</td><td class="r">$50 bundle</td><td>New style 19</td></tr><tr><td class="sku">VLR-040N</td><td class="nm">Bottle cozy + phone case bundle</td><td class="r">$66 bundle</td><td>New style 20</td></tr></table>
+    <p class="note">Prices are the VALOR AIR catalog prices, kept here for reference. The catalog describes its prices as part of the joke ("prices are fictional") and COMMERCE.md lists planning prices, not quotes. Nothing in this index is a sales record, a stock count or an offer.</p>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>19</span></div>
+</section>
+<section class="page credits"><i class="tm v" style="left:3mm;top:0"></i><i class="tm v" style="left:3mm;bottom:0"></i><i class="tm v" style="right:3mm;top:0"></i><i class="tm v" style="right:3mm;bottom:0"></i><i class="tm h" style="top:3mm;left:0"></i><i class="tm h" style="top:3mm;right:0"></i><i class="tm h" style="bottom:3mm;left:0"></i><i class="tm h" style="bottom:3mm;right:0"></i>
+  <div class="safe">
+    <div class="mono" style="color:var(--sage)">Back matter</div>
+    <h2 style="margin-top:3mm">Credits &amp; Print Notes</h2>
+    <h3>Where the pictures come from</h3>
+    <p>All 20 plates are frames extracted, unchanged, from <span class="mono" style="letter-spacing:.05em">catalog/valor-air-catalog.pdf</span>: the 12 scene frames (1080 × 1920) and the 8 "new styles" frames (896 × 1152). They come from the VALOR MY HEAD films set in Savannah. They are film frames, not photographs from a product shoot. No human shoot, fit sample or product photography has taken place yet.</p>
+    <h3>Copy</h3>
+    <p>Scene titles, descriptions and "in this look" lines are adapted from the catalog scene pages. Product names and SKUs follow the catalog.</p>
+    <h3>People in the frames</h3>
+    <p>The catalog describes its cast as film characters. Before any plate is printed or published, confirm the status of every face shown (generated or consented) and record it here: ______________________</p>
+    <h3>Print specification</h3>
+    <ul>
+      <li>Trim size A4, 210 × 297 mm. Page size 216 × 303 mm, with 3 mm bleed on every edge and trim marks in the bleed.</li>
+      <li>Type: Cormorant Garamond (display), Inter (text), IBM Plex Mono (SKUs, captions). All OFL.</li>
+      <li>Resolution: plates are 1080 px wide, about 230 ppi at the printed plate width of 118 mm, and about 150 ppi for the new-styles frames at 89 mm. That is fine for a proof or digital review. A press run needs the full-resolution originals, which are not in this repo.</li>
+      <li>Colour is RGB. Ask the printer to convert to their CMYK profile and request a proof before any run.</li>
+    </ul>
+    <h3>Palette (tokens.css)</h3>
+    <div class="sw"><div><i style="background:#1c1917"></i><span>Ink<br>#1C1917</span></div><div><i style="background:#fbf7ee"></i><span>Cream<br>#FBF7EE</span></div><div><i style="background:#7d1a25"></i><span>Oxblood<br>#7D1A25</span></div><div><i style="background:#b08d3c"></i><span>Gold<br>#B08D3C</span></div><div><i style="background:#5c6656"></i><span>Sage<br>#5C6656</span></div><div><i style="background:#e7dfd2"></i><span>Plaster<br>#E7DFD2</span></div></div>
+    <h3>Status</h3>
+    <p>Draft for owner review. Not approved for print. Logo direction (Halo Arch) is still a first draft per BRAND.md.</p>
+    <p style="margin-top:8mm;font-family:var(--display);font-style:italic;font-size:15pt">Wear the painting.</p>
+  </div>
+  <div class="folio"><span>VALOR · Wear the painting.</span><span>20</span></div>
+</section>
+<!--PLATES-END-->
+
+</body>
+</html>

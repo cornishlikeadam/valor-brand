@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>VALOR · Email / SMS flow map (draft)</title>
+<!-- Draft flow map built from COMMUNITY.md (funnel, referral, guardrails), COMMERCE.md (storefront requirements, validation) and LAUNCH_CHECKLIST.md.
+     No ESP or SMS account is set up; nothing here has been sent. Export: tools/build_lifecycle_pdf.py -->
+<style>
+  :root{--ink:#1c1917;--cream:#fbf7ee;--oxblood:#7d1a25;--gold:#b08d3c;--sage:#5c6656;--plaster:#e7dfd2;--line:#d8cfc0}
+  @page{size:A4 landscape;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:297mm;height:210mm;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;padding:10mm 13mm}
+  .mono{font-family:"IBM Plex Mono",Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.3mm solid var(--gold);padding-bottom:3mm}
+  header img{width:46mm}
+  h1{font-size:26pt;line-height:1}
+  .lane{display:grid;grid-template-columns:26mm 1fr;gap:4mm;margin-top:3mm;align-items:stretch}
+  .lane .lbl{font-family:"IBM Plex Mono",Menlo,monospace;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);padding-top:3mm;border-top:.4mm solid var(--oxblood)}
+  .lane.sms .lbl{color:var(--sage);border-color:var(--sage)}
+  .row{display:flex;align-items:stretch;gap:0}
+  .node{flex:1;border:.25mm solid var(--line);background:#fffdf8;padding:3mm 3mm 2.5mm;position:relative;min-height:27mm}
+  .node.trig{background:var(--plaster)}
+  .node .id{font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.5pt;letter-spacing:.12em;color:var(--sage)}
+  .node h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:13pt;line-height:1.05;margin:1mm 0 1.5mm}
+  .node p{font-size:7.2pt;line-height:1.4}
+  .node .when{display:block;margin-top:1.5mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.3pt;color:var(--oxblood);letter-spacing:.04em}
+  .arr{width:7mm;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:13pt}
+  .smsbox{border:.25mm solid var(--line);background:#fffdf8;padding:3mm;flex:1}
+  .smsbox h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:13pt;margin:1mm 0 1.5mm}
+  .smsbox p{font-size:7.2pt;line-height:1.4}
+  .smsbox .id{font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.5pt;letter-spacing:.12em;color:var(--sage)}
+  .bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;margin-top:4.5mm}
+  .bottom h4{font-family:"IBM Plex Mono",Menlo,monospace;font-weight:500;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood);margin-bottom:2mm}
+  .bottom li{font-size:7.2pt;line-height:1.35;margin-left:4mm;margin-bottom:.4mm}
+  footer{position:absolute;left:13mm;right:13mm;bottom:3mm;display:flex;justify-content:space-between;border-top:.2mm solid var(--line);padding-top:2mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.3pt;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+</style></head>
+<body>
+<header>
+  <div><div class="mono" style="font-size:7pt;color:var(--sage)">Lifecycle · Email + SMS</div><h1 class="serif" style="margin-top:1.5mm">Flow map <span style="font-style:italic">(draft)</span></h1></div>
+  <img src="../press-kit/01-logo-png/logo-primary-ink-1120w.png" alt="VALOR">
+</header>
+
+<div class="lane">
+  <div class="lbl">Capture</div>
+  <div class="row">
+    <div class="node trig"><span class="id">SOURCE</span><h3>Film, catalog, post</h3><p>Every post has exactly one CTA: join the waitlist.</p></div>
+    <div class="arr">→</div>
+    <div class="node trig"><span class="id">FORM</span><h3>Waitlist</h3><p>Email required. Optional SMS consent, unticked by default. Size + colour interest captured (roadmap gate).</p></div>
+    <div class="arr">→</div>
+    <div class="node trig"><span class="id">E-00</span><h3>Confirm opt-in</h3><p>Double opt-in link. Nothing else is sent until confirmed.</p><span class="when">Immediately</span></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-01 · emails/01</span><h3>Welcome</h3><p>Who we are, what the waitlist gets, referral code.</p><span class="when">On confirmation</span></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-02 · emails/02</span><h3>The weekly letter</h3><p>One film, one detail, one question. Keeps the list warm until the drop.</p><span class="when">Weekly, day TBC</span></div>
+  </div>
+</div>
+
+<div class="lane">
+  <div class="lbl">Drop</div>
+  <div class="row">
+    <div class="node trig"><span class="id">TRIGGER</span><h3>Drop date set</h3><p>Owner sets the date. No countdown starts before stock or pre-order terms are real.</p></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-03 · emails/03</span><h3>Drop announcement</h3><p>What drops, when, prices, early access for referrers (3+).</p><span class="when">Announced lead time TBC</span></div>
+    <div class="arr">→</div>
+    <div class="node trig"><span class="id">BRANCH</span><h3>Sold out?</h3><p>Only if a size or piece actually sells out.</p></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-04 · emails/04</span><h3>Restock vote</h3><p>Ask which piece or colour to bring back. Feeds the 20% waitlist demand bar.</p><span class="when">After sell-out, if it happens</span></div>
+  </div>
+</div>
+
+<div class="lane">
+  <div class="lbl">Store</div>
+  <div class="row">
+    <div class="node trig"><span class="id">TRIGGER</span><h3>Cart left behind</h3><p>Storefront checkout started, not finished. Needs the storefront live.</p></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-05 · emails/05</span><h3>Cart reminder</h3><p>One reminder, helpful tone, no fake scarcity, no discount unless the owner sets one.</p><span class="when">~4 h later, once only</span></div>
+    <div class="arr">→</div>
+    <div class="node trig"><span class="id">TRIGGER</span><h3>Order placed</h3><p>Order confirmation and shipping updates come from the storefront.</p></div>
+    <div class="arr">→</div>
+    <div class="node"><span class="id">E-06 · emails/06</span><h3>Post-purchase</h3><p>Thank-you, care notes, how it fits, a question. Review request only after delivery.</p><span class="when">After delivery</span></div>
+  </div>
+</div>
+
+<div class="lane sms">
+  <div class="lbl">SMS</div>
+  <div class="row" style="gap:4mm">
+    <div class="smsbox"><span class="id">S-01 · sms-templates.md</span><h3>Opt-in confirmation</h3><p>Sent only after express written consent on the form. Names the brand, frequency, “Msg &amp; data rates may apply”, HELP and STOP.</p></div>
+    <div class="smsbox"><span class="id">S-02</span><h3>Drop-day alert</h3><p>One message on drop day, with the link. Early access note for referrers if it applies.</p></div>
+    <div class="smsbox"><span class="id">S-03</span><h3>Restock</h3><p>Only when a restock is real and in hand.</p></div>
+    <div class="smsbox"><span class="id">S-04</span><h3>STOP / HELP replies</h3><p>STOP honoured instantly by the gateway. HELP returns contact and opt-out info.</p></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div><h4>Consent &amp; compliance</h4><ul>
+    <li>Email: double opt-in, one-click unsubscribe, no purchased lists.</li>
+    <li>SMS: express written consent, quiet hours 9am–8pm recipient local time, STOP honoured instantly.</li>
+    <li>No marketing SMS to anyone who consented only to transactional messages.</li></ul></div>
+  <div><h4>Copy rules</h4><ul>
+    <li>No fake urgency or “only 3 left” unless true.</li>
+    <li>No verse next to a price, countdown or “shop now” (APPROVED_SCRIPTURE.md). No verse is approved yet.</li>
+    <li>Plain words, short lines, one question or one CTA.</li></ul></div>
+  <div><h4>Status</h4><ul>
+    <li>Drafts only. ESP not chosen; SMS gateway exists but has no drop-alert template yet (COMMUNITY.md).</li>
+    <li>Nothing has been sent. No list exists in this repo.</li>
+    <li>Links are placeholders: [WAITLIST_URL], [SHOP_URL].</li></ul></div>
+</div>
+<footer><span>VALOR · Wear the painting. · Savannah, GA</span><span>Draft · not live</span></footer>
+</body></html>
