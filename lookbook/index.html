@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALOR MUSE — Lookbook</title>
+<meta name="description" content="The VALOR Muse lookbook: every image, product and film in the brand library, with metadata, search and sorting.">
+<style>
+  :root{
+    --ink:#1c1917; --cream:#fbf7ee; --oxblood:#7d1a25; --gold:#b08d3c;
+    --sage:#5c6656; --plaster:#e7dfd2; --line:#d8cfc0; --muted:#57534e;
+    --serif:"Cormorant Garamond","Playfair Display",Georgia,serif;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+  a{color:var(--oxblood);text-underline-offset:2px}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+  header.site{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfaf3,#fbf7ee)}
+  .mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:26px 0 18px}
+  .mast h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,3.2rem);line-height:1;margin:0;letter-spacing:.02em}
+  .mast h1 span{color:var(--oxblood)}
+  .mast .sub{margin:8px 0 0;color:var(--muted);max-width:60ch}
+  .mast .stamp{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;text-transform:uppercase;letter-spacing:.08em}
+  .mast .stamp strong{display:block;color:var(--ink);font-size:20px;letter-spacing:.02em}
+  .rule{height:3px;background:var(--gold);opacity:.55}
+
+  .controls{display:grid;gap:10px;padding:16px 0 8px}
+  .search-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff}
+  .search input{border:0;outline:0;background:transparent;flex:1;min-width:0}
+  .search svg{flex:0 0 auto;color:var(--muted)}
+  .sort{display:flex;align-items:center;gap:8px}
+  .sort label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .chip[aria-pressed="true"] b{color:var(--cream)}
+  .modes{display:flex;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .modes button{border:0;background:transparent;padding:6px 13px;font-size:12.5px;color:var(--muted)}
+  .modes button[aria-pressed="true"]{background:var(--oxblood);color:#fff}
+  .count{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+
+  main{padding:18px 0 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 16px}
+  .card{border:0;background:transparent;padding:0;text-align:left;display:flex;flex-direction:column;gap:7px;min-width:0}
+  .thumb{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .badge{position:absolute;left:7px;top:7px;background:rgba(251,247,238,.94);border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:10px;padding:2px 7px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .thumb .none{font-family:var(--serif);font-size:15px;color:var(--muted);padding:14px;text-align:center}
+  .card .name{font-weight:600;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .card .price{color:var(--oxblood);font-weight:600}
+  .card:hover .thumb{border-color:var(--gold);box-shadow:0 6px 18px rgba(28,25,23,.08)}
+  .empty{padding:60px 0;text-align:center;color:var(--muted);font-family:var(--serif);font-size:20px}
+
+  /* Detail drawer */
+  .drawer{position:fixed;inset:0;background:rgba(28,25,23,.55);display:none;z-index:40;padding:20px;overflow:auto}
+  .drawer.open{display:flex;align-items:flex-start;justify-content:center}
+  .panel{background:var(--cream);border:1px solid var(--line);border-radius:6px;max-width:1040px;width:100%;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .panel-head h2{font-family:var(--serif);font-size:24px;margin:0;font-weight:600}
+  .panel-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px;padding:18px}
+  @media (max-width:760px){.panel-body{grid-template-columns:1fr}}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;min-height:320px;padding:8px}
+  .stage img,.stage video{max-width:100%;max-height:62vh;display:block}
+  .facts{font-size:13px}
+  .facts dl{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;margin:0}
+  .facts dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+  .facts dd{margin:0;overflow-wrap:anywhere}
+  .facts .concept{margin:14px 0 0;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink)}
+  .facts .concept:empty{display:none}
+  .facts .path{font-family:var(--mono);font-size:11.5px}
+  .pager{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-size:13px}
+  .btn:hover{border-color:var(--gold)}
+  .close{border:1px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;font-size:16px;line-height:1}
+  footer.site{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:12.5px}
+  footer.site .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="mast">
+      <div>
+        <h1>VALOR <span>MUSE</span></h1>
+        <p class="sub">The whole house in one room: every image, product and film in the brand library, with its metadata. Search it, sort it, open anything.</p>
+      </div>
+      <p class="stamp"><strong id="stampTotal">—</strong> pieces catalogued<br><span id="stampDate"></span></p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="search-row">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">Search the lookbook</label>
+        <input id="q" type="search" placeholder="Search names, concepts, SKUs, collections…" autocomplete="off">
+      </div>
+      <div class="modes" role="group" aria-label="Filter by type">
+        <button type="button" data-mode="all" aria-pressed="true">All</button>
+        <button type="button" data-mode="image" aria-pressed="false">Images</button>
+        <button type="button" data-mode="product" aria-pressed="false">Products</button>
+        <button type="button" data-mode="video" aria-pressed="false">Films</button>
+      </div>
+      <div class="sort">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="name">Name A–Z</option>
+          <option value="newest">Newest first</option>
+          <option value="largest">Largest file</option>
+          <option value="category">Category</option>
+          <option value="price">Price (products)</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nothing matches that. Try another word.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <span>VALOR MUSE · private lookbook · github.com/cornishlikeadam/valor-brand</span>
+    <span id="footGenerated"></span>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="dTitle">Piece</h2>
+      <button class="close" id="dClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="stage" id="dStage"></div>
+      <div class="facts">
+        <dl id="dFacts"></dl>
+        <p class="concept" id="dConcept"></p>
+      </div>
+    </div>
+    <div class="pager">
+      <button class="btn" id="dPrev" type="button">← Previous</button>
+      <button class="btn" id="dNext" type="button">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var IMG_BASE = "../";
+  var data = null, items = [], view = [];
+  var state = { q: "", mode: "all", cat: "All", sort: "name", open: null };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fmtBytes(n) {
+    if (!n) return "—";
+    if (n > 1048576) return (n / 1048576).toFixed(1) + " MB";
+    if (n > 1024) return Math.round(n / 1024) + " KB";
+    return n + " B";
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function src(a) { return a.thumb ? a.thumb : (a.path ? IMG_BASE + encodeURI(a.path) : ""); }
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    view = items.filter(function (a) {
+      if (state.mode !== "all" && a.type !== state.mode) return false;
+      if (state.cat !== "All" && a.category !== state.cat) return false;
+      if (!q) return true;
+      return [a.name, a.concept, a.sku, a.collection, a.path, a.category].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    var key = state.sort;
+    view.sort(function (a, b) {
+      if (key === "newest") return String(b.modified).localeCompare(String(a.modified));
+      if (key === "largest") return (b.bytes || 0) - (a.bytes || 0);
+      if (key === "category") return (a.category + a.name).localeCompare(b.category + b.name);
+      if (key === "price") {
+        var pa = parseFloat(String(a.price || "").replace(/[^0-9.]/g, "")) || 0;
+        var pb = parseFloat(String(b.price || "").replace(/[^0-9.]/g, "")) || 0;
+        return pb - pa;
+      }
+      return a.name.localeCompare(b.name);
+    });
+    render();
+  }
+
+  function render() {
+    var grid = $("grid");
+    grid.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    view.forEach(function (a) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.setAttribute("data-id", a.id);
+      var thumb = document.createElement("div");
+      thumb.className = "thumb";
+      var s = src(a);
+      if (s && a.type !== "video") {
+        var img = document.createElement("img");
+        img.loading = "lazy"; img.decoding = "async"; img.alt = a.name; img.src = s;
+        thumb.appendChild(img);
+      } else if (a.type === "video") {
+        var v = document.createElement("video");
+        v.src = s; v.muted = true; v.playsInline = true; v.preload = "metadata";
+        thumb.appendChild(v);
+      } else {
+        var none = document.createElement("span");
+        none.className = "none"; none.textContent = a.type === "product" ? "Product record" : "No preview";
+        thumb.appendChild(none);
+      }
+      var badge = document.createElement("span");
+      badge.className = "badge"; badge.textContent = a.type === "product" ? (a.sku || "Product") : a.category;
+      thumb.appendChild(badge);
+      card.appendChild(thumb);
+      var name = document.createElement("span");
+      name.className = "name"; name.textContent = a.name;
+      card.appendChild(name);
+      var meta = document.createElement("span");
+      meta.className = "meta";
+      var left = document.createElement("span");
+      left.textContent = a.type === "product" ? (a.price || "Catalog")
+        : (a.width ? a.width + "×" + a.height : fmtBytes(a.bytes));
+      meta.appendChild(left);
+      if (a.type === "product" && a.price) {
+        var p = document.createElement("span"); p.className = "price"; p.textContent = a.price;
+        meta.appendChild(p);
+      }
+      card.appendChild(meta);
+      card.addEventListener("click", function () { open(a.id); });
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+    $("empty").hidden = view.length > 0;
+    $("count").textContent = view.length + " of " + items.length + " pieces shown";
+  }
+
+  function chips() {
+    var wrap = $("chips");
+    wrap.innerHTML = "";
+    ["All"].concat(data.categories).forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", String(state.cat === c));
+      var n = c === "All" ? items.length : data.counts[c];
+      b.innerHTML = esc(c) + " <b>" + n + "</b>";
+      b.addEventListener("click", function () {
+        state.cat = c;
+        Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        apply();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function fact(dl, k, v) {
+    if (v == null || v === "") return;
+    var dt = document.createElement("dt"); dt.textContent = k;
+    var dd = document.createElement("dd"); dd.textContent = v;
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+
+  function open(id) {
+    var a = items.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    state.open = id;
+    location.hash = "item/" + id;
+    $("dTitle").textContent = a.name;
+    var stage = $("dStage"); stage.innerHTML = "";
+    var s = src(a);
+    if (s && a.type === "video") {
+      var v = document.createElement("video"); v.src = s; v.controls = true; v.playsInline = true; stage.appendChild(v);
+    } else if (s && a.type !== "product") {
+      var img = document.createElement("img"); img.src = s; img.alt = a.name; stage.appendChild(img);
+    } else {
+      var t = document.createElement("p"); t.className = "none";
+      t.textContent = a.type === "product" ? "Catalog record — see the product PDF for the full page." : "No preview for this file.";
+      stage.appendChild(t);
+    }
+    var dl = $("dFacts"); dl.innerHTML = "";
+    fact(dl, "ID", a.id);
+    fact(dl, "Type", a.type);
+    fact(dl, "Category", a.category);
+    if (a.sku) fact(dl, "SKU", a.sku);
+    if (a.price) fact(dl, "Price", a.price);
+    if (a.collection) fact(dl, "Collection", a.collection);
+    if (a.width) fact(dl, "Dimensions", a.width + " × " + a.height + " px");
+    fact(dl, "File size", a.bytes ? fmtBytes(a.bytes) : "");
+    fact(dl, "Modified", a.modified ? a.modified.replace("T", " ").replace("Z", " UTC") : "");
+    fact(dl, "Path", a.path || "");
+    $("dConcept").textContent = a.concept || "";
+    var idx = view.findIndex(function (x) { return x.id === id; });
+    $("dPrev").disabled = idx <= 0;
+    $("dNext").disabled = idx < 0 || idx >= view.length - 1;
+    $("drawer").classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("dClose").focus();
+  }
+
+  function close() {
+    state.open = null;
+    $("drawer").classList.remove("open");
+    document.body.style.overflow = "";
+    if (location.hash.indexOf("item/") !== -1) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function step(dir) {
+    if (!state.open) return;
+    var idx = view.findIndex(function (x) { return x.id === state.open; });
+    var next = view[idx + dir];
+    if (next) open(next.id);
+  }
+
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; apply(); });
+  $("sort").addEventListener("change", function (e) { state.sort = e.target.value; apply(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".modes button"), function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll(".modes button"), function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      apply();
+    });
+  });
+  $("dClose").addEventListener("click", close);
+  $("dPrev").addEventListener("click", function () { step(-1); });
+  $("dNext").addEventListener("click", function () { step(1); });
+  $("drawer").addEventListener("click", function (e) { if (e.target === $("drawer")) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  fetch("assets.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      data = d; items = d.items;
+      $("stampTotal").textContent = String(d.totals.items);
+      $("stampDate").textContent = "indexed " + d.generated.slice(0, 10);
+      $("footGenerated").textContent = "Index generated " + d.generated;
+      chips(); apply();
+      var h = location.hash.match(/item\/([A-Z0-9]+)/);
+      if (h) open(h[1]);
+    })
+    .catch(function (err) {
+      $("empty").hidden = false;
+      $("empty").textContent = "Could not load assets.json (" + err.message + "). Open this page through GitHub Pages or a local web server, not file://.";
+    });
+})();
+</script>
+</body>
+</html>
